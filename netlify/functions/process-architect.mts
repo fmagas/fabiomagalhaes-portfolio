@@ -132,7 +132,7 @@ export async function handle(req: Request, _ctx: Context, deps: { store?: Counte
 
   // Global daily budget, atomic across instances. Fail closed if the counter is unavailable.
   try {
-    const store = deps.store ?? (await defaultStore());
+    const store = deps.store ?? (await defaultStore(_ctx as any));
     const ipLimit = await takeIpWindow(store, "process-architect", clientIp(req, _ctx), intEnv("ARCHITECT_IP_LIMIT", 6), 600);
     if (!ipLimit.ok) return json({ error: "rate_limited" }, 429, { "retry-after": "600" });
     const budget = await takeDailyBudget(store, "process-architect", intEnv("ARCHITECT_DAILY_LIMIT", DAILY_LIMIT_DEFAULT));

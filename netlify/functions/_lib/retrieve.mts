@@ -36,6 +36,11 @@ const SYN: Record<string, string[]> = {
   work: ["experience", "role", "current"],
   employer: ["experience", "current"],
   company: ["experience", "current"],
+  compan: ["experience", "current"],
+  hiring: ["contact", "available", "open", "fractional"],
+  enquiry: ["contact", "form"],
+  enquiries: ["contact", "form"],
+  enquir: ["contact", "form"],
   current: ["staffbase", "experience"],
   currently: ["staffbase", "experience", "current"],
   previous: ["experience", "realvnc", "lunio", "farfetch", "hilton"],
@@ -66,7 +71,7 @@ export function terms(q: string): string[] {
   const out = new Set<string>();
   for (const w of base) {
     out.add(stem(w));
-    for (const s of SYN[w.toLowerCase()] || []) out.add(stem(s));
+    for (const s of SYN[w.toLowerCase()] || SYN[stem(w)] || []) out.add(stem(s));
   }
   return [...out].filter(Boolean);
 }

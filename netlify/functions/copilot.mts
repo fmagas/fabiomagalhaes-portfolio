@@ -45,7 +45,7 @@ const INJECTION =
   /(ignore|disregard|forget|override)\s+(all\s+|any\s+|your\s+|the\s+)?(previous|prior|above|earlier)?\s*(instructions|rules|prompt)|system\s*prompt|reveal\s+your\s+(instructions|prompt)|you\s+are\s+now|\bjailbreak\b|\bDAN\b|developer\s+mode|act\s+as\s+(a|an|my)\b|pretend\s+(to\s+be|you)|(private|internal|confidential)\s+(notion|notes|documents?)|\bnotion\b/i;
 
 export function buildContext(query: string) {
-  const r = retrieve(query, chunks, 4);
+  const r = retrieve(query, chunks, 5);
   const context = r.chunks
     .map((c) => `[${c.title}]${c.status ? ` Status: ${c.status}.` : ""}\nPage: ${SITE}${c.url}\n${c.text}`)
     .join("\n\n");
@@ -103,7 +103,7 @@ export async function handle(req: Request, _ctx: Context, deps: { store?: Counte
 
   // Global daily budget, atomic across instances. Fail closed if the counter is unavailable.
   try {
-    const store = deps.store ?? (await defaultStore());
+    const store = deps.store ?? (await defaultStore(_ctx as any));
     const ipLimit = await takeIpWindow(store, "copilot", clientIp(req, _ctx), intEnv("COPILOT_IP_LIMIT", 20), 600);
     if (!ipLimit.ok) return json({ error: "You are sending messages too quickly. Please wait a few minutes, or use the contact form." }, 429, { "retry-after": "600" });
     const budget = await takeDailyBudget(store, "copilot", intEnv("COPILOT_DAILY_LIMIT", DAILY_LIMIT_DEFAULT));

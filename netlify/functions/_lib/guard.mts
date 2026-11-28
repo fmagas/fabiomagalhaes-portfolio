@@ -105,9 +105,11 @@ export async function takeIpWindow(store: CounterStore, name: string, ip: string
 export const clientIp = (req: Request, context: { ip?: string } | undefined): string =>
   context?.ip || req.headers.get("x-nf-client-connection-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
 
-export async function defaultStore(): Promise<CounterStore> {
+export async function defaultStore(context?: { deploy?: { context?: string } }): Promise<CounterStore> {
   const { getStore } = await import("@netlify/blobs");
-  return getStore({ name: "ai-budget", consistency: "strong" }) as unknown as CounterStore;
+  // Production and previews use separate stores so preview testing never spends the live budget.
+  const name = context?.deploy?.context === "production" ? "ai-budget" : "ai-budget-preview";
+  return getStore({ name, consistency: "strong" }) as unknown as CounterStore;
 }
 
 // ---- per-instance concurrency cap (best effort) ----
