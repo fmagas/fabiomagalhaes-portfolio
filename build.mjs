@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildKnowledge } from './lib/knowledge.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, 'site');
@@ -556,6 +557,10 @@ fs.mkdirSync(path.join(OUT, 'assets', 'lab'), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, 'src', 'lab'))) fs.copyFileSync(path.join(ROOT, 'src', 'lab', f), path.join(OUT, 'assets', 'lab', f));
 fs.copyFileSync(path.join(ROOT, 'content', 'lab-scenarios.json'), path.join(OUT, 'assets', 'lab', 'scenarios.json'));
 fs.copyFileSync(path.join(ROOT, 'content', 'lab-agents.json'), path.join(OUT, 'assets', 'lab', 'agents.json'));
+
+// Copilot knowledge base, generated from the same content files as the site.
+fs.mkdirSync(path.join(ROOT, 'netlify', 'functions', '_generated'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'netlify', 'functions', '_generated', 'knowledge.json'), JSON.stringify(buildKnowledge({ site, experience, portfolio, certifications: certs, tools, ai, lab, framework: fw, pillars }), null, 1));
 
 const urls = ['/', '/experience/', '/portfolio/', ...portfolio.map((c) => `/portfolio/${c.slug}/`), '/ai/', '/lab/', ...lab.prototypes.map((x) => `/lab/${x.slug}/`), ...lab.agents.map((x) => `/lab/${x.slug}/`), '/framework/', '/credentials/', '/contact/', '/privacy/'];
 write(

@@ -1,0 +1,155 @@
+// Shared protections for the public AI endpoints.
+//
+// Layers (cheapest first):
+//   1. Netlify edge rate limit per IP (`config.rateLimit` in each function): shared across all
+//      function instances, returns HTTP 429 before the function runs.
+//   2. Origin allowlist. This only stops other *browser* pages from calling the API. It is NOT
+//      authentication: any non-browser client can send any Origin header.
+//   3. Request size and schema validation.
+//   4. A global daily budget kept in Netlify Blobs with compare-and-swap writes (atomic across
+//      instances). If the counter cannot be read or written the request is refused (fail closed).
+//   5. A per-instance in-flight cap. This is best effort only, because each instance has its own
+//      memory; layers 1 and 4 are what bound spend across instances.
+//   6. Fixed model allowlist, hard max_tokens and a request timeout on the upstream call.
+
+export const SITE_HOST_ALLOW = ["fabiomagalhaes.co.uk", "www.fabiomagalhaes.co.uk", "localhost", "127.0.0.1"];
+const NETLIFY_SITE = "effervescent-figolla-ce6c72";
+
+/** Models the site may ever call. Anything else is refused. */
+export const ALLOWED_MODELS = ["claude-sonnet-4-5-20250929"] as const;
+
+export const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json", "cache-control": "no-store", vary: "Origin", ...extra },
+  });
+
+export function originAllowed(req: Request): boolean {
+  const origin = req.headers.get("origin") || "";
+  if (!origin) return false;
+  try {
+    const host = new URL(origin).hostname;
+    if (SITE_HOST_ALLOW.includes(host)) return true;
+    // Deploy previews of this one Netlify site only (not any *.netlify.app).
+    return host === `${NETLIFY_SITE}.netlify.app` || host.endsWith(`--${NETLIFY_SITE}.netlify.app`);
+  } catch {
+    return false;
+  }
+}
+
+/** Reads the body with a hard size cap, then parses JSON. */
+export async function readJson(req: Request, maxBytes: number): Promise<{ ok: true; value: any } | { ok: false; status: number; error: string }> {
+  const declared = Number(req.headers.get("content-length") || 0);
+  if (declared > maxBytes) return { ok: false, status: 413, error: "payload_too_large" };
+  let text = "";
+  try {
+    text = await req.text();
+  } catch {
+    return { ok: false, status: 400, error: "invalid_body" };
+  }
+  if (new TextEncoder().encode(text).length > maxBytes) return { ok: false, status: 413, error: "payload_too_large" };
+  try {
+    return { ok: true, value: JSON.parse(text) };
+  } catch {
+    return { ok: false, status: 400, error: "invalid_json" };
+  }
+}
+
+// ---- global daily budget (atomic) ----
+
+export interface CounterStore {
+  getWithMetadata(key: string): Promise<{ data: unknown; etag?: string } | null>;
+  set(key: string, value: string, opts?: { onlyIfNew?: boolean; onlyIfMatch?: string }): Promise<{ modified: boolean }>;
+}
+
+export const dayKey = (now = new Date()) => now.toISOString().slice(0, 10);
+
+/**
+ * Atomically takes one unit from today's budget. Returns {ok:true} if the unit was granted,
+ * {ok:false, reason:"limit"} if the budget is spent. Throws if the store is unavailable, so the
+ * caller can fail closed.
+ */
+export async function takeDailyBudget(
+  store: CounterStore,
+  name: string,
+  limit: number,
+  now = new Date()
+): Promise<{ ok: boolean; used: number; reason?: "limit" }> {
+  const key = `${name}/${dayKey(now)}`;
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const cur = await store.getWithMetadata(key);
+    let used = 0;
+    let etag: string | undefined;
+    if (cur) {
+      used = Number(JSON.parse(String(cur.data)).used) || 0;
+      etag = cur.etag;
+    }
+    if (used >= limit) return { ok: false, used, reason: "limit" };
+    const next = JSON.stringify({ used: used + 1 });
+    const res = cur && etag ? await store.set(key, next, { onlyIfMatch: etag }) : await store.set(key, next, { onlyIfNew: true });
+    if (res.modified) return { ok: true, used: used + 1 };
+    // Someone else won the race: re-read and retry.
+    await new Promise((r) => setTimeout(r, 15 + Math.random() * 35));
+  }
+  throw new Error("budget_contention");
+}
+
+export async function defaultStore(): Promise<CounterStore> {
+  const { getStore } = await import("@netlify/blobs");
+  return getStore({ name: "ai-budget", consistency: "strong" }) as unknown as CounterStore;
+}
+
+// ---- per-instance concurrency cap (best effort) ----
+
+const inflight = new Map<string, number>();
+export function acquire(name: string, max: number): boolean {
+  const n = inflight.get(name) || 0;
+  if (n >= max) return false;
+  inflight.set(name, n + 1);
+  return true;
+}
+export function release(name: string) {
+  inflight.set(name, Math.max(0, (inflight.get(name) || 1) - 1));
+}
+
+export const intEnv = (name: string, fallback: number): number => {
+  const v = Number((globalThis as any).Netlify?.env?.get?.(name) ?? process.env[name]);
+  return Number.isFinite(v) && v > 0 ? Math.floor(v) : fallback;
+};
+
+export const killSwitchOn = (): boolean => {
+  const v = (globalThis as any).Netlify?.env?.get?.("AI_DISABLED") ?? process.env.AI_DISABLED;
+  return v === "1" || v === "true";
+};
+
+// ---- upstream call ----
+
+export interface UpstreamOptions {
+  apiKey: string;
+  model: string;
+  system: string;
+  messages: { role: "user" | "assistant"; content: string }[];
+  maxTokens: number;
+  temperature?: number;
+  timeoutMs: number;
+  fetchImpl?: typeof fetch;
+}
+
+export async function callAnthropic(o: UpstreamOptions): Promise<{ ok: true; text: string; usage: { input: number; output: number } } | { ok: false; status: number }> {
+  if (!(ALLOWED_MODELS as readonly string[]).includes(o.model)) throw new Error("model_not_allowed");
+  const maxTokens = Math.min(o.maxTokens, 2400); // hard ceiling regardless of caller
+  const res = await (o.fetchImpl || fetch)("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-api-key": o.apiKey, "anthropic-version": "2023-06-01" },
+    // No `tools` are ever sent: these endpoints cannot trigger tool use.
+    body: JSON.stringify({ model: o.model, max_tokens: maxTokens, temperature: o.temperature ?? 0.3, system: o.system, messages: o.messages }),
+    signal: AbortSignal.timeout(o.timeoutMs),
+  });
+  if (!res.ok) return { ok: false, status: res.status };
+  const data: any = await res.json();
+  return {
+    ok: true,
+    text: data?.content?.[0]?.text ?? "",
+    usage: { input: data?.usage?.input_tokens ?? 0, output: data?.usage?.output_tokens ?? 0 },
+  };
+}

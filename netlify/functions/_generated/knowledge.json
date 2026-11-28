@@ -1,0 +1,553 @@
+{
+ "generated": "from content/*.json by build.mjs. Do not edit by hand.",
+ "chunks": [
+  {
+   "id": "profile",
+   "type": "profile",
+   "title": "Fábio Magalhães: profile",
+   "url": "/",
+   "keywords": [
+    "who",
+    "about",
+    "background",
+    "role",
+    "does",
+    "london",
+    "location",
+    "based",
+    "linkedin",
+    "hire",
+    "available",
+    "open"
+   ],
+   "text": "Fábio Magalhães. Connecting business strategy, enterprise technology and AI.. Technology leader specialising in commercial systems architecture, digital transformation, enterprise automation and AI-enabled operating models. Based in London, UK. LinkedIn: https://www.linkedin.com/in/fabio-pinto-magalhaes-4a812940/. Open to permanent enterprise platform and revenue systems leadership roles and to selected fractional or advisory work. Consulting and implementation enquiries for businesses are handled separately through Headless Revenue (https://headlessrevenue.com)."
+  },
+  {
+   "id": "contact",
+   "type": "contact",
+   "title": "How to contact Fábio",
+   "url": "/contact/",
+   "keywords": [
+    "contact",
+    "email",
+    "phone",
+    "reach",
+    "message",
+    "hire",
+    "get",
+    "touch",
+    "speak",
+    "call",
+    "book",
+    "meeting",
+    "linkedin"
+   ],
+   "text": "There is no public email address or phone number. The way to contact Fábio is the contact form at /contact/ (name, email and message); he replies personally. He is also on LinkedIn: https://www.linkedin.com/in/fabio-pinto-magalhaes-4a812940/."
+  },
+  {
+   "id": "exp-staffbase",
+   "type": "experience",
+   "title": "Experience: Staffbase (Enterprise SaaS), current",
+   "url": "/experience/",
+   "keywords": [
+    "Staffbase",
+    "Enterprise SaaS",
+    "Revenue Systems & Processes",
+    "Salesforce",
+    "DealHub",
+    "DocuSign",
+    "Clay",
+    "Gong",
+    "LeanData",
+    "Workato",
+    "HubSpot",
+    "Claude",
+    "MCP"
+   ],
+   "text": "Staffbase (Enterprise SaaS). Function: Revenue Systems & Processes. Current employer. Aligns systems, processes and automation under Commercial Operations. Leads a multidisciplinary Revenue Systems function spanning Salesforce, GTM engineering and martech, as a hands-on player-coach who designs architecture and reviews integrations as well as leading the team. Highlights: Redesigned the enterprise sales process around buyer commitments instead of seller activity. Forecast variance fell from 17% to 6%, and stage exit criteria went from 106 fields to 17 buyer milestones.; Led the move of quoting, approvals and e-signature from Salesforce CPQ to DealHub and DocuSign within a quote-to-invoice operating model.; Led the implementation of Clay as a GTM intelligence layer, and designed the signal-based prospecting and customer success retention and expansion workflows built with Clay and Claude.; Led the Gong rollout across two major regions.; Mapped the lead-to-bill process end to end and led a lean GTM architecture review using BPMN 2.0, stakeholder workshops and Salesforce object and field analysis.; Working on ARR structure remediation: clearer definitions, contract and subscription lifecycle, and automation that flags ARR issues before close.; Company-level Claude organisation administrator, alongside hands-on agent building and AI operations across systems. Leadership: Manages procurement, vendors and external consultants across the commercial technology stack, and works with…"
+  },
+  {
+   "id": "exp-realvnc",
+   "type": "experience",
+   "title": "Experience: RealVNC (PE-backed enterprise software)",
+   "url": "/experience/",
+   "keywords": [
+    "RealVNC",
+    "PE-backed enterprise software",
+    "Revenue Operations and Systems",
+    "Salesforce",
+    "Zuora",
+    "MuleSoft",
+    "Revenue Cloud",
+    "HubSpot",
+    "Gainsight",
+    "CRM Analytics"
+   ],
+   "text": "RealVNC (PE-backed enterprise software). Function: Revenue Operations and Systems. Brought structure to GTM systems, forecasting, revenue data and billing alignment during a move from legacy licensing processes towards recurring revenue. Highlights: Started and ran the GTM Council: forecasting cycles, pipeline health reviews and quarterly business reviews.; Defined the source-of-truth framework and data dictionary across Salesforce, Zuora and BI.; Introduced controlled releases and sandbox-to-production governance. Platform incidents fell by about 40%.; Led the shift to Salesforce Revenue Cloud, MuleSoft and RPA integration. Order processing time fell by about 60% with better data accuracy.; Cut manual forecasting effort by 30+ hours per quarter through AI-driven sales administration, and improved forecast submission accuracy by about 15%. Leadership: Led a cross-functional RevOps team of five. Chaired the Change Management Steering Committee for GTM initiatives. Stack: Salesforce; Zuora; MuleSoft; Revenue Cloud; HubSpot; Gainsight; CRM Analytics."
+  },
+  {
+   "id": "exp-lunio",
+   "type": "experience",
+   "title": "Experience: Lunio (VC-backed B2B SaaS)",
+   "url": "/experience/",
+   "keywords": [
+    "Lunio",
+    "VC-backed B2B SaaS",
+    "Revenue Operations (Salesforce and HubSpot)",
+    "Salesforce",
+    "HubSpot",
+    "Planhat",
+    "ZoomInfo"
+   ],
+   "text": "Lunio (VC-backed B2B SaaS). Function: Revenue Operations (Salesforce and HubSpot). Created structure quickly across CRM, outbound, territories and forecasting in an early scaling SaaS business. Highlights: Led the GTM systems migration and consolidation across Salesforce and HubSpot, defining which platform owns each object and lifecycle step.; Embedded the MEDDPICC qualification framework and the Bowtie lifecycle model into the opportunity lifecycle and Salesforce stages.; Redesigned territories and segmentation, and the MQL to SQO process with clear entry and exit criteria.; Removed 150+ hours of manual processing per quarter by optimising Salesforce order workflows. Leadership: Introduced the reporting cadence across Sales, Marketing and Customer Success. Stack: Salesforce; HubSpot; Planhat; ZoomInfo."
+  },
+  {
+   "id": "exp-farfetch",
+   "type": "experience",
+   "title": "Experience: Farfetch (Global luxury marketplace)",
+   "url": "/experience/",
+   "keywords": [
+    "Farfetch",
+    "Global luxury marketplace",
+    "Revenue Operations, GTM Systems and Salesforce product ownership",
+    "Salesforce",
+    "CRM Analytics",
+    "Zendesk",
+    "Responsys"
+   ],
+   "text": "Farfetch (Global luxury marketplace). Function: Revenue Operations, GTM Systems and Salesforce product ownership. Moved Salesforce from a reactive support tool to a strategic GTM capability, owning the roadmap and backlog in a complex global environment. Highlights: Led the Salesforce Centre of Excellence, aligning delivery, administration, development and architecture teams.; Created a single source of truth across Salesforce, Zendesk, Responsys and internal tools, and resolved 2,500+ historical data discrepancies.; Reduced manual processes by about 35% through automation and simplification.; Built real-time CRM Analytics dashboards for C-level decisions. Forecast accuracy improved by about 30%. Leadership: Ran roadmap, backlog refinement and cross-functional sprint planning. Stack: Salesforce; CRM Analytics; Zendesk; Responsys."
+  },
+  {
+   "id": "exp-hilton-worldwide",
+   "type": "experience",
+   "title": "Experience: Hilton Worldwide (Global hospitality)",
+   "url": "/experience/",
+   "keywords": [
+    "Hilton Worldwide",
+    "Global hospitality",
+    "Commercial Systems and GTM Data Operations",
+    "Salesforce Sales Cloud",
+    "Tableau CRM"
+   ],
+   "text": "Hilton Worldwide (Global hospitality). Function: Commercial Systems and GTM Data Operations. Owned the Salesforce product roadmap across commercial, sales and operational goals, in an estate of 7,000+ users and 100+ business units. Highlights: Led global Salesforce governance and administration for Sales Cloud, improving scalability, security and compliance.; Reduced manual administration by about 40% through automation and governance rules.; Improved data integrity, role-based access control and ISO 27001 compliance.; Built TAM segmentation and predictive lead scoring, and executive dashboards that raised visibility of revenue. Leadership: Managed a team of five analysts and worked with senior and C-level stakeholders. Stack: Salesforce Sales Cloud; Tableau CRM."
+  },
+  {
+   "id": "case-commercial-execution",
+   "type": "case-study",
+   "title": "Case study: A sales process built on buyer commitments",
+   "url": "/portfolio/commercial-execution/",
+   "status": "Delivered, still evolving",
+   "keywords": [
+    "Enterprise SaaS company",
+    "A sales process built on buyer commitments",
+    "Salesforce",
+    "DealHub CPQ",
+    "DocuSign",
+    "Lead",
+    "Buyer milestones",
+    "Buying group",
+    "Quote and approval",
+    "Contract",
+    "Order handoff"
+   ],
+   "text": "Case study (anonymised, not attributed to a named employer): A sales process built on buyer commitments. Industry: Enterprise SaaS company. Status: Delivered, still evolving. Contribution level: Led. Redesigned an enterprise sales process around what buyers commit to rather than what sellers do, and modernised the commercial execution layer of quoting, approvals and contracts as part of one lead-to-order architecture. Results: Forecast variance reduced from 17% to 6%; Stage exit criteria cut from 106 administrative fields to 17 buyer milestones Key figures: 17% to 6% Forecast variance, 106 to 17 Stage exit criteria. Stack: Salesforce; DealHub CPQ; DocuSign. Design decisions: Replace seller activities with measurable buyer signals, exit criteria and milestone-based progression. Reduce the exit criteria to 17 critical buyer milestones, so progression is simpler for sellers and more reliable for forecasting. Map buying groups and build multi-threading into opportunity management, so stakeholder coverage is visible. Embed sales engineering and executive sponsorship into the opportunity lifecycle. Add early commercial risk signals for pricing, product fit, legal, procurement and competitive threats, so people can intervene sooner. Treat CPQ as part of the operating model, not a standalone quoting tool: pricing, approvals and governance aligned to the same buyer milestones.. My role: I led the design of the operating model and the commercial architecture, and led the move of quoti…"
+  },
+  {
+   "id": "case-single-source-of-truth",
+   "type": "case-study",
+   "title": "Case study: One source of truth across CRM, support, marketing and BI",
+   "url": "/portfolio/single-source-of-truth/",
+   "status": "Delivered",
+   "keywords": [
+    "Global luxury e-commerce marketplace",
+    "One source of truth across CRM, support, marketing and BI",
+    "Salesforce",
+    "Zendesk",
+    "Responsys",
+    "CRM Analytics",
+    "Conflicting records",
+    "Ownership defined per system",
+    "Reconciliation",
+    "Governed source of truth",
+    "Executive dashboards"
+   ],
+   "text": "Case study (anonymised, not attributed to a named employer): One source of truth across CRM, support, marketing and BI. Industry: Global luxury e-commerce marketplace. Status: Delivered. Contribution level: Led. Turned Salesforce from a reactive support tool into a governed commercial platform, and agreed which system owns each record across CRM, support, marketing and reporting. Results: 2,500+ historical data discrepancies resolved; Forecast accuracy improved by about 30%; About 35% fewer manual processes through automation and simplification Key figures: 2,500+ Data discrepancies resolved, ~30% Forecast accuracy improvement, ~35% Fewer manual processes. Stack: Salesforce; Zendesk; Responsys; CRM Analytics. Design decisions: Decide which platform owns customer, account, lifecycle and reporting data wherever systems held competing versions. Reconcile the records against those ownership decisions and resolve the historical discrepancies. Run Salesforce as a product, with a roadmap, backlog refinement and cross-functional sprint planning. Establish a Salesforce Centre of Excellence that aligned delivery, administration, development and architecture teams. Simplify and automate manual processes rather than adding new ones. Build real-time CRM Analytics dashboards for C-level decisions on top of the governed data.. My role: I was the Salesforce product owner and led the Centre of Excellence, covering both the roadmap and the data ownership decisions."
+  },
+  {
+   "id": "case-enterprise-governance",
+   "type": "case-study",
+   "title": "Case study: Governing Salesforce at enterprise scale",
+   "url": "/portfolio/enterprise-governance/",
+   "status": "Delivered",
+   "keywords": [
+    "Global hospitality enterprise",
+    "Governing Salesforce at enterprise scale",
+    "Salesforce Sales Cloud",
+    "Tableau CRM",
+    "Roadmap",
+    "Platform standards",
+    "Access control",
+    "Compliance",
+    "Executive reporting"
+   ],
+   "text": "Case study (anonymised, not attributed to a named employer): Governing Salesforce at enterprise scale. Industry: Global hospitality enterprise. Status: Delivered. Contribution level: Owned. Owned the Salesforce product roadmap and global governance for a very large estate, balancing consistent standards with the needs of many business units. Results: 7,000+ users across 100+ business units; About 40% less manual administration through automation and governance rules Key figures: 7,000+ Users governed, 100+ Business units, ~40% Less manual administration. Stack: Salesforce Sales Cloud; Tableau CRM. Design decisions: Own one product roadmap across commercial, sales and operational goals, working with senior and C-level stakeholders. Set global governance and administration standards for Sales Cloud. Apply role-based access control and align the platform with ISO 27001 compliance. Replace manual administration with automation and governance rules. Raise adoption through training and process standardisation. Add TAM segmentation and predictive lead scoring to direct sales effort, and executive dashboards for leadership visibility.. My role: I owned the Salesforce roadmap and managed a team of five analysts."
+  },
+  {
+   "id": "case-recurring-revenue-integrity",
+   "type": "case-study",
+   "title": "Case study: Recurring revenue integrity and ARR architecture",
+   "url": "/portfolio/recurring-revenue-integrity/",
+   "status": "In progress",
+   "keywords": [
+    "Enterprise SaaS company",
+    "Recurring revenue integrity and ARR architecture",
+    "Salesforce",
+    "Downstream reporting and BI",
+    "Contract",
+    "Subscription",
+    "ARR movement",
+    "Renewal",
+    "Reporting"
+   ],
+   "text": "Case study (anonymised, not attributed to a named employer): Recurring revenue integrity and ARR architecture. Industry: Enterprise SaaS company. Status: In progress. Contribution level: Led. Remediating how annual recurring revenue is calculated and governed, so contract and subscription data, churn and currency effects can be trusted by Finance, the board and investors. Results: Live automation now flags ARR issues ahead of close, reducing manual effort in reporting cycles Key figures: Live ARR issues flagged ahead of close. Stack: Salesforce; Downstream reporting and BI. Design decisions: Define which contract is active, which drives ARR and renewal timing, and how amendments, expansions and contractions are classified. Govern the subscription dates: contract and subscription start and end, renewal, amendment effective, cancellation and ARR effective dates. Create a churn taxonomy that separates logo churn, subscription churn, product churn, contraction, downgrade and non-renewal. Separate currency-driven movement from commercial ARR movement. Replace opaque formula and flow logic with a more auditable model.. My role: I am leading the remediation: the definitions, the data model and the dependency mapping across systems and reporting."
+  },
+  {
+   "id": "case-gtm-intelligence-layer",
+   "type": "case-study",
+   "title": "Case study: A GTM intelligence layer for account data and prioritisation",
+   "url": "/portfolio/gtm-intelligence-layer/",
+   "status": "Delivered, still evolving",
+   "keywords": [
+    "Enterprise SaaS company",
+    "A GTM intelligence layer for account data and prioritisation",
+    "Clay",
+    "Salesforce",
+    "LeanData",
+    "ZoomInfo",
+    "Gong",
+    "Claude",
+    "Account created",
+    "Identity check",
+    "Waterfall enrichment",
+    "Signal scoring",
+    "Routing",
+    "Seller action"
+   ],
+   "text": "Case study (anonymised, not attributed to a named employer): A GTM intelligence layer for account data and prioritisation. Industry: Enterprise SaaS company. Status: Delivered, still evolving. Contribution level: Led. Built a signal-driven enrichment and orchestration layer so go-to-market teams work from trusted account data and act on real buying signals instead of manual research. Results: Signal-based prospecting and customer success workflows built with Clay and Claude; Enrichment depth matched to account value instead of one-size-fits-all Key figures: Tiered Enrichment by account value, Signal-based Prospecting and retention workflows. Stack: Clay; Salesforce; LeanData; ZoomInfo; Gong; Claude. Design decisions: Resolve identity against existing records before creating or enriching anything, using domain, legal entity, hierarchy and geography rather than name similarity alone. Define who may create, enrich, approve, overwrite and merge records, with auditable change history. Set attribute-level rules: approved source precedence, freshness, confidence and field locking, so lower-trust bulk data cannot overwrite verified fields. Segment enrichment: lower-cost sources for non-critical accounts, and Clay-led, signal-rich enrichment for strategic and top accounts. Cache results, set refresh triggers and avoid duplicate vendor calls, so spend follows account value. Prevent duplicates at entry and route uncertain matches to steward review with safe merge rules.. My role: I led…"
+  },
+  {
+   "id": "case-lean-process-architecture",
+   "type": "case-study",
+   "title": "Case study: Lean GTM architecture and lead-to-bill process design",
+   "url": "/portfolio/lean-process-architecture/",
+   "status": "Delivered",
+   "keywords": [
+    "Enterprise SaaS company",
+    "Lean GTM architecture and lead-to-bill process design",
+    "BPMN 2.0",
+    "Lucidchart",
+    "Salesforce",
+    "Discovery workshops",
+    "As-is mapping",
+    "Waste and debt identified",
+    "Lean to-be design",
+    "Greenfield design inputs"
+   ],
+   "text": "Case study (anonymised, not attributed to a named employer): Lean GTM architecture and lead-to-bill process design. Industry: Enterprise SaaS company. Status: Delivered. Contribution level: Led. Mapped the lead-to-bill lifecycle end to end and led a lean review of GTM processes and systems, removing waste and creating a clean foundation for the Salesforce greenfield, quoting and ARR governance. Results: As-is and to-be lean process maps across the revenue lifecycle; Process and system inputs for the Salesforce greenfield, CPQ implementation and ARR governance Key figures: As-is and to-be Lead-to-bill process maps, BPMN 2.0 Process notation. Stack: BPMN 2.0; Lucidchart; Salesforce. Design decisions: Run structured discovery: stakeholder interviews, cross-functional workshops, and current-state and future-state design sessions. Document the lead-to-bill process from lead capture through opportunity, quote, contract, ARR recognition and billing handoff. Create as-is and to-be BPMN 2.0 maps with clear ownership, dependencies, handoffs, system touchpoints and bottlenecks. Repair the funnel by clarifying lifecycle stages, SDR to AE handoffs, opportunity creation criteria, disqualification and closed-lost reasons, and recycling logic. Simplify the system of record by reviewing custom objects, redundant and unused fields, required fields, picklists, page layouts, validation rules and flows. Capture the findings in a data dictionary, an ownership matrix and dependency maps.. My role:…"
+  },
+  {
+   "id": "case-platform-modernisation",
+   "type": "case-study",
+   "title": "Case study: Modernising a recurring revenue platform",
+   "url": "/portfolio/platform-modernisation/",
+   "status": "Delivered",
+   "keywords": [
+    "PE-backed enterprise software company",
+    "Modernising a recurring revenue platform",
+    "Salesforce",
+    "Revenue Cloud",
+    "MuleSoft",
+    "Zuora",
+    "RPA",
+    "Source-of-truth principles",
+    "Data dictionary",
+    "Integration specifications",
+    "Controlled releases",
+    "Order-to-billing automation"
+   ],
+   "text": "Case study (anonymised, not attributed to a named employer): Modernising a recurring revenue platform. Industry: PE-backed enterprise software company. Status: Delivered. Contribution level: Led. Moved a business from legacy licensing-style processes to a governed recurring-revenue platform across Salesforce, MuleSoft and Zuora, with release governance that made change safe. Results: Order processing time reduced by about 60%, with better data accuracy; Platform incidents reduced by about 40% through controlled releases Key figures: ~60% Faster order processing, ~40% Fewer platform incidents. Stack: Salesforce; Revenue Cloud; MuleSoft; Zuora; RPA. Design decisions: Define source-of-truth principles, data dictionaries and ownership for commercial and billing data across Salesforce, Zuora, MuleSoft and BI. Document integration specifications between Salesforce, Zuora, finance and operational platforms before building: mappings, dependencies and expected data flows. Lead the shift to Salesforce Revenue Cloud, MuleSoft and RPA integration. Introduce controlled Salesforce deployments, with sandbox-to-production promotion and documentation standards. Manage object, field, automation and integration changes with awareness of downstream dependencies.. My role: I led the transformation as head of revenue operations, managing a cross-functional team of five."
+  },
+  {
+   "id": "case-decision-infrastructure",
+   "type": "case-study",
+   "title": "Case study: A forecasting cadence and executive dashboards",
+   "url": "/portfolio/decision-infrastructure/",
+   "status": "Delivered",
+   "keywords": [
+    "PE-backed enterprise software company",
+    "A forecasting cadence and executive dashboards",
+    "Salesforce",
+    "CRM Analytics",
+    "Zuora",
+    "HubSpot",
+    "GTM council",
+    "Forecast submission",
+    "Pipeline health review",
+    "Executive dashboards",
+    "Monthly operating review"
+   ],
+   "text": "Case study (anonymised, not attributed to a named employer): A forecasting cadence and executive dashboards. Industry: PE-backed enterprise software company. Status: Delivered. Contribution level: Led. Replaced manual, disputed reporting with a structured forecasting cadence, a forecasting framework and executive dashboards that leadership could rely on. Results: 30+ hours per quarter of manual forecasting effort removed through AI-driven sales administration; Forecast submission accuracy improved by about 15% Key figures: 30+ hrs Manual forecasting saved per quarter, ~15% Forecast submission accuracy improvement. Stack: Salesforce; CRM Analytics; Zuora; HubSpot. Design decisions: Start and run a GTM council with forecasting cycles, pipeline health reviews and quarterly business reviews. Introduce a structured forecasting framework with a consistent submission process. Build GTM performance dashboards in CRM Analytics for pipeline, forecast, retention movement, rep performance and coverage. Build SaaS metrics dashboards covering CAC, LTV, churn and pipeline health. Set a monthly operating review cadence with sales leadership. Align sales stages to buyer-centric milestones, and use AI-driven sales administration to cut manual forecasting effort.. My role: I started and owned the GTM council and led the forecasting framework and dashboards."
+  },
+  {
+   "id": "certifications",
+   "type": "certifications",
+   "title": "Certifications",
+   "url": "/credentials/",
+   "keywords": [
+    "certification",
+    "certifications",
+    "certified",
+    "certificate",
+    "salesforce",
+    "claude",
+    "anthropic",
+    "agentforce",
+    "gong",
+    "zuora",
+    "six",
+    "sigma",
+    "credentials",
+    "qualification",
+    "exam"
+   ],
+   "text": "Certifications held: Platform Data Architect (Salesforce); Platform Administrator II (Salesforce); Business Analyst (Salesforce); Platform App Builder (Salesforce); Agentforce Sales Consultant (Salesforce); Marketing Cloud Engagement Specialist (Salesforce); Platform Foundations (Salesforce); Platform Administrator (Salesforce); Claude Certified Associate, Foundations (Anthropic); Program Manager Launch Certified (Gong); Billing Certified Solution Architect (Zuora); Six Sigma Certified (Six Sigma). No dates or levels are published, and no other certifications should be claimed."
+  },
+  {
+   "id": "platforms",
+   "type": "capabilities",
+   "title": "Platforms and tools",
+   "url": "/credentials/",
+   "keywords": [
+    "platform",
+    "platforms",
+    "tool",
+    "tools",
+    "stack",
+    "technology",
+    "salesforce",
+    "hubspot",
+    "dealhub",
+    "clay",
+    "workday",
+    "cpq",
+    "zoominfo"
+   ],
+   "text": "Platforms I implement, integrate and govern: Quote to cash and contracts: Salesforce Revenue Cloud, DealHub, Trumpet, Ironclad, DocuSign, Workday. CRM and lead routing: HubSpot, LeanData, Traction Complete. Data, enrichment and quality: Clay, ZoomInfo, Lusha, Dun & Bradstreet, Cloudingo."
+  },
+  {
+   "id": "ai-lead-agent-orchestration-and-ai-operating-mod",
+   "type": "ai-project",
+   "title": "AI (lead): Agent orchestration and AI operating model",
+   "url": "/ai/",
+   "status": "In development",
+   "keywords": [
+    "Agent orchestration and AI operating model",
+    "Claude Code",
+    "MCP",
+    "Salesforce",
+    "HubSpot",
+    "Clay"
+   ],
+   "text": "Agent orchestration and AI operating model. Status: In development. The operating model behind AI work: shared business context, role-based permissions, bounded agent roles, human approval for sensitive actions and an audit trail. Designed to be reused from one company to the next. Problem: AI work that grows tool by tool, without shared context, permissions or accountability. My contribution: Designing the operating model: agent roles and contracts, change-control levels, connector permissions and decision records. In practice: A portable revenue architecture operating system with specialist agent roles and a staged approach from read-only discovery to controlled change. Technology: Claude Code; MCP; Salesforce; HubSpot; Clay."
+  },
+  {
+   "id": "ai-lead-claude-enterprise-administration-and-gov",
+   "type": "ai-project",
+   "title": "AI (lead): Claude Enterprise administration and governance",
+   "url": "/ai/",
+   "status": "Implemented",
+   "keywords": [
+    "Claude Enterprise administration and governance",
+    "Claude Platform"
+   ],
+   "text": "Claude Enterprise administration and governance. Status: Implemented. Running the platform side of AI inside a company, alongside hands-on agent building. Problem: Giving a whole company access to AI consistently and under control. My contribution: Company-level organisation administrator: access and configuration. In practice: Claude organisation administration at an enterprise SaaS company. Technology: Claude Platform."
+  },
+  {
+   "id": "ai-build-insight-to-action-automation",
+   "type": "ai-project",
+   "title": "AI (build): Insight-to-action automation",
+   "url": "/ai/",
+   "status": "Implemented",
+   "keywords": [
+    "Insight-to-action automation",
+    "Salesforce"
+   ],
+   "text": "Insight-to-action automation. Status: Implemented. Turning data and reporting into governed action instead of another dashboard: detect the issue early, route it to the owner, record the outcome. Problem: ARR issues surfacing only at close, forcing manual reconciliation in reporting cycles. My contribution: Designed the logic and requirements, delivered with the team. In practice: Automation that flags ARR issues ahead of close, reducing manual effort in reporting cycles. Technology: Salesforce."
+  },
+  {
+   "id": "ai-build-signal-driven-ai-automation",
+   "type": "ai-project",
+   "title": "AI (build): Signal-driven AI automation",
+   "url": "/ai/",
+   "status": "Implemented",
+   "keywords": [
+    "Signal-driven AI automation",
+    "Clay",
+    "Claude",
+    "Salesforce",
+    "Gong"
+   ],
+   "text": "Signal-driven AI automation. Status: Implemented. Agents and automations triggered by real buying and customer signals, using verified account context before any action is taken. Problem: Account research and follow-up driven by manual searching rather than live signals. My contribution: Designed the workflows and requirements, delivered with the team. In practice: Signal-based prospecting and customer success retention and expansion workflows built with Clay and Claude. Technology: Clay; Claude; Salesforce; Gong."
+  },
+  {
+   "id": "ai-build-agentic-sales-to-onboarding-handoff",
+   "type": "ai-project",
+   "title": "AI (build): Agentic sales-to-onboarding handoff",
+   "url": "/ai/",
+   "status": "Concept",
+   "keywords": [
+    "Agentic sales-to-onboarding handoff",
+    "Gong",
+    "Salesforce",
+    "DealHub",
+    "Claude"
+   ],
+   "text": "Agentic sales-to-onboarding handoff. Status: Concept. Carrying customer intent, commitments and contracted scope from sale to onboarding, so nothing is rediscovered after signature. A person reviews before anything reaches the customer. Problem: Customer intent and promises get lost between the sale and onboarding, so implementation has to rediscover them. My contribution: Designed the workflow and its controls: evidence sources, scope-mismatch checks and human review. In practice: A close-to-onboard context agent: a brief of why the customer bought, what was contracted and what was promised. Technology: Gong; Salesforce; DealHub; Claude."
+  },
+  {
+   "id": "ai-build-business-copilots-and-agents",
+   "type": "ai-project",
+   "title": "AI (build): Business copilots and agents",
+   "url": "/ai/",
+   "status": "Production",
+   "keywords": [
+    "Business copilots and agents",
+    "Claude API",
+    "Serverless function"
+   ],
+   "text": "Business copilots and agents. Status: Production. Bounded agents and copilots that prepare, summarise and recommend, while people keep approval of anything sensitive. Problem: Answering questions about my background instantly, without a general-purpose chatbot drifting off-topic. My contribution: Built and run it: a scoped prompt, input limits and prompt-injection guards. In practice: The copilot on this site: scoped to questions about my background. Technology: Claude API; Serverless function."
+  },
+  {
+   "id": "ai-platforms",
+   "type": "ai-project",
+   "title": "AI platforms",
+   "url": "/ai/",
+   "keywords": [
+    "claude",
+    "agentforce",
+    "gemini",
+    "workday",
+    "platform",
+    "ai",
+    "agents"
+   ],
+   "text": "AI platforms: Claude Platform (Hands-on): Organisation administration, agent building and MCP integrations. Agentforce (Certified): Salesforce-native agents. Agentforce Sales Consultant certified. Workday (Data alignment): Customer and finance data alignment with Salesforce. Gemini Platform (Exploring): Evaluating for agent workflows. Principles: Bounded autonomy: Agents draft, prepare and recommend. People approve anything with a financial, contractual or customer impact. Source systems stay authoritative: An AI suggestion is never the contract, the price or the record. The system of record decides. Auditable by design: Keep the inputs, model and prompt version, checks, approvals and outcomes for every action. Measure before claiming: Baseline, result and cost per successful task. Capacity released is not the same as cash saved. Enterprise AI maturity levels: Personal productivity; Task automation; Process orchestration; Enterprise AI architecture; AI-native operating model."
+  },
+  {
+   "id": "lab-process-architect",
+   "type": "prototype",
+   "title": "Lab prototype: AI Business Process Architect",
+   "url": "/lab/process-architect/",
+   "status": "Working prototype",
+   "keywords": [
+    "AI Business Process Architect",
+    "Claude API",
+    "Serverless function",
+    "Schema validation",
+    "SVG diagram",
+    "lab",
+    "prototype",
+    "demo"
+   ],
+   "text": "AI Business Process Architect. Status: Working prototype (a prototype, not a production system). Describe a business process in plain English and get a structured architecture: stages, actors, systems, rules, validations, data dependencies, handoffs, exceptions, automation opportunities and human approvals, with a swimlane diagram and JSON you can edit. Demonstrates: Turning an informal process description into a governed, machine-readable architecture.; Designing for reliable AI output: a fixed schema, server-side validation and graceful fallbacks.; Keeping a person in control: every part of the result can be inspected and changed. Under the hood: A serverless endpoint calls the language model with a process-only prompt and a strict JSON schema.; The response is validated and normalised on the server before the browser sees it.; Controls on the public endpoint: origin check, input limit, token cap and rate limits.; Predefined scenarios load instantly with no AI call, so the prototype works even if AI is unavailable.."
+  },
+  {
+   "id": "lab-ai-control-center",
+   "type": "prototype",
+   "title": "Lab prototype: Enterprise AI Control Center",
+   "url": "/lab/ai-control-center/",
+   "status": "Working prototype",
+   "keywords": [
+    "Enterprise AI Control Center",
+    "Interactive application",
+    "RBAC",
+    "Cost estimation",
+    "Audit logging",
+    "lab",
+    "prototype",
+    "demo"
+   ],
+   "text": "Enterprise AI Control Center. Status: Working prototype (a prototype, not a production system). Manage the AI agents of a synthetic enterprise: registry, instructions, ownership, model choice, tool permissions, role-based access, approval policies, execution history, token consumption, estimated cost, audit log and errors. Demonstrates: What governing AI agents at enterprise scale looks like: ownership, least-privilege access and human approval.; Making AI economics visible: tokens, cost per run and the cost impact of choosing a different model.; Traceability: every configuration change and decision is written to an audit log. Under the hood: Synthetic company, agents and 14 days of generated run history, with illustrative model rates.; Role switching enforces what each role can view, run, approve and edit.; Approval policies decide whether a run completes or waits for a person.; Changing a model or permission updates the cost view and writes an audit entry.."
+  },
+  {
+   "id": "lab-sherlock",
+   "type": "agent",
+   "title": "Agent in production: Sherlock: Salesforce diagnostics agent",
+   "url": "/lab/sherlock/",
+   "status": "Production",
+   "keywords": [
+    "Sherlock: Salesforce diagnostics agent",
+    "agent",
+    "agents",
+    "lab",
+    "jira",
+    "slack",
+    "diagnostics"
+   ],
+   "text": "Sherlock: Salesforce diagnostics agent. Status: Production. Fábio's role: Led (architected and designed under his leadership; built by the team he led, so it is a leadership contribution, not hands-on coding). A diagnostic agent for a complex Salesforce environment. Deterministic checks establish the facts, and AI interprets them into prioritised recommendations that people can act on. How it flows: Salesforce org; Deterministic checks; AI interpretation; Prioritised recommendations; Routed for follow-up. What it does: Runs deterministic checks across a complex Salesforce org, so findings are repeatable facts rather than guesses.; Uses AI to interpret the results and explain what matters and why.; Prioritises the recommendations, so the team knows what to fix first.; Designed to route findings into Jira and Slack for follow-up. Controls: Facts first, AI second: the checks establish what is true, and AI is used to interpret and prioritise.; Built for an environment that is complex and thinly documented, where no one person holds the whole picture.; The output is recommendations that people act on through their normal workflow.. Not linked to any named employer."
+  },
+  {
+   "id": "lab-jira-dev-agents",
+   "type": "agent",
+   "title": "Agent in production: Jira-triggered development agents",
+   "url": "/lab/jira-dev-agents/",
+   "status": "Production",
+   "keywords": [
+    "Jira-triggered development agents",
+    "agent",
+    "agents",
+    "lab",
+    "jira",
+    "slack",
+    "diagnostics"
+   ],
+   "text": "Jira-triggered development agents. Status: Production. Fábio's role: Led (architected and designed under his leadership; built by the team he led, so it is a leadership contribution, not hands-on coding). A framework where Jira jobs are handed to AI agents for Salesforce development work, with reusable instructions, shared context, validation, human approval and controlled deployment. How it flows: Jira job assigned; Agent picks it up; Engineering and business context; Claude-assisted development; Validation; Human approval; Controlled deployment. What it does: A Jira job is assigned to an agent, so AI work enters the same workflow as the rest of the team's work.; Three agent types: Auto Dev carries out development jobs, Researcher investigates and gathers context, and Impact Analysis assesses what a change affects.; Reusable instructions and shared engineering and business context keep the agents consistent.; Claude assists the development, then validation and human approval come before controlled deployment. Controls: Agent management: which agents exist and what each is allowed to do.; Environment-specific configuration, so an agent is set up per environment.; Secrets held in a vault, not in prompts or code.; Validation and a person's approval before anything is deployed.. Not linked to any named employer."
+  },
+  {
+   "id": "framework",
+   "type": "framework",
+   "title": "Revenue architecture framework library",
+   "url": "/framework/",
+   "keywords": [
+    "framework",
+    "frameworks",
+    "library",
+    "playbook",
+    "operating",
+    "model",
+    "architecture",
+    "layers",
+    "domains"
+   ],
+   "text": "My revenue architecture operating system. Over several years I have turned how I work into a library of around 50 frameworks, explainers and playbooks: how a revenue systems function is run, how data is governed, how deals are priced and approved, how forecasts are made. It is the thinking behind my work and the starting point I bring to a new team. Authored frameworks, version 1.0, 2026. Domains: Revenue systems strategy and value (How a revenue systems function is run, prioritised and measured, from operating model to value scorecard.); Go-to-market and demand (Market sizing, ideal customer profiles, segmentation, qualification, territories and routing.); Account management (Hierarchies, relationships, ownership and golden records for accounts.); Commercial and quote-to-cash (Deal desk, pricing, partner-to-cash, commissions, forecasting and product data.); Customer lifecycle (Adoption, retention, expansion and advocacy, and joiners, movers and leavers.); Master data management (Domains, golden records, governance and stewardship.); Data quality and architecture (Quality dimensions and process, migration, lineage, contracts, canonical models and governance.); Salesforce and integration (Integration patterns, platform limits and release governance.). Layers: Business strategy, Operating model, Business architecture, Technology architecture, Intelligence and automation."
+  },
+  {
+   "id": "pillars",
+   "type": "capabilities",
+   "title": "Capability pillars",
+   "url": "/",
+   "keywords": [
+    "capability",
+    "capabilities",
+    "skills",
+    "pillars",
+    "cpq",
+    "revenue",
+    "architecture",
+    "data",
+    "governance"
+   ],
+   "text": "Business Transformation: Process discovery, BPMN, operating models and ownership, so that systems are built around how the business actually works. Delivered: Lead-to-bill process mapping across GTM, systems and finance; Lean GTM architecture review using BPMN 2.0 and stakeholder workshops; Sales process redesigned around buyer commitments. In development: AI-enabled process discovery and documentation workflows. Systems Architecture: Salesforce, CPQ, billing, integrations and data models, with clear systems of record and governance. Delivered: Salesforce platform ownership and governance at enterprise scale; CPQ and quote-to-cash redesign; Source-of-truth and data dictionary frameworks across CRM, billing and BI; Integration specifications across Salesforce, MuleSoft, Zuora and DealHub. In development: Canonical customer identity and data ownership model; Data lineage and observability. Enterprise AI: Agents, orchestration and governance: moving AI from personal productivity to controlled, measurable business use. Delivered: Company-level Claude organisation administration; Designing agent-based GTM workflows with Clay and Claude; Signal-based prospecting and customer success workflows with Clay and Claude. In development: AI governance and risk controls; Agent evaluation and observability; AI economics and business cases. Technology Leadership: Strategy, vendors, budgets and delivery governance, with a hands-on view of the platforms I lead. Delivered: Leading a multidiscip…"
+  }
+ ]
+}

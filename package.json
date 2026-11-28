@@ -1,0 +1,13 @@
+{
+  "name": "fabiomagalhaes-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Static portfolio site with two Netlify Functions. Build: node build.mjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
