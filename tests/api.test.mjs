@@ -51,7 +51,7 @@ test('daily budget is atomic: 60 parallel requests, limit 10 -> exactly 10 grant
   const s = casStore();
   const res = await Promise.all(Array.from({ length: 60 }, () => takeDailyBudget(s, 'copilot', 10).catch(() => ({ ok: false, err: true }))));
   assert.equal(res.filter((r) => r.ok).length, 10);
-  assert.equal(JSON.parse(s.peek('copilot/' + new Date().toISOString().slice(0, 10)).data).used, 10);
+  assert.equal(JSON.parse(s.peek('budget/copilot/' + new Date().toISOString().slice(0, 10)).data).used, 10);
 });
 
 test('fail closed: budget store down -> 503 and the model is never called', async () => {
@@ -195,4 +195,30 @@ test('kill switch refuses everything without calling the model', async () => {
   assert.equal(a.status, 503);
   assert.equal(b.status, 503);
   assert.equal(f.calls, 0);
+});
+
+test('per-IP limit holds across "instances" (shared store): 7th architect request from one IP -> 429; another IP unaffected', async () => {
+  const s = casStore(); // one shared store stands in for Blobs; each call below behaves like a separate cold instance
+  const f = spy(okModel(JSON.stringify({ title: 'T', summary: 's', actors: [{ id: 'a1', name: 'A', responsibility: 'r' }], systems: [{ name: 'S', role: 'r' }], stages: [{ id: 's1', name: 'One', actor: 'a1', system: 'S', description: 'd' }, { id: 's2', name: 'Two', actor: 'a1', system: 'S', description: 'd' }] })));
+  const call = (ip) => architect(req('/api/process-architect', { text: TICKET }), { ip }, { store: s, fetchImpl: f, apiKey: 'k' }).then((r) => r.status);
+  const burst = await Promise.all(Array.from({ length: 12 }, () => call('203.0.113.9')));
+  assert.equal(burst.filter((x) => x === 200).length, 6);
+  assert.equal(burst.filter((x) => x === 429).length, 6);
+  assert.equal(await call('198.51.100.7'), 200);
+  assert.equal(f.calls, 7);
+});
+
+test('per-IP limit on the copilot: 21st request from one IP in the window -> 429 with a human message', async () => {
+  const s = casStore();
+  const f = spy(okModel('Fine.'));
+  const out = [];
+  for (let i = 0; i < 22; i++) out.push(await copilot(req('/api/copilot', ask('What certifications does he hold?')), { ip: '203.0.113.50' }, { store: s, fetchImpl: f, apiKey: 'k' }));
+  assert.equal(out.filter((r) => r.status === 200).length, 20);
+  assert.equal(out[21].status, 429);
+  assert.match((await out[21].json()).error, /too quickly/);
+});
+
+test('missing API key is reported only after limits (so limits can be exercised on previews)', async () => {
+  const r = await copilot(req('/api/copilot', ask('hello there')), { ip: '203.0.113.77' }, { store: casStore(), fetchImpl: spy(okModel('x')), apiKey: '' });
+  assert.equal(r.status, 503);
 });

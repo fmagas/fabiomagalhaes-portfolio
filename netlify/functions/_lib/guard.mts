@@ -65,18 +65,12 @@ export interface CounterStore {
 export const dayKey = (now = new Date()) => now.toISOString().slice(0, 10);
 
 /**
- * Atomically takes one unit from today's budget. Returns {ok:true} if the unit was granted,
- * {ok:false, reason:"limit"} if the budget is spent. Throws if the store is unavailable, so the
- * caller can fail closed.
+ * Atomically takes one unit from the counter at `key` (compare-and-swap, safe across instances).
+ * Returns {ok:false, reason:"limit"} once `limit` units are used. Throws if the store is
+ * unavailable, so the caller can fail closed.
  */
-export async function takeDailyBudget(
-  store: CounterStore,
-  name: string,
-  limit: number,
-  now = new Date()
-): Promise<{ ok: boolean; used: number; reason?: "limit" }> {
-  const key = `${name}/${dayKey(now)}`;
-  for (let attempt = 0; attempt < 8; attempt++) {
+export async function takeCounter(store: CounterStore, key: string, limit: number): Promise<{ ok: boolean; used: number; reason?: "limit" }> {
+  for (let attempt = 0; attempt < 30; attempt++) {
     const cur = await store.getWithMetadata(key);
     let used = 0;
     let etag: string | undefined;
@@ -89,10 +83,27 @@ export async function takeDailyBudget(
     const res = cur && etag ? await store.set(key, next, { onlyIfMatch: etag }) : await store.set(key, next, { onlyIfNew: true });
     if (res.modified) return { ok: true, used: used + 1 };
     // Someone else won the race: re-read and retry.
-    await new Promise((r) => setTimeout(r, 15 + Math.random() * 35));
+    await new Promise((r) => setTimeout(r, 10 + Math.random() * 40 * Math.min(4, 1 + attempt / 5)));
   }
-  throw new Error("budget_contention");
+  throw new Error("counter_contention");
 }
+
+/** Global daily budget for an endpoint. */
+export const takeDailyBudget = (store: CounterStore, name: string, limit: number, now = new Date()) => takeCounter(store, `budget/${name}/${dayKey(now)}`, limit);
+
+/**
+ * Per-client fixed-window limit kept in the shared store, so it holds across function instances
+ * (unlike an in-memory Map). The IP is hashed before use so raw addresses are never stored.
+ */
+export async function takeIpWindow(store: CounterStore, name: string, ip: string, limit: number, windowSec: number, now = Date.now()) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${name}|${ip}`));
+  const id = [...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const win = Math.floor(now / 1000 / windowSec);
+  return takeCounter(store, `ip/${name}/${id}/${win}`, limit);
+}
+
+export const clientIp = (req: Request, context: { ip?: string } | undefined): string =>
+  context?.ip || req.headers.get("x-nf-client-connection-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
 
 export async function defaultStore(): Promise<CounterStore> {
   const { getStore } = await import("@netlify/blobs");

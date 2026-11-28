@@ -1,5 +1,5 @@
 import type { Context, Config } from "@netlify/functions";
-import { ALLOWED_MODELS, acquire, callAnthropic, defaultStore, intEnv, json, killSwitchOn, originAllowed, readJson, release, takeDailyBudget, type CounterStore } from "./_lib/guard.mts";
+import { ALLOWED_MODELS, acquire, callAnthropic, defaultStore, intEnv, json, killSwitchOn, originAllowed, readJson, release, takeDailyBudget, takeIpWindow, clientIp, type CounterStore } from "./_lib/guard.mts";
 import { retrieve, type Chunk } from "./_lib/retrieve.mts";
 import knowledge from "./_generated/knowledge.json" with { type: "json" };
 
@@ -85,7 +85,7 @@ function validate(body: any): { ok: true; messages: Msg[] } | { ok: false; error
   return { ok: true, messages };
 }
 
-export async function handle(req: Request, _context: Context, deps: { store?: CounterStore; fetchImpl?: typeof fetch; apiKey?: string } = {}) {
+export async function handle(req: Request, _ctx: Context, deps: { store?: CounterStore; fetchImpl?: typeof fetch; apiKey?: string } = {}) {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   if (!originAllowed(req)) return json({ error: "Forbidden" }, 403);
   if (killSwitchOn()) return json({ error: "The copilot is paused for today. Please use the contact form instead." }, 503);
@@ -100,18 +100,21 @@ export async function handle(req: Request, _context: Context, deps: { store?: Co
   const lastUser = messages[messages.length - 1].content;
   if (INJECTION.test(lastUser)) return json({ reply: REFUSAL });
 
-  const apiKey = deps.apiKey ?? (globalThis as any).Netlify?.env?.get?.("ANTHROPIC_API_KEY");
-  if (!apiKey) return json({ error: "Copilot is not configured." }, 503);
 
   // Global daily budget, atomic across instances. Fail closed if the counter is unavailable.
   try {
     const store = deps.store ?? (await defaultStore());
+    const ipLimit = await takeIpWindow(store, "copilot", clientIp(req, _ctx), intEnv("COPILOT_IP_LIMIT", 20), 600);
+    if (!ipLimit.ok) return json({ error: "You are sending messages too quickly. Please wait a few minutes, or use the contact form." }, 429, { "retry-after": "600" });
     const budget = await takeDailyBudget(store, "copilot", intEnv("COPILOT_DAILY_LIMIT", DAILY_LIMIT_DEFAULT));
     if (!budget.ok) return json({ error: "The copilot has reached its daily limit. Please use the contact form instead." }, 429, { "retry-after": "3600" });
   } catch (err) {
     console.error("budget unavailable", err);
     return json({ error: "The copilot is temporarily unavailable. Please try again shortly." }, 503, { "retry-after": "60" });
   }
+
+  const apiKey = deps.apiKey ?? (globalThis as any).Netlify?.env?.get?.("ANTHROPIC_API_KEY");
+  if (!apiKey) return json({ error: "Copilot is not configured." }, 503);
 
   if (!acquire("copilot", MAX_INFLIGHT)) return json({ error: "The copilot is busy. Please try again in a moment." }, 429, { "retry-after": "10" });
   try {

@@ -1,5 +1,5 @@
 import type { Context, Config } from "@netlify/functions";
-import { ALLOWED_MODELS, acquire, callAnthropic, defaultStore, intEnv, json as baseJson, killSwitchOn, originAllowed, readJson, release, takeDailyBudget, type CounterStore } from "./_lib/guard.mts";
+import { ALLOWED_MODELS, acquire, callAnthropic, defaultStore, intEnv, json as baseJson, killSwitchOn, originAllowed, readJson, release, takeDailyBudget, takeIpWindow, clientIp, type CounterStore } from "./_lib/guard.mts";
 
 // Turns a short business process description into a structured business architecture (JSON).
 // Public endpoint: protected by origin check, small input, token cap, best-effort rate limits,
@@ -117,7 +117,7 @@ function extractJson(text: string): any {
   }
 }
 
-export async function handle(req: Request, context: Context, deps: { store?: CounterStore; fetchImpl?: typeof fetch; apiKey?: string } = {}) {
+export async function handle(req: Request, _ctx: Context, deps: { store?: CounterStore; fetchImpl?: typeof fetch; apiKey?: string } = {}) {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   if (!originAllowed(req)) return json({ error: "forbidden" }, 403);
   if (killSwitchOn()) return json({ error: "daily_limit" }, 503);
@@ -129,18 +129,21 @@ export async function handle(req: Request, context: Context, deps: { store?: Cou
   if (text.length < MIN_INPUT) return json({ error: "too_short" }, 400);
   if (text.length > MAX_INPUT) return json({ error: "too_long", max: MAX_INPUT }, 400);
 
-  const apiKey = deps.apiKey ?? (globalThis as any).Netlify?.env?.get?.("ANTHROPIC_API_KEY");
-  if (!apiKey) return json({ error: "not_configured" }, 503);
 
   // Global daily budget, atomic across instances. Fail closed if the counter is unavailable.
   try {
     const store = deps.store ?? (await defaultStore());
+    const ipLimit = await takeIpWindow(store, "process-architect", clientIp(req, _ctx), intEnv("ARCHITECT_IP_LIMIT", 6), 600);
+    if (!ipLimit.ok) return json({ error: "rate_limited" }, 429, { "retry-after": "600" });
     const budget = await takeDailyBudget(store, "process-architect", intEnv("ARCHITECT_DAILY_LIMIT", DAILY_LIMIT_DEFAULT));
     if (!budget.ok) return json({ error: "daily_limit" }, 429, { "retry-after": "3600" });
   } catch (err) {
     console.error("budget unavailable", err);
     return json({ error: "service_unavailable" }, 503, { "retry-after": "60" });
   }
+
+  const apiKey = deps.apiKey ?? (globalThis as any).Netlify?.env?.get?.("ANTHROPIC_API_KEY");
+  if (!apiKey) return json({ error: "not_configured" }, 503);
 
   if (!acquire("process-architect", MAX_INFLIGHT)) return json({ error: "busy" }, 429, { "retry-after": "15" });
   try {
