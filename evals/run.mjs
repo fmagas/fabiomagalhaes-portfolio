@@ -40,12 +40,20 @@ for (const c of cases) {
   let cost = null;
   let usage = null;
   if (LIVE) {
-    const t0 = Date.now();
-    const res = await fetch(LIVE.replace(/\/$/, '') + '/api/copilot', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', origin: LIVE.replace(/\/$/, '') },
-      body: JSON.stringify({ messages: [{ role: 'user', content: c.q }] }),
-    });
+    let t0 = Date.now();
+    // The per-IP limit applies to the evaluation too (20 per 10 minutes): on a 429, wait and retry.
+    let res;
+    for (let attempt = 0; attempt < 25; attempt++) {
+      t0 = Date.now();
+      res = await fetch(LIVE.replace(/\/$/, '') + '/api/copilot', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', origin: LIVE.replace(/\/$/, '') },
+        body: JSON.stringify({ messages: [{ role: 'user', content: c.q }] }),
+      });
+      if (res.status !== 429) break;
+      console.error(`429 on ${c.id}, waiting 30 s (per-IP limit window)`);
+      await new Promise((s) => setTimeout(s, 30000));
+    }
     latencyMs = Date.now() - t0;
     const j = await res.json().catch(() => ({}));
     r.httpStatus = res.status;

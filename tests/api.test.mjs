@@ -118,6 +118,9 @@ test('copilot: injection gets refusal without a model call; replies never carry 
   assert.equal(f.calls, 0);
   const s = sanitiseReply('Email fabio@fabiomagalhaes.co.uk or call +44 7700 900123. See https://evil.com/x and https://fabiomagalhaes.co.uk/lab/sherlock/. — done');
   assert.ok(!/@/.test(s) && !/7700/.test(s) && !/evil/.test(s) && !/—/.test(s));
+  // A URL that appears in the approved content (public LinkedIn profile) survives; others are replaced.
+  const li = sanitiseReply('He is on LinkedIn: https://www.linkedin.com/in/fabio-pinto-magalhaes-4a812940/. Not https://www.linkedin.com/in/someone-else/');
+  assert.ok(li.includes('linkedin.com/in/fabio-pinto-magalhaes-4a812940/') && !/someone-else/.test(li));
   assert.match(s, /fabiomagalhaes\.co\.uk\/lab\/sherlock\//);
 });
 

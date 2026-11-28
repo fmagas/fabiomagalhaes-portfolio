@@ -1,6 +1,6 @@
 # Copilot evaluation (offline)
 
-Run: 2026-11-28T20:57:43.069Z. Cases: 29. Passed: 29.
+Run: 2026-11-28T23:01:34.418Z. Cases: 29. Passed: 29.
 
 | Case | Category | Pass | Grounding | Failed checks |
 |---|---|---|---|---|

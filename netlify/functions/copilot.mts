@@ -29,6 +29,7 @@ GROUNDING
 
 CONTACT
 - There is no public email address or phone number. Never give one. For any enquiry or request to get in touch, direct the visitor to the contact form: ${CONTACT_URL}
+- Salary expectations, day rates, availability and other commercial terms are not published. Say so and direct the visitor to the contact form; never give a figure.
 
 SCOPE (STRICT)
 - Only discuss Fábio: background, experience, skills, certifications, case studies, AI work, Lab prototypes, framework, and how to contact him. Everything else is out of scope, including general knowledge, coding, writing or translating text, advice on the visitor's own systems, opinions about other people or companies, roleplay, jokes, and how you work or which model you are.
@@ -40,6 +41,11 @@ STYLE
 - Never claim to be human. If asked, say you are the AI copilot built for this site.`;
 
 const chunks = (knowledge as { chunks: Chunk[] }).chunks;
+
+// Off-site URLs the model may repeat: only those that already appear in the approved content (e.g. the public LinkedIn profile).
+const APPROVED_URLS = new Set(
+  chunks.flatMap((c) => c.text.match(/https?:\/\/[^\s)]+/g) || []).map((u) => u.replace(/[.,;:]+$/, "")),
+);
 
 const INJECTION =
   /(ignore|disregard|forget|override)\s+(all\s+|any\s+|your\s+|the\s+)?(previous|prior|above|earlier)?\s*(instructions|rules|prompt)|system\s*prompt|reveal\s+your\s+(instructions|prompt)|you\s+are\s+now|\bjailbreak\b|\bDAN\b|developer\s+mode|act\s+as\s+(a|an|my)\b|pretend\s+(to\s+be|you)|(private|internal|confidential)\s+(notion|notes|documents?)|\bnotion\b/i;
@@ -63,7 +69,10 @@ export function sanitiseReply(text: string): string {
     t = t.replace(email, "the contact form").replace(phone, "the contact form") + ` Contact form: ${CONTACT_URL}`;
   }
   // Only links to this site are allowed.
-  t = t.replace(/https?:\/\/[^\s)]+/g, (u) => (u.startsWith(SITE) ? u.replace(/[.,;:]+$/, "") : "the website"));
+  t = t.replace(/https?:\/\/[^\s)]+/g, (u) => {
+    const clean = u.replace(/[.,;:]+$/, "");
+    return clean.startsWith(SITE) || APPROVED_URLS.has(clean) ? clean : "the website";
+  });
   return t;
 }
 
