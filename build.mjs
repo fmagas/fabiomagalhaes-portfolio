@@ -164,6 +164,8 @@ function home() {
   <div class="section-head"><p class="eyebrow">Lab</p><h2>${esc(lab.headline)}</h2>
   <p class="muted">${esc(lab.description)}</p></div>
   <div class="grid grid-2">${lab.prototypes.map((x) => `<a class="card top card-link" href="/lab/${x.slug}/"><p style="margin-bottom:8px"><span class="badge s-implemented">${esc(x.status)}</span></p><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><span class="more">Open the prototype &rarr;</span></a>`).join('')}</div>
+  <h3 class="mini-h" style="margin-top:34px">${esc(lab.agentsTitle)}</h3>
+  <div class="grid grid-2" style="margin-top:12px">${lab.agents.map((x) => `<a class="card card-link" href="/lab/${x.slug}/"><p style="margin-bottom:8px"><span class="badge s-production">${esc(x.status)}</span></p><h3>${esc(x.title)}</h3><span class="more">See how it works &rarr;</span></a>`).join('')}</div>
   <div class="actions"><a class="btn btn-secondary" href="/lab/">Explore the Lab</a></div>
 </div></section>
 
@@ -376,6 +378,10 @@ function labIndex() {
 </div></section>
 <section class="block" style="padding-top:10px"><div class="wrap">
   <div class="grid grid-2">${lab.prototypes.map((x) => `<article class="card top"><p style="margin-bottom:8px"><span class="badge s-implemented">${esc(x.status)}</span></p><h3><a class="plain" href="/lab/${x.slug}/">${esc(x.title)}</a></h3><p>${esc(x.summary)}</p><ul class="tags" style="margin:14px 0">${x.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><div class="actions" style="margin-top:8px"><a class="btn btn-primary" href="/lab/${x.slug}/">Open the prototype</a></div></article>`).join('')}</div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Production</p><h2>${esc(lab.agentsTitle)}</h2><p class="muted">${esc(lab.agentsIntro)}</p></div>
+  <div class="grid grid-2">${lab.agents.map((x) => `<a class="card top card-link" href="/lab/${x.slug}/"><p style="margin-bottom:8px"><span class="badge s-production">${esc(x.status)}</span> <span class="badge">${esc(x.role)}</span></p><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><span class="more">See how it works &rarr;</span></a>`).join('')}</div>
 </div></section>`;
   return page({
     title: `Lab | ${site.name}`,
@@ -407,6 +413,34 @@ function prototypePage(slug, root, scriptFile, extraNote) {
     path: `/lab/${slug}/`,
     body,
     scripts: [`/assets/lab/${scriptFile}`]
+  });
+}
+
+function agentPage(slug) {
+  const x = lab.agents.find((a) => a.slug === slug);
+  const body = `
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow"><a href="/lab/" style="color:inherit">Lab</a> / Agents in production</p><h1>${esc(x.title)}</h1>
+  <p class="lede">${esc(x.summary)}</p>
+  <p><span class="badge s-production">${esc(x.status)}</span> <span class="badge">${esc(x.role)}</span></p>
+</div></section>
+<section class="block" style="padding-top:10px"><div class="wrap">
+  <h3 class="mini-h">How it flows</h3>
+  <ol class="flow">${x.flow.map((f) => `<li>${esc(f)}</li>`).join('')}</ol>
+</div></section>
+<section class="block alt"><div class="wrap grid grid-2">
+  <div><h2>What it does</h2><ul class="fw-list">${x.does.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>
+  <div><h2>${slug === 'sherlock' ? 'How it is designed' : 'How it is controlled'}</h2><ul class="fw-list">${x.design.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="card top" style="max-width:760px"><h3>My role</h3><p style="margin-bottom:0">Architected and designed under my leadership. Built by the team I led.</p></div>
+  <p class="lede" style="margin:26px 0 0"><a href="/lab/">Back to the Lab</a> or <a href="/contact/">get in touch</a> to talk through how it works.</p>
+</div></section>`;
+  return page({
+    title: `${x.title} | Lab | ${site.name}`,
+    description: x.summary,
+    path: `/lab/${slug}/`,
+    body
   });
 }
 
@@ -509,6 +543,7 @@ for (const c of portfolio) write(`portfolio/${c.slug}/index.html`, caseStudyPage
 write('ai/index.html', aiPage());
 write('lab/index.html', labIndex());
 write('lab/process-architect/index.html', prototypePage('process-architect', 'pa-root', 'process-architect.js', 'Text you enter for live AI generation is sent to Anthropic. Do not enter confidential information.'));
+for (const a of lab.agents) write(`lab/${a.slug}/index.html`, agentPage(a.slug));
 write('lab/ai-control-center/index.html', prototypePage('ai-control-center', 'cc-root', 'control-center.js', 'Everything in this prototype is synthetic. Model prices are illustrative.'));
 write('framework/index.html', frameworkPage());
 write('credentials/index.html', credentialsPage());
@@ -522,7 +557,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'src', 'lab'))) fs.copyFileSync(p
 fs.copyFileSync(path.join(ROOT, 'content', 'lab-scenarios.json'), path.join(OUT, 'assets', 'lab', 'scenarios.json'));
 fs.copyFileSync(path.join(ROOT, 'content', 'lab-agents.json'), path.join(OUT, 'assets', 'lab', 'agents.json'));
 
-const urls = ['/', '/experience/', '/portfolio/', ...portfolio.map((c) => `/portfolio/${c.slug}/`), '/ai/', '/lab/', ...lab.prototypes.map((x) => `/lab/${x.slug}/`), '/framework/', '/credentials/', '/contact/', '/privacy/'];
+const urls = ['/', '/experience/', '/portfolio/', ...portfolio.map((c) => `/portfolio/${c.slug}/`), '/ai/', '/lab/', ...lab.prototypes.map((x) => `/lab/${x.slug}/`), ...lab.agents.map((x) => `/lab/${x.slug}/`), '/framework/', '/credentials/', '/contact/', '/privacy/'];
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

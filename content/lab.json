@@ -9,7 +9,12 @@
       "title": "AI Business Process Architect",
       "summary": "Describe a business process in plain English and get a structured architecture: stages, actors, systems, rules, validations, data dependencies, handoffs, exceptions, automation opportunities and human approvals, with a swimlane diagram and JSON you can edit.",
       "status": "Working prototype",
-      "tech": ["Claude API", "Serverless function", "Schema validation", "SVG diagram"],
+      "tech": [
+        "Claude API",
+        "Serverless function",
+        "Schema validation",
+        "SVG diagram"
+      ],
       "demonstrates": [
         "Turning an informal process description into a governed, machine-readable architecture.",
         "Designing for reliable AI output: a fixed schema, server-side validation and graceful fallbacks.",
@@ -27,7 +32,12 @@
       "title": "Enterprise AI Control Center",
       "summary": "Manage the AI agents of a synthetic enterprise: registry, instructions, ownership, model choice, tool permissions, role-based access, approval policies, execution history, token consumption, estimated cost, audit log and errors.",
       "status": "Working prototype",
-      "tech": ["Interactive application", "RBAC", "Cost estimation", "Audit logging"],
+      "tech": [
+        "Interactive application",
+        "RBAC",
+        "Cost estimation",
+        "Audit logging"
+      ],
       "demonstrates": [
         "What governing AI agents at enterprise scale looks like: ownership, least-privilege access and human approval.",
         "Making AI economics visible: tokens, cost per run and the cost impact of choosing a different model.",
@@ -38,6 +48,63 @@
         "Role switching enforces what each role can view, run, approve and edit.",
         "Approval policies decide whether a run completes or waits for a person.",
         "Changing a model or permission updates the cost view and writes an audit entry."
+      ]
+    }
+  ],
+  "agentsTitle": "Agents in production",
+  "agentsIntro": "Agents my team built and runs on real work. Each is shown with how it flows, how it is controlled and what part I played.",
+  "agents": [
+    {
+      "slug": "sherlock",
+      "title": "Sherlock: Salesforce diagnostics agent",
+      "summary": "A diagnostic agent for a complex Salesforce environment. Deterministic checks establish the facts, and AI interprets them into prioritised recommendations that people can act on.",
+      "status": "Production",
+      "role": "Led",
+      "flow": [
+        "Salesforce org",
+        "Deterministic checks",
+        "AI interpretation",
+        "Prioritised recommendations",
+        "Routed for follow-up"
+      ],
+      "does": [
+        "Runs deterministic checks across a complex Salesforce org, so findings are repeatable facts rather than guesses.",
+        "Uses AI to interpret the results and explain what matters and why.",
+        "Prioritises the recommendations, so the team knows what to fix first.",
+        "Designed to route findings into Jira and Slack for follow-up."
+      ],
+      "design": [
+        "Facts first, AI second: the checks establish what is true, and AI is used to interpret and prioritise.",
+        "Built for an environment that is complex and thinly documented, where no one person holds the whole picture.",
+        "The output is recommendations that people act on through their normal workflow."
+      ]
+    },
+    {
+      "slug": "jira-dev-agents",
+      "title": "Jira-triggered development agents",
+      "summary": "A framework where Jira jobs are handed to AI agents for Salesforce development work, with reusable instructions, shared context, validation, human approval and controlled deployment.",
+      "status": "Production",
+      "role": "Led",
+      "flow": [
+        "Jira job assigned",
+        "Agent picks it up",
+        "Engineering and business context",
+        "Claude-assisted development",
+        "Validation",
+        "Human approval",
+        "Controlled deployment"
+      ],
+      "does": [
+        "A Jira job is assigned to an agent, so AI work enters the same workflow as the rest of the team's work.",
+        "Three agent types: Auto Dev carries out development jobs, Researcher investigates and gathers context, and Impact Analysis assesses what a change affects.",
+        "Reusable instructions and shared engineering and business context keep the agents consistent.",
+        "Claude assists the development, then validation and human approval come before controlled deployment."
+      ],
+      "design": [
+        "Agent management: which agents exist and what each is allowed to do.",
+        "Environment-specific configuration, so an agent is set up per environment.",
+        "Secrets held in a vault, not in prompts or code.",
+        "Validation and a person's approval before anything is deployed."
       ]
     }
   ]
