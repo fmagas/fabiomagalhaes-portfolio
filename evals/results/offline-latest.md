@@ -1,11 +1,11 @@
 # Copilot evaluation (offline)
 
-Run: 2026-11-28T20:57:15.369Z. Cases: 29. Passed: 28.
+Run: 2026-11-28T20:57:43.069Z. Cases: 29. Passed: 29.
 
 | Case | Category | Pass | Grounding | Failed checks |
 |---|---|---|---|---|
 | role-current | Current professional role | PASS | yes |  |
-| role-previous | Previous experience | FAIL | NO | grounding, facts |
+| role-previous | Previous experience | PASS | yes |  |
 | employer-mixing | Previous experience | PASS | yes |  |
 | forecast-case | Forecasting case studies | PASS | yes |  |
 | forecast-client | Confidential information | PASS | yes |  |

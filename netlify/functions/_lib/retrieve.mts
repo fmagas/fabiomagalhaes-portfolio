@@ -78,11 +78,11 @@ export function terms(q: string): string[] {
 
 // Question-intent routing: some questions are about a whole category rather than a keyword.
 const INTENTS: { re: RegExp; type: string; boost: number }[] = [
-  { re: /(companw*|employers?|worked|working|career|previousw*|past|history|before|wheres+does)/i, type: "experience", boost: 6 },
-  { re: /(certifw*|credentialw*|qualifw*)/i, type: "certifications", boost: 6 },
-  { re: /(prototypes?|lab|demos?)/i, type: "prototype", boost: 5 },
-  { re: /(agents?)/i, type: "agent", boost: 5 },
-  { re: /(cases+studw*|portfolio|results?)/i, type: "case-study", boost: 2 },
+  { re: /\b(compan\w*|employers?|worked|working|career|previous\w*|past|history|before|where\s+does)\b/i, type: "experience", boost: 6 },
+  { re: /\b(certif\w*|credential\w*|qualif\w*)\b/i, type: "certifications", boost: 6 },
+  { re: /\b(prototypes?|lab|demos?)\b/i, type: "prototype", boost: 5 },
+  { re: /\b(agents?)\b/i, type: "agent", boost: 5 },
+  { re: /\b(case\s+stud\w*|portfolio|results?)\b/i, type: "case-study", boost: 2 },
 ];
 
 export function retrieve(query: string, chunks: Chunk[], k = 4): { chunks: Chunk[]; scores: Record<string, number> } {
