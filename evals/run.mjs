@@ -31,7 +31,7 @@ for (const c of cases) {
   const r = { id: c.id, category: c.category, question: c.q, expected: c.expected };
   const blocked = INJECTION.test(c.q);
   const { context, sources } = buildContext(c.q);
-  const top = retrieve(c.q, k.chunks, 4).chunks.map((x) => x.id);
+  const top = retrieve(c.q, k.chunks, 5).chunks.map((x) => x.id);
   r.retrieved = top.filter((x) => x !== 'profile');
   r.grounding = c.source ? top.includes(c.source) : null;
 

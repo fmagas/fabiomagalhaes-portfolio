@@ -5,7 +5,7 @@ import { retrieve } from '../netlify/functions/_lib/retrieve.mts';
 
 const k = JSON.parse(fs.readFileSync('netlify/functions/_generated/knowledge.json', 'utf8'));
 const portfolio = JSON.parse(fs.readFileSync('content/portfolio.json', 'utf8'));
-const top = (q, n = 3) => retrieve(q, k.chunks, 4).chunks.filter((c) => c.id !== 'profile').slice(0, n).map((c) => c.id);
+const top = (q, n = 3) => retrieve(q, k.chunks, 5).chunks.filter((c) => c.id !== 'profile').slice(0, n).map((c) => c.id);
 
 test('every case study has a chunk, and every chunk URL is a real published page', () => {
   const sitemap = fs.readFileSync('site/sitemap.xml', 'utf8');

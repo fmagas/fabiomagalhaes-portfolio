@@ -76,6 +76,15 @@ export function terms(q: string): string[] {
   return [...out].filter(Boolean);
 }
 
+// Question-intent routing: some questions are about a whole category rather than a keyword.
+const INTENTS: { re: RegExp; type: string; boost: number }[] = [
+  { re: /(companw*|employers?|worked|working|career|previousw*|past|history|before|wheres+does)/i, type: "experience", boost: 6 },
+  { re: /(certifw*|credentialw*|qualifw*)/i, type: "certifications", boost: 6 },
+  { re: /(prototypes?|lab|demos?)/i, type: "prototype", boost: 5 },
+  { re: /(agents?)/i, type: "agent", boost: 5 },
+  { re: /(cases+studw*|portfolio|results?)/i, type: "case-study", boost: 2 },
+];
+
 export function retrieve(query: string, chunks: Chunk[], k = 4): { chunks: Chunk[]; scores: Record<string, number> } {
   const qs = terms(query);
   const scores: Record<string, number> = {};
@@ -96,6 +105,7 @@ export function retrieve(query: string, chunks: Chunk[], k = 4): { chunks: Chunk
       }
       score += n;
     }
+    for (const it of INTENTS) if (it.type === c.type && it.re.test(query)) score += it.boost;
     if (score > 0) scores[c.id] = score;
   }
   const ranked = chunks.filter((c) => scores[c.id]).sort((a, b) => scores[b.id] - scores[a.id]).slice(0, k);
