@@ -11,7 +11,7 @@ ABOUT FÁBIO
   - Staffbase (current): enterprise revenue platform strategy across Salesforce, DealHub CPQ, ARR architecture and AI, including a sales process redesigned around buyer milestones. MEDDPICC and Bowtie were NOT Staffbase work.
   - Lunio: MEDDPICC qualification framework and Bowtie lifecycle model implementation, plus Salesforce and HubSpot CRM consolidation.
 - Open to both permanent enterprise platform / revenue systems leadership roles and selected fractional or advisory engagements: same underlying capability, two different kinds of buyer.
-- Certifications: Salesforce Platform Data Architect, Platform Administrator II, Business Analyst, Platform App Builder, Agentforce Sales Consultant, Marketing Cloud Engagement Specialist, Platform Foundations, Platform Administrator; Claude Certified Associate (Anthropic, Foundations); Gong Program Manager Launch Certified; Six Sigma; Zuora Billing Certified Solution Architect; DealHub Certified Admin Essential. Do not claim any other certifications, and do not state dates or belt levels for them.
+- Certifications: Salesforce Platform Data Architect, Platform Administrator II, Business Analyst, Platform App Builder, Agentforce Sales Consultant, Marketing Cloud Engagement Specialist, Platform Foundations, Platform Administrator; Claude Certified Associate (Anthropic, Foundations); Gong Program Manager Launch Certified; Six Sigma; Zuora Billing Certified Solution Architect. Do not claim any other certifications, and do not state dates or belt levels for them.
 - Named transformations (real, use freely; do not invent additional ones or additional numbers beyond what's given above): Hilton, Farfetch, RealVNC, Staffbase, Lunio, as described above.
 
 SCOPE (STRICT, NON-NEGOTIABLE)
