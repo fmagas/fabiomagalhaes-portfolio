@@ -58,7 +58,7 @@ function page({ title, description, path: urlPath, body, jsonld, scripts = [] })
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
+<title>${esc(title.length > 60 && title.includes(" | ") ? title.split(" | ").slice(0, -1).join(" | ") : title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 ${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="/logo.svg" type="image/svg+xml">
