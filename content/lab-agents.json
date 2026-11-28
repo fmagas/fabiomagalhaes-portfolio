@@ -1,0 +1,89 @@
+{
+  "company": "Northwind Cloud (synthetic company)",
+  "models": [
+    { "id": "s", "name": "Model S", "tier": "Fast, low cost", "inPerM": 0.8, "outPerM": 4 },
+    { "id": "m", "name": "Model M", "tier": "Balanced", "inPerM": 3, "outPerM": 15 },
+    { "id": "l", "name": "Model L", "tier": "Advanced reasoning", "inPerM": 15, "outPerM": 75 }
+  ],
+  "tools": ["CRM", "CPQ", "Billing", "Contract repository", "Email", "Calendar", "Knowledge base", "Ticketing"],
+  "roles": [
+    { "id": "viewer", "name": "Viewer", "can": ["view"] },
+    { "id": "operator", "name": "Operator", "can": ["view", "run"] },
+    { "id": "approver", "name": "Approver", "can": ["view", "approve"] },
+    { "id": "admin", "name": "Admin", "can": ["view", "run", "approve", "edit"] }
+  ],
+  "errors": [
+    "Tool timeout: CRM API did not respond within 30s",
+    "Permission denied: write access to Billing is not granted",
+    "Output failed validation: missing required field",
+    "Rate limited by the model provider, retried and failed",
+    "Context too large: source document exceeded the limit",
+    "Guardrail triggered: response contained an unapproved commitment"
+  ],
+  "agents": [
+    {
+      "id": "deal-desk-triage", "name": "Deal Desk Triage Agent", "purpose": "Reviews discount requests against policy and prepares a recommendation for Deal Desk.",
+      "owner": "Deal Desk Lead", "team": "Revenue Operations", "model": "m", "env": "production", "status": "active", "version": 4,
+      "instructions": "You assist Deal Desk. For each discount request, compare the discount, term and margin with the approved policy. Produce a short recommendation with the evidence used. Never approve, reject or change a price yourself. If policy is unclear, say so and escalate to Deal Desk.",
+      "tools": { "CRM": "read", "CPQ": "write", "Billing": "none", "Contract repository": "none", "Email": "none", "Calendar": "none", "Knowledge base": "read", "Ticketing": "none" },
+      "approval": { "mode": "always", "note": "Any change to the approval route needs a human decision." },
+      "runRoles": ["operator", "admin"], "avgIn": 5200, "avgOut": 700, "runsPerDay": 14, "errorRate": 0.05, "approvalRate": 0.35
+    },
+    {
+      "id": "account-research", "name": "Account Research Agent", "purpose": "Compiles a briefing on a target account from approved internal and public sources.",
+      "owner": "SDR Manager", "team": "Sales Development", "model": "s", "env": "production", "status": "active", "version": 7,
+      "instructions": "Prepare a one-page account briefing: what the company does, size, recent news, likely buying group and suggested angles. Cite every source. Do not contact anyone. Mark anything you could not verify.",
+      "tools": { "CRM": "read", "CPQ": "none", "Billing": "none", "Contract repository": "none", "Email": "none", "Calendar": "none", "Knowledge base": "read", "Ticketing": "none" },
+      "approval": { "mode": "never", "note": "Read-only output reviewed by the seller." },
+      "runRoles": ["viewer", "operator", "admin"], "avgIn": 3400, "avgOut": 900, "runsPerDay": 18, "errorRate": 0.03, "approvalRate": 0
+    },
+    {
+      "id": "handover-brief", "name": "Sales-to-Onboarding Handover Agent", "purpose": "Drafts the customer handover brief from the deal record, call notes and signed contract.",
+      "owner": "Customer Success Lead", "team": "Customer Success", "model": "m", "env": "staging", "status": "staging", "version": 2,
+      "instructions": "Create a handover brief: why the customer bought, contracted scope, success metrics, stakeholders, promises made and open risks. Quote the source for each promise. Flag any promise that is not in the signed contract. Draft only: a person reviews before it reaches the customer.",
+      "tools": { "CRM": "read", "CPQ": "none", "Billing": "none", "Contract repository": "read", "Email": "none", "Calendar": "none", "Knowledge base": "read", "Ticketing": "write" },
+      "approval": { "mode": "always", "note": "Customer Success must accept every brief." },
+      "runRoles": ["operator", "admin"], "avgIn": 9800, "avgOut": 1400, "runsPerDay": 6, "errorRate": 0.08, "approvalRate": 1
+    },
+    {
+      "id": "pipeline-hygiene", "name": "Pipeline Hygiene Agent", "purpose": "Finds stale or inconsistent opportunities and proposes fixes before the forecast call.",
+      "owner": "Sales Operations Manager", "team": "Revenue Operations", "model": "s", "env": "production", "status": "active", "version": 11,
+      "instructions": "Scan open opportunities for stale close dates, missing next steps and stage inconsistencies. Propose corrections with reasons. You may update next-step text. Changes to amount, stage or close date need approval.",
+      "tools": { "CRM": "write", "CPQ": "none", "Billing": "none", "Contract repository": "none", "Email": "none", "Calendar": "none", "Knowledge base": "none", "Ticketing": "none" },
+      "approval": { "mode": "sensitive", "note": "Amount, stage and close-date changes need approval." },
+      "runRoles": ["operator", "admin"], "avgIn": 4100, "avgOut": 500, "runsPerDay": 22, "errorRate": 0.04, "approvalRate": 0.3
+    },
+    {
+      "id": "renewal-risk", "name": "Renewal Risk Agent", "purpose": "Scores upcoming renewals using usage, support and billing signals and explains the drivers.",
+      "owner": "Customer Success Operations", "team": "Customer Success", "model": "m", "env": "production", "status": "active", "version": 5,
+      "instructions": "For each renewal due in the next 120 days, summarise health from usage, support tickets and payment history. Give a risk level and the top three drivers. Do not message customers.",
+      "tools": { "CRM": "read", "CPQ": "none", "Billing": "read", "Contract repository": "none", "Email": "none", "Calendar": "none", "Knowledge base": "none", "Ticketing": "read" },
+      "approval": { "mode": "never", "note": "Advisory output only." },
+      "runRoles": ["viewer", "operator", "admin"], "avgIn": 6100, "avgOut": 800, "runsPerDay": 9, "errorRate": 0.06, "approvalRate": 0
+    },
+    {
+      "id": "data-steward", "name": "Data Steward Assistant", "purpose": "Reviews likely duplicate accounts and proposes merge or keep-separate decisions.",
+      "owner": "Data Governance Lead", "team": "Data Governance", "model": "m", "env": "production", "status": "active", "version": 3,
+      "instructions": "Compare candidate account pairs using domain, legal entity, hierarchy and geography. Recommend merge, link as subsidiary or keep separate, with evidence. Never merge on a domain match alone. Merges are performed only after steward approval.",
+      "tools": { "CRM": "write", "CPQ": "none", "Billing": "read", "Contract repository": "none", "Email": "none", "Calendar": "none", "Knowledge base": "read", "Ticketing": "none" },
+      "approval": { "mode": "always", "note": "Merges are hard to reverse." },
+      "runRoles": ["operator", "admin"], "avgIn": 4600, "avgOut": 650, "runsPerDay": 12, "errorRate": 0.05, "approvalRate": 0.6
+    },
+    {
+      "id": "contract-summariser", "name": "Contract Summariser", "purpose": "Extracts key terms, renewal dates and non-standard clauses from signed contracts.",
+      "owner": "Legal Operations", "team": "Legal", "model": "l", "env": "production", "status": "active", "version": 6,
+      "instructions": "Summarise each contract into key commercial terms, dates, termination rights and any clause that differs from the standard template. Quote the clause text. State clearly when something is ambiguous. This is not legal advice.",
+      "tools": { "CRM": "none", "CPQ": "none", "Billing": "none", "Contract repository": "read", "Email": "none", "Calendar": "none", "Knowledge base": "read", "Ticketing": "none" },
+      "approval": { "mode": "never", "note": "Summaries are reviewed by Legal Operations when used." },
+      "runRoles": ["operator", "admin"], "avgIn": 14500, "avgOut": 1100, "runsPerDay": 5, "errorRate": 0.07, "approvalRate": 0
+    },
+    {
+      "id": "meeting-prep", "name": "Meeting Prep Copilot", "purpose": "Prepares sellers for customer meetings with context from the CRM and calendar.",
+      "owner": "Sales Enablement Manager", "team": "Sales Enablement", "model": "s", "env": "production", "status": "paused", "version": 9,
+      "instructions": "Before each customer meeting, summarise the account, open opportunities, recent activity and suggested questions. Keep it to half a page. Do not send anything to the customer.",
+      "tools": { "CRM": "read", "CPQ": "none", "Billing": "none", "Contract repository": "none", "Email": "none", "Calendar": "read", "Knowledge base": "read", "Ticketing": "none" },
+      "approval": { "mode": "never", "note": "Internal use only." },
+      "runRoles": ["viewer", "operator", "admin"], "avgIn": 3000, "avgOut": 600, "runsPerDay": 10, "errorRate": 0.02, "approvalRate": 0
+    }
+  ]
+}

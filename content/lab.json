@@ -1,0 +1,44 @@
+{
+  "title": "Lab",
+  "headline": "From architecture to execution.",
+  "description": "An interactive environment exploring how enterprise systems, artificial intelligence, business processes and governance work together.",
+  "note": "These are working prototypes, not mock-ups. The Process Architect calls a real language model. The Control Center runs on synthetic data so the governance ideas can be explored safely.",
+  "prototypes": [
+    {
+      "slug": "process-architect",
+      "title": "AI Business Process Architect",
+      "summary": "Describe a business process in plain English and get a structured architecture: stages, actors, systems, rules, validations, data dependencies, handoffs, exceptions, automation opportunities and human approvals, with a swimlane diagram and JSON you can edit.",
+      "status": "Working prototype",
+      "tech": ["Claude API", "Serverless function", "Schema validation", "SVG diagram"],
+      "demonstrates": [
+        "Turning an informal process description into a governed, machine-readable architecture.",
+        "Designing for reliable AI output: a fixed schema, server-side validation and graceful fallbacks.",
+        "Keeping a person in control: every part of the result can be inspected and changed."
+      ],
+      "underHood": [
+        "A serverless endpoint calls the language model with a process-only prompt and a strict JSON schema.",
+        "The response is validated and normalised on the server before the browser sees it.",
+        "Controls on the public endpoint: origin check, input limit, token cap and rate limits.",
+        "Predefined scenarios load instantly with no AI call, so the prototype works even if AI is unavailable."
+      ]
+    },
+    {
+      "slug": "ai-control-center",
+      "title": "Enterprise AI Control Center",
+      "summary": "Manage the AI agents of a synthetic enterprise: registry, instructions, ownership, model choice, tool permissions, role-based access, approval policies, execution history, token consumption, estimated cost, audit log and errors.",
+      "status": "Working prototype",
+      "tech": ["Interactive application", "RBAC", "Cost estimation", "Audit logging"],
+      "demonstrates": [
+        "What governing AI agents at enterprise scale looks like: ownership, least-privilege access and human approval.",
+        "Making AI economics visible: tokens, cost per run and the cost impact of choosing a different model.",
+        "Traceability: every configuration change and decision is written to an audit log."
+      ],
+      "underHood": [
+        "Synthetic company, agents and 14 days of generated run history, with illustrative model rates.",
+        "Role switching enforces what each role can view, run, approve and edit.",
+        "Approval policies decide whether a run completes or waits for a person.",
+        "Changing a model or permission updates the cost view and writes an audit entry."
+      ]
+    }
+  ]
+}

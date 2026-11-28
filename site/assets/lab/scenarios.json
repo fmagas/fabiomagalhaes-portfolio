@@ -1,0 +1,198 @@
+[
+  {
+    "id": "closed-won",
+    "label": "Closed won to onboarding",
+    "input": "When an opportunity is closed won, Finance validates the contract, Customer Success receives the handover, and onboarding begins.",
+    "architecture": {
+      "title": "Closed won to onboarding handover",
+      "summary": "After a deal is closed won, Finance validates the contract and sets up billing, then Customer Success accepts a structured handover and onboarding begins.",
+      "actors": [
+        { "id": "ae", "name": "Account Executive", "responsibility": "Owns the deal and the customer commitments made during the sale." },
+        { "id": "fin", "name": "Finance", "responsibility": "Validates contract and commercial terms and sets up billing." },
+        { "id": "cs", "name": "Customer Success", "responsibility": "Accepts the handover and owns the customer relationship after signature." },
+        { "id": "onb", "name": "Onboarding team", "responsibility": "Delivers implementation against the contracted scope." }
+      ],
+      "systems": [
+        { "name": "CRM", "role": "Opportunity and account of record." },
+        { "name": "Contract repository", "role": "Signed order form and terms." },
+        { "name": "Billing system", "role": "Subscriptions, invoices and entitlements." },
+        { "name": "Customer success platform", "role": "Handover record and success plan." },
+        { "name": "Project tool", "role": "Onboarding plan and milestones." }
+      ],
+      "stages": [
+        { "id": "s1", "name": "Opportunity marked closed won", "actor": "ae", "system": "CRM", "description": "The seller closes the opportunity with the signed order form attached.", "approval": false, "automatable": false },
+        { "id": "s2", "name": "Contract and order validated", "actor": "fin", "system": "Contract repository", "description": "Finance compares the signed terms with the approved quote.", "approval": true, "automatable": true },
+        { "id": "s3", "name": "Billing set up", "actor": "fin", "system": "Billing system", "description": "Subscription, billing schedule and entitlements are created from the validated order.", "approval": false, "automatable": true },
+        { "id": "s4", "name": "Handover brief compiled", "actor": "ae", "system": "CRM", "description": "Customer goals, stakeholders, promised outcomes and open risks are recorded.", "approval": false, "automatable": true },
+        { "id": "s5", "name": "Handover accepted", "actor": "cs", "system": "Customer success platform", "description": "Customer Success reviews the brief and accepts or returns it.", "approval": true, "automatable": false },
+        { "id": "s6", "name": "Onboarding kicked off", "actor": "onb", "system": "Project tool", "description": "An onboarding project is created from a template and the kickoff is scheduled.", "approval": false, "automatable": true }
+      ],
+      "rules": [
+        "A deal can only be closed won with a signed order form attached.",
+        "Billing cannot start until Finance has validated the contract.",
+        "A handover needs customer goals, stakeholders and promised outcomes before it can be accepted.",
+        "The onboarding start date cannot precede the contract start date."
+      ],
+      "validations": [
+        "Signed by an authorised signatory.",
+        "Products, quantities, price and term match the approved quote.",
+        "Legal entity and billing contact are present and valid.",
+        "Required discount approvals are attached.",
+        "Currency and tax details are valid."
+      ],
+      "dataDependencies": [
+        { "data": "Account and billing contacts", "from": "CRM", "to": "Billing system" },
+        { "data": "Products, price and term", "from": "Contract repository", "to": "Billing system" },
+        { "data": "Customer goals and stakeholders", "from": "CRM", "to": "Customer success platform" },
+        { "data": "Entitlements and start date", "from": "Billing system", "to": "Project tool" }
+      ],
+      "handoffs": [
+        { "from": "ae", "to": "fin", "trigger": "Opportunity marked closed won with signed order form" },
+        { "from": "fin", "to": "ae", "trigger": "Contract validated, handover brief requested" },
+        { "from": "ae", "to": "cs", "trigger": "Handover brief completed" },
+        { "from": "cs", "to": "onb", "trigger": "Handover accepted" }
+      ],
+      "exceptions": [
+        { "stage": "s2", "condition": "Signed terms differ from the approved quote", "handling": "Return to the seller, reopen the opportunity and re-approve before billing." },
+        { "stage": "s5", "condition": "Handover brief is incomplete or contradicts the contract", "handling": "Customer Success returns it with the gaps listed. Onboarding does not start." },
+        { "stage": "s3", "condition": "Billing set-up fails or data is missing", "handling": "Finance resolves with the seller and logs the cause." }
+      ],
+      "automation": [
+        { "stage": "s2", "idea": "Compare signed terms against the approved quote automatically and flag differences for Finance." },
+        { "stage": "s4", "idea": "Draft the handover brief from call notes and the opportunity, with sources, for the seller to confirm." },
+        { "stage": "s6", "idea": "Create the onboarding project and tasks from a template based on the products sold." }
+      ],
+      "approvals": [
+        { "stage": "s2", "approver": "Finance", "reason": "Financial and contractual control before billing starts." },
+        { "stage": "s5", "approver": "Customer Success", "reason": "Confirms the scope is deliverable and the handover is complete." }
+      ]
+    }
+  },
+  {
+    "id": "discount-approval",
+    "label": "Discount approval",
+    "input": "A rep requests a discount above their limit. Deal Desk checks margin and policy, Finance approves large discounts, and the approved quote is sent to the customer.",
+    "architecture": {
+      "title": "Discount approval and quote release",
+      "summary": "A discount above the seller's limit is checked against policy and margin by Deal Desk, escalated to Finance when large, and released to the customer only once approved.",
+      "actors": [
+        { "id": "ae", "name": "Account Executive", "responsibility": "Requests the discount and presents the quote to the customer." },
+        { "id": "dd", "name": "Deal Desk", "responsibility": "Checks policy and margin and routes the approval." },
+        { "id": "fin", "name": "Finance", "responsibility": "Approves discounts above the delegated threshold." }
+      ],
+      "systems": [
+        { "name": "CPQ", "role": "Quote, price rules and approval workflow." },
+        { "name": "CRM", "role": "Opportunity and deal context." },
+        { "name": "Document tool", "role": "Customer-facing quote." }
+      ],
+      "stages": [
+        { "id": "s1", "name": "Discount requested", "actor": "ae", "system": "CPQ", "description": "The seller enters the discount and a business justification on the quote.", "approval": false, "automatable": false },
+        { "id": "s2", "name": "Policy and margin check", "actor": "dd", "system": "CPQ", "description": "Discount, term and margin are compared with policy and approval thresholds.", "approval": false, "automatable": true },
+        { "id": "s3", "name": "Deal Desk review", "actor": "dd", "system": "CPQ", "description": "Deal Desk reviews the justification and may restructure the offer.", "approval": true, "automatable": false },
+        { "id": "s4", "name": "Finance approval for large discounts", "actor": "fin", "system": "CPQ", "description": "Discounts above the delegated threshold require Finance sign-off.", "approval": true, "automatable": false },
+        { "id": "s5", "name": "Quote approved and generated", "actor": "dd", "system": "Document tool", "description": "The approved quote is locked and the customer document is produced.", "approval": false, "automatable": true },
+        { "id": "s6", "name": "Quote sent to customer", "actor": "ae", "system": "CRM", "description": "The seller sends the quote and logs it against the opportunity.", "approval": false, "automatable": false }
+      ],
+      "rules": [
+        "Discounts within the seller's limit are approved automatically.",
+        "Discounts above the threshold need Finance approval.",
+        "Any change to price, term or discount after approval invalidates the approval.",
+        "A quote cannot be sent while approval is pending."
+      ],
+      "validations": [
+        "Deal margin meets the minimum for the product mix.",
+        "Justification is present for every discount above the limit.",
+        "Term and payment terms are within policy.",
+        "Approver is not the requester."
+      ],
+      "dataDependencies": [
+        { "data": "Price book and discount policy", "from": "CPQ", "to": "Deal Desk" },
+        { "data": "Cost and margin by product", "from": "Finance", "to": "CPQ" },
+        { "data": "Opportunity stage and amount", "from": "CRM", "to": "CPQ" }
+      ],
+      "handoffs": [
+        { "from": "ae", "to": "dd", "trigger": "Discount above limit submitted" },
+        { "from": "dd", "to": "fin", "trigger": "Discount above Finance threshold" },
+        { "from": "fin", "to": "dd", "trigger": "Approval decision recorded" },
+        { "from": "dd", "to": "ae", "trigger": "Quote approved and generated" }
+      ],
+      "exceptions": [
+        { "stage": "s3", "condition": "Justification is weak or the margin is below the floor", "handling": "Deal Desk proposes a restructured offer, such as a longer term or smaller discount." },
+        { "stage": "s4", "condition": "Finance rejects the discount", "handling": "Return to the seller with the reason and the maximum approvable position." },
+        { "stage": "s6", "condition": "The customer asks for further changes", "handling": "Restart the approval path for the new terms." }
+      ],
+      "automation": [
+        { "stage": "s2", "idea": "Calculate margin and select the approval route automatically from the quote." },
+        { "stage": "s3", "idea": "Prepare a summary of the deal, comparable discounts and the recommended position for Deal Desk to review." },
+        { "stage": "s5", "idea": "Generate the customer quote document and lock the approved terms." }
+      ],
+      "approvals": [
+        { "stage": "s3", "approver": "Deal Desk", "reason": "Protects margin and keeps offers consistent." },
+        { "stage": "s4", "approver": "Finance", "reason": "Control over large concessions." }
+      ]
+    }
+  },
+  {
+    "id": "account-creation",
+    "label": "New account and duplicate check",
+    "input": "When a lead is converted into an account, the system checks for duplicates and enriches missing data. A data steward reviews uncertain matches before the account is created.",
+    "architecture": {
+      "title": "Account creation with duplicate prevention",
+      "summary": "A converted lead is matched against existing accounts, enriched where data is missing, and created only after uncertain matches have been reviewed by a data steward.",
+      "actors": [
+        { "id": "sdr", "name": "Sales representative", "responsibility": "Converts the lead and supplies the company details." },
+        { "id": "sys", "name": "Matching and enrichment service", "responsibility": "Finds likely duplicates and fills missing attributes from approved sources." },
+        { "id": "ds", "name": "Data steward", "responsibility": "Reviews uncertain matches and decides merge or create." }
+      ],
+      "systems": [
+        { "name": "CRM", "role": "Account of record." },
+        { "name": "Enrichment provider", "role": "Firmographic data from approved sources." },
+        { "name": "Review queue", "role": "Uncertain matches awaiting a decision." }
+      ],
+      "stages": [
+        { "id": "s1", "name": "Lead conversion requested", "actor": "sdr", "system": "CRM", "description": "The seller converts a qualified lead and enters the company name and domain.", "approval": false, "automatable": false },
+        { "id": "s2", "name": "Duplicate match", "actor": "sys", "system": "CRM", "description": "Domain, legal entity, hierarchy and geography are compared with existing accounts.", "approval": false, "automatable": true },
+        { "id": "s3", "name": "Data enrichment", "actor": "sys", "system": "Enrichment provider", "description": "Missing attributes are filled from approved sources, lowest cost first.", "approval": false, "automatable": true },
+        { "id": "s4", "name": "Steward review of uncertain matches", "actor": "ds", "system": "Review queue", "description": "Near matches and possible subsidiaries are reviewed and merged or kept separate.", "approval": true, "automatable": false },
+        { "id": "s5", "name": "Account created or linked", "actor": "sys", "system": "CRM", "description": "A new account is created, or the lead is linked to the matching account.", "approval": false, "automatable": true },
+        { "id": "s6", "name": "Owner assigned", "actor": "sdr", "system": "CRM", "description": "Ownership follows territory and account rules.", "approval": false, "automatable": true }
+      ],
+      "rules": [
+        "An account cannot be created before the duplicate check has run.",
+        "A matching domain alone is not proof of the same legal entity.",
+        "Verified fields cannot be overwritten by lower-trust enrichment data.",
+        "Only the steward can merge accounts."
+      ],
+      "validations": [
+        "Company name and domain are present and well formed.",
+        "Country and legal entity are consistent.",
+        "Enrichment source and date are recorded for every field.",
+        "Merge decisions keep contacts, opportunities and history."
+      ],
+      "dataDependencies": [
+        { "data": "Existing accounts and hierarchy", "from": "CRM", "to": "Matching service" },
+        { "data": "Firmographics", "from": "Enrichment provider", "to": "CRM" },
+        { "data": "Territory and ownership rules", "from": "CRM", "to": "Owner assignment" }
+      ],
+      "handoffs": [
+        { "from": "sdr", "to": "sys", "trigger": "Lead conversion requested" },
+        { "from": "sys", "to": "ds", "trigger": "Match confidence below threshold" },
+        { "from": "ds", "to": "sys", "trigger": "Merge or create decision recorded" },
+        { "from": "sys", "to": "sdr", "trigger": "Account created or linked" }
+      ],
+      "exceptions": [
+        { "stage": "s2", "condition": "Several similar accounts match", "handling": "Send all candidates to the steward with the evidence for each." },
+        { "stage": "s3", "condition": "No approved source has the data", "handling": "Create the account with gaps flagged and a follow-up task." },
+        { "stage": "s4", "condition": "Possible subsidiary or different legal entity", "handling": "Keep separate and link by hierarchy rather than merging." }
+      ],
+      "automation": [
+        { "stage": "s2", "idea": "Score matches on several signals and auto-link only above a high-confidence threshold." },
+        { "stage": "s3", "idea": "Enrich in tiers so premium sources are used only for strategic accounts." },
+        { "stage": "s4", "idea": "Prepare a side-by-side comparison with a recommended decision for the steward." }
+      ],
+      "approvals": [
+        { "stage": "s4", "approver": "Data steward", "reason": "Merges are hard to reverse and affect billing and reporting." }
+      ]
+    }
+  }
+]

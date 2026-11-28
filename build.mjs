@@ -19,6 +19,7 @@ const tools = readJson('tools.json');
 const ai = readJson('ai.json');
 const fw = readJson('framework.json');
 const portfolio = readJson('portfolio.json');
+const lab = readJson('lab.json');
 const copilot = fs.readFileSync(path.join(ROOT, 'src', 'partials', 'copilot.html'), 'utf8');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -46,7 +47,7 @@ const layersHtml = () => `<div class="layers" role="img" aria-label="Architectur
 const pyramidHtml = () => `<ol class="pyramid" aria-label="Value pyramid">${fw.pyramid.map((l, i) => `<li class="p${i}"><strong>${esc(l.name)}</strong><span>${esc(l.text)}</span></li>`).join('')}</ol>`;
 const chainHtml = () => `<ol class="flow">${fw.chain.map((c) => `<li>${esc(c)}</li>`).join('')}</ol>`;
 
-function page({ title, description, path: urlPath, body, jsonld }) {
+function page({ title, description, path: urlPath, body, jsonld, scripts = [] }) {
   const url = site.url + urlPath;
   const nav = site.nav
     .map((n) => `<a href="${n.href}"${n.href === urlPath ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`)
@@ -90,6 +91,7 @@ ${body}
   <div class="small">© ${new Date().getFullYear()} ${esc(site.name)}. This site is a personal portfolio.</div>
 </div></footer>
 <script src="/assets/site.js" defer></script>
+${scripts.map((x) => `<script src="${x}" defer></script>`).join('')}
 ${copilot}
 </body>
 </html>
@@ -156,6 +158,13 @@ function home() {
     ${[...ai.lead.map((x) => ({ ...x, kind: 'Lead' })), ...ai.build.map((x) => ({ ...x, kind: 'Build' }))].map((x) => `<div class="card"><p style="margin-bottom:8px"><span class="badge neutral">${x.kind}</span> <span class="badge s-${x.status.toLowerCase().replace(/ /g, '-')}">${esc(x.status)}</span></p><h3>${esc(x.title)}</h3></div>`).join('')}
   </div>
   <div class="actions"><a class="btn btn-secondary" href="/ai/">AI in detail</a></div>
+</div></section>
+
+<section class="block" id="lab"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Lab</p><h2>${esc(lab.headline)}</h2>
+  <p class="muted">${esc(lab.description)}</p></div>
+  <div class="grid grid-2">${lab.prototypes.map((x) => `<a class="card top card-link" href="/lab/${x.slug}/"><p style="margin-bottom:8px"><span class="badge s-implemented">${esc(x.status)}</span></p><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><span class="more">Open the prototype &rarr;</span></a>`).join('')}</div>
+  <div class="actions"><a class="btn btn-secondary" href="/lab/">Explore the Lab</a></div>
 </div></section>
 
 <section class="block" id="framework"><div class="wrap fw-visual">
@@ -357,6 +366,50 @@ function frameworkPage() {
   });
 }
 
+// ---------- Lab ----------
+function labIndex() {
+  const body = `
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">${esc(lab.title)}</p><h1>${esc(lab.headline)}</h1>
+  <p class="lede">${esc(lab.description)}</p>
+  <p class="muted">${esc(lab.note)}</p>
+</div></section>
+<section class="block" style="padding-top:10px"><div class="wrap">
+  <div class="grid grid-2">${lab.prototypes.map((x) => `<article class="card top"><p style="margin-bottom:8px"><span class="badge s-implemented">${esc(x.status)}</span></p><h3><a class="plain" href="/lab/${x.slug}/">${esc(x.title)}</a></h3><p>${esc(x.summary)}</p><ul class="tags" style="margin:14px 0">${x.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><div class="actions" style="margin-top:8px"><a class="btn btn-primary" href="/lab/${x.slug}/">Open the prototype</a></div></article>`).join('')}</div>
+</div></section>`;
+  return page({
+    title: `Lab | ${site.name}`,
+    description: lab.description,
+    path: '/lab/',
+    body
+  });
+}
+
+function prototypePage(slug, root, scriptFile, extraNote) {
+  const x = lab.prototypes.find((p) => p.slug === slug);
+  const body = `
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow"><a href="/lab/" style="color:inherit">Lab</a> / Prototype</p><h1>${esc(x.title)}</h1>
+  <p class="lede">${esc(x.summary)}</p>
+  <p><span class="badge s-implemented">${esc(x.status)}</span></p>
+</div></section>
+<section class="block" style="padding-top:10px"><div class="wrap">
+  <div id="${root}"><noscript><p class="note">This prototype needs JavaScript.</p></noscript></div>
+</div></section>
+<section class="block alt"><div class="wrap grid grid-2">
+  <div><h2>What it demonstrates</h2><ul class="fw-list">${x.demonstrates.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>
+  <div><h2>Under the hood</h2><ul class="fw-list">${x.underHood.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>${extraNote ? `<p class="note">${esc(extraNote)}</p>` : ''}</div>
+</div></section>
+<section class="block"><div class="wrap"><p class="lede" style="margin-bottom:0"><a href="/lab/">Back to the Lab</a> or <a href="/contact/">get in touch</a> to talk through how it works.</p></div></section>`;
+  return page({
+    title: `${x.title} | Lab | ${site.name}`,
+    description: x.summary,
+    path: `/lab/${slug}/`,
+    body,
+    scripts: [`/assets/lab/${scriptFile}`]
+  });
+}
+
 // ---------- Credentials ----------
 function credentialsPage() {
   const certHtml = (c) => `<li class="cert"><img src="/logos/${c.logo}" alt="" width="30" height="30" loading="lazy"><div><strong>${esc(c.name)}</strong><span>${esc(c.vendor)}</span></div></li>`;
@@ -427,6 +480,7 @@ function privacyPage() {
 <ul>
 <li><strong>Contact form:</strong> name, email address and message, processed through Netlify Forms and used only to reply to you.</li>
 <li><strong>Server logs:</strong> IP address and device information are collected automatically by the hosting provider (Netlify).</li>
+<li><strong>Lab prototypes:</strong> if you use live AI generation in the AI Business Process Architect, the text you enter is sent through this site's backend to Anthropic to generate the result. Please do not enter confidential or personal information. The Enterprise AI Control Center uses synthetic data only and sends nothing.</li>
 <li><strong>AI copilot:</strong> if you use the chat widget, the messages you type are sent through this site's backend to Anthropic (the Claude API) to generate a reply. Please do not enter sensitive personal data. The conversation is held in your browser for the current visit only.</li>
 </ul>
 <h2>How the information is used</h2>
@@ -453,6 +507,9 @@ write('experience/index.html', experiencePage());
 write('portfolio/index.html', portfolioIndex());
 for (const c of portfolio) write(`portfolio/${c.slug}/index.html`, caseStudyPage(c));
 write('ai/index.html', aiPage());
+write('lab/index.html', labIndex());
+write('lab/process-architect/index.html', prototypePage('process-architect', 'pa-root', 'process-architect.js', 'Text you enter for live AI generation is sent to Anthropic. Do not enter confidential information.'));
+write('lab/ai-control-center/index.html', prototypePage('ai-control-center', 'cc-root', 'control-center.js', 'Everything in this prototype is synthetic. Model prices are illustrative.'));
 write('framework/index.html', frameworkPage());
 write('credentials/index.html', credentialsPage());
 write('contact/index.html', contactPage());
@@ -460,8 +517,12 @@ write('privacy/index.html', privacyPage());
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'styles.css'), path.join(OUT, 'assets', 'styles.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(OUT, 'assets', 'site.js'));
+fs.mkdirSync(path.join(OUT, 'assets', 'lab'), { recursive: true });
+for (const f of fs.readdirSync(path.join(ROOT, 'src', 'lab'))) fs.copyFileSync(path.join(ROOT, 'src', 'lab', f), path.join(OUT, 'assets', 'lab', f));
+fs.copyFileSync(path.join(ROOT, 'content', 'lab-scenarios.json'), path.join(OUT, 'assets', 'lab', 'scenarios.json'));
+fs.copyFileSync(path.join(ROOT, 'content', 'lab-agents.json'), path.join(OUT, 'assets', 'lab', 'agents.json'));
 
-const urls = ['/', '/experience/', '/portfolio/', ...portfolio.map((c) => `/portfolio/${c.slug}/`), '/ai/', '/framework/', '/credentials/', '/contact/', '/privacy/'];
+const urls = ['/', '/experience/', '/portfolio/', ...portfolio.map((c) => `/portfolio/${c.slug}/`), '/ai/', '/lab/', ...lab.prototypes.map((x) => `/lab/${x.slug}/`), '/framework/', '/credentials/', '/contact/', '/privacy/'];
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
