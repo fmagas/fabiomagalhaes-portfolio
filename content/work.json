@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "commercial-execution",
+    "industry": "Enterprise SaaS company",
+    "title": "A sales process built on buyer commitments",
+    "useCase": "Replacing seller-activity stages with measurable buyer milestones across Salesforce and CPQ.",
+    "fact": "Forecast variance reduced from 17% to 6%",
+    "fact2": "Stage exit criteria cut from 106 fields to 17 buyer milestones",
+    "role": "Led"
+  },
+  {
+    "slug": "single-source-of-truth",
+    "industry": "Global luxury e-commerce marketplace",
+    "title": "One source of truth across CRM, support, marketing and BI",
+    "useCase": "Agreeing which system owns each record, then reconciling conflicting data.",
+    "fact": "2,500+ historical data discrepancies resolved",
+    "fact2": "Salesforce Centre of Excellence aligning delivery, admin, development and architecture",
+    "role": "Led"
+  },
+  {
+    "slug": "enterprise-governance",
+    "industry": "Global hospitality enterprise",
+    "title": "Governing Salesforce at enterprise scale",
+    "useCase": "Platform standards, access model and release process for a very large global estate.",
+    "fact": "7,000+ users across 100+ business units",
+    "fact2": "About 40% less manual administration through automation and governance rules",
+    "role": "Owned"
+  }
+]

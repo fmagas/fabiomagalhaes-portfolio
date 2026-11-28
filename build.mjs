@@ -1,0 +1,305 @@
+// Static site builder: content/*.json + src/* -> site/
+// Usage: node build.mjs            (production build)
+//        node build.mjs --preview  (adds noindex, for branch/draft previews)
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.join(ROOT, 'site');
+const PREVIEW = process.argv.includes('--preview');
+
+const readJson = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'utf8'));
+const site = readJson('site.json');
+const pillars = readJson('pillars.json');
+const work = readJson('work.json');
+const experience = readJson('experience.json');
+const certs = readJson('certifications.json');
+const copilot = fs.readFileSync(path.join(ROOT, 'src', 'partials', 'copilot.html'), 'utf8');
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const write = (rel, content) => {
+  const file = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, content, 'utf8');
+};
+
+const mark = `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="24" y="24" width="30" height="30" rx="8" fill="#0f1f3d"/><rect x="66" y="24" width="30" height="30" rx="8" fill="#0f766e"/><rect x="24" y="66" width="30" height="30" rx="8" fill="#0f766e" opacity=".55"/><path d="M 81 62 l 5.5 13.5 13.5 5.5 -13.5 5.5 -5.5 13.5 -5.5 -13.5 -13.5 -5.5 13.5 -5.5 z" fill="#0f1f3d"/></svg>`;
+
+function page({ title, description, path: urlPath, body, jsonld }) {
+  const url = site.url + urlPath;
+  const nav = site.nav
+    .map((n) => `<a href="${n.href}"${n.href === urlPath ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`)
+    .join('');
+  return `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${site.url}${site.photo}">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/styles.css">
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ''}</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">${mark}<span>${esc(site.name)}</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Main">${nav}</nav>
+</div></header>
+<main id="main">
+${body}
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><strong style="color:#fff">${esc(site.name)}</strong><br>${esc(site.tagline)}<br>${esc(site.location)}</div>
+  <ul aria-label="Pages">${site.nav.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}</ul>
+  <ul aria-label="Elsewhere">
+    <li><a href="${site.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    <li><a href="mailto:${site.email}">${esc(site.email)}</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+  </ul>
+  <p style="max-width:30ch;margin:0">Looking for consulting or implementation work? See <a href="${site.headlessRevenue}" rel="noopener">Headless Revenue</a>.</p>
+  <div class="small">© ${new Date().getFullYear()} ${esc(site.name)}. This site is a personal portfolio.</div>
+</div></footer>
+<script src="/assets/site.js" defer></script>
+${copilot}
+</body>
+</html>
+`;
+}
+
+// ---------- Home ----------
+function home() {
+  const pickNames = [
+    'Platform Data Architect', 'Platform Administrator II', 'Business Analyst', 'Platform App Builder',
+    'Claude Certified Associate, Foundations', 'Program Manager Launch Certified', 'Billing Certified Solution Architect', 'Six Sigma Certified'
+  ];
+  const all = certs.completed.flatMap((g) => g.items);
+  const picked = pickNames.map((n) => all.find((c) => c.name === n)).filter(Boolean);
+  const certHtml = (c) => `<li class="cert"><img src="/logos/${c.logo}" alt="" width="30" height="30" loading="lazy"><div><strong>${esc(c.name)}</strong><span>${esc(c.vendor)}</span></div></li>`;
+
+  const body = `
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="tagline">${esc(site.tagline)}</p>
+    <h1>${esc(site.headline)}</h1>
+    <p class="lede">${esc(site.description)}</p>
+    <p class="muted">Revenue systems is my proven foundation: Salesforce, CPQ, billing and data. Business transformation, enterprise AI and technology leadership are where that experience is heading.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#work">Explore my work</a>
+      <a class="btn btn-secondary" href="/experience/">View career journey</a>
+    </div>
+  </div>
+  <img class="photo" src="${site.photo}" alt="Portrait of ${esc(site.name)}" width="230" height="230" fetchpriority="high">
+</div></section>
+
+<section class="block alt" id="pillars"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">What I do</p><h2>Four disciplines, one operating model</h2>
+  <p class="muted">Each discipline is backed by delivered work. Where something is still developing, I say so.</p></div>
+  <div class="grid grid-4">
+    ${pillars.map((p) => `<div class="card top"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div>`).join('\n    ')}
+  </div>
+</div></section>
+
+<section class="block" id="work"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Selected work</p><h2>Use cases from enterprise environments</h2>
+  <p class="muted">Organisations are described by industry. Figures are my own reported results.</p></div>
+  <div class="grid grid-3">
+    ${work.map((w) => `<article class="card work-card"><div class="industry">${esc(w.industry)}</div><h3>${esc(w.title)}</h3><p>${esc(w.useCase)}</p><p class="fact">${esc(w.fact)}</p><p class="fact">${esc(w.fact2)}</p><p style="margin-top:14px"><span class="badge">${esc(w.role)}</span></p></article>`).join('\n    ')}
+  </div>
+</div></section>
+
+<section class="block alt" id="career"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Career</p><h2>Career at a glance</h2></div>
+  <ul class="career">
+    ${experience.map((j) => `<li><div><div class="co">${esc(j.company)}</div><div class="ds">${esc(j.descriptor)}</div></div><div class="rl">${esc(j.role)}${j.current ? ' <span class="badge">Current</span>' : ''}</div></li>`).join('\n    ')}
+  </ul>
+  <div class="actions"><a class="btn btn-secondary" href="/experience/">Full experience</a></div>
+</div></section>
+
+<section class="block" id="ai"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Enterprise AI</p><h2>From personal productivity to governed enterprise AI</h2>
+  <p class="muted">A five-level model I use to separate individual AI use from AI that is secure, measurable and owned by the business. <span class="badge neutral">My framework: concept</span></p></div>
+  <ol class="levels">
+    <li>Personal productivity</li><li>Task automation</li><li>Process orchestration</li><li>Enterprise AI architecture</li><li>AI-native operating model</li>
+  </ol>
+  <p class="note" style="margin-top:0">I administer Claude at company level and build agents hands-on. Levels four and five are where I am developing: identity, MCP and APIs, evaluation, governance and measurable ROI.</p>
+</div></section>
+
+<section class="block alt" id="credentials"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Credentials</p><h2>Selected certifications</h2></div>
+  <ul class="certs">${picked.map(certHtml).join('')}</ul>
+  <div class="actions"><a class="btn btn-secondary" href="/credentials/">All credentials</a></div>
+</div></section>
+
+<section class="block" id="contact-cta"><div class="wrap">
+  <div class="section-head" style="margin-bottom:0"><p class="eyebrow">Contact</p><h2>Get in touch</h2>
+  <p class="lede">For leadership roles, speaking, or to connect professionally.</p>
+  <div class="actions"><a class="btn btn-primary" href="/contact/">Send a message</a><a class="btn btn-secondary" href="${site.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+</div></section>`;
+
+  return page({
+    title: `${site.name} | Business systems, architecture and enterprise AI`,
+    description: site.description,
+    path: '/',
+    body,
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: site.name,
+      url: site.url,
+      image: site.url + site.photo,
+      description: site.description,
+      address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
+      sameAs: [site.linkedin],
+      knowsAbout: ['Business systems architecture', 'Salesforce', 'CPQ and quote-to-cash', 'Revenue operations', 'Data architecture and governance', 'Enterprise AI and automation']
+    }
+  });
+}
+
+// ---------- Experience ----------
+function experiencePage() {
+  const body = `
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Experience</p><h1>Career journey</h1>
+  <p class="lede">Roles in enterprise, marketplace, venture-backed and private-equity-backed environments, newest first. Figures are my own reported results.</p>
+</div></section>
+<section class="block" style="padding-top:20px"><div class="wrap">
+${experience.map((j) => `<article class="job">
+  <div class="meta"><div class="co">${esc(j.company)}</div><div class="ds">${esc(j.descriptor)}</div><div class="rl">${esc(j.role)}</div>${j.current ? '<p style="margin-top:10px"><span class="badge">Current</span></p>' : ''}</div>
+  <div>
+    <p>${esc(j.remit)}</p>
+    <h4>Selected contributions</h4>
+    <ul>${j.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+    <h4>Leadership</h4>
+    <p>${esc(j.leadership)}</p>
+    <h4>Technology environment</h4>
+    <ul class="tags">${j.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+  </div>
+</article>`).join('\n')}
+</div></section>`;
+  return page({
+    title: `Experience | ${site.name}`,
+    description: 'Career journey across enterprise, marketplace, venture-backed and PE-backed organisations: revenue systems, platform architecture and transformation.',
+    path: '/experience/',
+    body
+  });
+}
+
+// ---------- Credentials ----------
+function credentialsPage() {
+  const certHtml = (c) => `<li class="cert"><img src="/logos/${c.logo}" alt="" width="30" height="30" loading="lazy"><div><strong>${esc(c.name)}</strong><span>${esc(c.vendor)}</span></div></li>`;
+  const body = `
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Credentials</p><h1>Certifications and learning</h1>
+  <p class="lede">What I hold today, what I am working towards, and the longer pathway. Nothing in progress is shown as achieved.</p>
+</div></section>
+<section class="block" style="padding-top:10px"><div class="wrap">
+  <h2>Completed</h2>
+  ${certs.completed.map((g) => `<div class="cert-group">${esc(g.group)}</div><ul class="certs">${g.items.map(certHtml).join('')}</ul>`).join('\n')}
+  <h2 style="margin-top:56px">In progress</h2>
+  <ul class="pending">${certs.inProgress.map((c) => `<li><strong>${esc(c.name)}</strong><br><span class="muted">${esc(c.note)}</span></li>`).join('')}</ul>
+  <p class="note">${esc(certs.pathway)}</p>
+</div></section>`;
+  return page({
+    title: `Credentials | ${site.name}`,
+    description: 'Salesforce, Claude, Gong, Zuora and Six Sigma certifications, plus the learning pathway in progress.',
+    path: '/credentials/',
+    body
+  });
+}
+
+// ---------- Contact ----------
+function contactPage() {
+  const body = `
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Contact</p><h1>Get in touch</h1>
+  <p class="lede">For leadership roles, speaking, or to connect professionally.</p>
+</div></section>
+<section class="block" style="padding-top:10px"><div class="wrap contact-grid">
+  <div>
+    <form name="contact" method="POST" action="/contact/" data-netlify="true" netlify-honeypot="bot-field" id="contact-form" onsubmit="return contactSubmit(event)">
+      <input type="hidden" name="form-name" value="contact">
+      <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="row"><label for="cf-name">Name</label><input type="text" id="cf-name" name="name" required autocomplete="name"></div>
+      <div class="row"><label for="cf-email">Email</label><input type="email" id="cf-email" name="email" required autocomplete="email"></div>
+      <div class="row"><label for="cf-message">Message</label><textarea id="cf-message" name="message" required></textarea></div>
+      <button type="submit" class="btn btn-primary" id="contact-form-submit">Send message</button>
+      <div id="contact-form-status" role="status"></div>
+    </form>
+  </div>
+  <aside>
+    <ul class="contact-list">
+      <li><strong>Email</strong><br><a href="mailto:${site.email}">${esc(site.email)}</a></li>
+      <li><strong>LinkedIn</strong><br><a href="${site.linkedin}" target="_blank" rel="noopener noreferrer">Connect with me</a></li>
+      <li><strong>Based in</strong><br>${esc(site.location)}</li>
+    </ul>
+    <div class="card"><h3>Commercial advisory</h3><p>Consulting and implementation enquiries are handled separately through <a href="${site.headlessRevenue}" rel="noopener">Headless Revenue</a>.</p></div>
+  </aside>
+</div></section>`;
+  return page({
+    title: `Contact | ${site.name}`,
+    description: 'Contact Fábio Magalhães about leadership roles, speaking or professional networking.',
+    path: '/contact/',
+    body
+  });
+}
+
+// ---------- Privacy ----------
+function privacyPage() {
+  const body = `
+<section class="page-head"><div class="wrap"><p class="eyebrow">Legal</p><h1>Privacy policy</h1><p class="muted">Last updated: November 2026</p></div></section>
+<section class="block" style="padding-top:10px"><div class="wrap prose">
+<h2>Who I am</h2>
+<p>This website is operated by ${esc(site.name)}, based in the United Kingdom. Contact: <a href="mailto:${site.email}">${esc(site.email)}</a>.</p>
+<h2>What information is collected</h2>
+<p>Browsing this site does not require you to give any personal data. This site does not use advertising, analytics or visitor-identification trackers.</p>
+<ul>
+<li><strong>Contact form:</strong> name, email address and message, processed through Netlify Forms and used only to reply to you.</li>
+<li><strong>Server logs:</strong> IP address and device information are collected automatically by the hosting provider (Netlify).</li>
+<li><strong>AI copilot:</strong> if you use the chat widget, the messages you type are sent through this site's backend to Anthropic (the Claude API) to generate a reply. Please do not enter sensitive personal data. The conversation is held in your browser for the current visit only.</li>
+</ul>
+<h2>How the information is used</h2>
+<ul><li>To reply to messages sent through the contact form or the copilot.</li><li>To keep the site secure and working.</li></ul>
+<p>Personal data is not sold, rented or shared for third-party marketing.</p>
+<h2>Third-party services</h2>
+<ul>
+<li><strong>Netlify</strong>: hosting and contact form processing. <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">netlify.com/privacy</a></li>
+<li><strong>Anthropic</strong>: processes AI copilot messages to generate replies. <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></li>
+</ul>
+<h2>Cookies</h2>
+<p>This site does not set advertising or analytics cookies. Your browser may store small items needed for basic functionality.</p>
+<h2>Your rights (UK and EEA)</h2>
+<p>Under UK GDPR and GDPR you can ask to access, correct or delete your personal data, or object to its processing. Email <a href="mailto:${site.email}">${esc(site.email)}</a>.</p>
+<h2>Changes</h2>
+<p>This policy may be updated from time to time. The date above shows the latest revision.</p>
+</div></section>`;
+  return page({ title: `Privacy policy | ${site.name}`, description: 'How this website handles personal data.', path: '/privacy/', body });
+}
+
+// ---------- Build ----------
+write('index.html', home());
+write('experience/index.html', experiencePage());
+write('credentials/index.html', credentialsPage());
+write('contact/index.html', contactPage());
+write('privacy/index.html', privacyPage());
+fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
+fs.copyFileSync(path.join(ROOT, 'src', 'styles.css'), path.join(OUT, 'assets', 'styles.css'));
+fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(OUT, 'assets', 'site.js'));
+
+const urls = ['/', '/experience/', '/credentials/', '/contact/', '/privacy/'];
+write(
+  'sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((u) => `  <url><loc>${site.url}${u}</loc></url>`)
+    .join('\n')}\n</urlset>\n`
+);
+console.log(`Built ${urls.length} pages${PREVIEW ? ' (preview, noindex)' : ''}.`);

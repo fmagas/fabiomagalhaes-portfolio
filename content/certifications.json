@@ -1,0 +1,33 @@
+{
+  "completed": [
+    {
+      "group": "Salesforce",
+      "items": [
+        { "name": "Platform Data Architect", "logo": "salesforce.svg", "vendor": "Salesforce" },
+        { "name": "Platform Administrator II", "logo": "salesforce.svg", "vendor": "Salesforce" },
+        { "name": "Business Analyst", "logo": "salesforce.svg", "vendor": "Salesforce" },
+        { "name": "Platform App Builder", "logo": "salesforce.svg", "vendor": "Salesforce" },
+        { "name": "Agentforce Sales Consultant", "logo": "salesforce.svg", "vendor": "Salesforce" },
+        { "name": "Marketing Cloud Engagement Specialist", "logo": "salesforce.svg", "vendor": "Salesforce" },
+        { "name": "Platform Foundations", "logo": "salesforce.svg", "vendor": "Salesforce" },
+        { "name": "Platform Administrator", "logo": "salesforce.svg", "vendor": "Salesforce" }
+      ]
+    },
+    {
+      "group": "AI, revenue and process",
+      "items": [
+        { "name": "Claude Certified Associate, Foundations", "logo": "claude.svg", "vendor": "Anthropic" },
+        { "name": "Program Manager Launch Certified", "logo": "gong.svg", "vendor": "Gong" },
+        { "name": "Billing Certified Solution Architect", "logo": "zuora.png", "vendor": "Zuora" },
+        { "name": "Six Sigma Certified", "logo": "sixsigma.svg", "vendor": "Six Sigma" }
+      ]
+    }
+  ],
+  "inProgress": [
+    { "name": "Salesforce Agentforce Specialist", "note": "Next Salesforce milestone" },
+    { "name": "Claude Certified Architect, Foundations", "note": "Tools, MCP, agentic design and reliability" },
+    { "name": "Salesforce Platform Developer I", "note": "Toward Application Architect" },
+    { "name": "Salesforce Sharing and Visibility Architect", "note": "Toward Application Architect" }
+  ],
+  "pathway": "Salesforce Application Architect is the longer-term pathway. It is not yet achieved."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Fábio Magalhães",
+  "url": "https://fabiomagalhaes.co.uk",
+  "headline": "Connecting business strategy, enterprise technology and AI.",
+  "tagline": "Business systems | Architecture | Transformation",
+  "description": "Technology leader specialising in commercial systems architecture, digital transformation, enterprise automation and AI-enabled operating models.",
+  "location": "London, UK",
+  "email": "f.magas@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/fabio-pinto-magalhaes-4a812940/",
+  "headlessRevenue": "https://headlessrevenue.com",
+  "photo": "/headshot.jpg",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Experience", "href": "/experience/" },
+    { "label": "Credentials", "href": "/credentials/" },
+    { "label": "Contact", "href": "/contact/" }
+  ]
+}
