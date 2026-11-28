@@ -21,7 +21,7 @@ export const ALLOWED_MODELS = ["claude-sonnet-4-5-20250929"] as const;
 export const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json", "cache-control": "no-store", vary: "Origin", ...extra },
+    headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff", vary: "Origin", ...extra },
   });
 
 export function originAllowed(req: Request): boolean {

@@ -91,6 +91,8 @@
   .cp-msg.assistant { align-self: flex-start; background: #fff; border: 1px solid rgba(23,23,19,0.10); color: #171713; border-bottom-left-radius: 3px; }
   .cp-msg.user { align-self: flex-end; background: #0F6E56; color: #fff; border-bottom-right-radius: 3px; }
   .cp-msg.error { align-self: flex-start; background: rgba(200,85,48,0.10); border: 1px solid rgba(200,85,48,0.25); color: #8e3328; }
+  .cp-msg a { color: #0F6E56; text-decoration: underline; word-break: break-word; }
+  .cp-sources { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(23,23,19,0.10); font-size: 12px; color: #4a4a44; }
   #copilot-typing { align-self: flex-start; font-size: 12px; color: #8a7e6d; padding: 2px 4px; display: none; }
   #copilot-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgba(23,23,19,0.10); background: var(--paper); flex-shrink: 0; }
   #copilot-input {
@@ -158,11 +160,36 @@
     }
   }
 
-  function copilotAppend(role, text) {
+  // Renders plain text; links to this site (full URL or /path/) become anchors. No innerHTML.
+  function copilotAppend(role, text, sources) {
     const wrap = document.getElementById('copilot-messages');
     const div = document.createElement('div');
     div.className = 'cp-msg ' + role;
-    div.textContent = text;
+    const re = /(https://fabiomagalhaes.co.uk(/[A-Za-z0-9-_/]*)?)/g;
+    let last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      div.appendChild(document.createTextNode(text.slice(last, m.index)));
+      const a = document.createElement('a');
+      a.href = m[2] || '/';
+      a.textContent = m[1].replace('https://', '');
+      div.appendChild(a);
+      last = m.index + m[0].length;
+    }
+    div.appendChild(document.createTextNode(text.slice(last)));
+    if (sources && sources.length) {
+      const p = document.createElement('div');
+      p.className = 'cp-sources';
+      p.appendChild(document.createTextNode('Related: '));
+      sources.forEach(function (s, i) {
+        if (typeof s.url !== 'string' || s.url.charAt(0) !== '/') return;
+        if (i) p.appendChild(document.createTextNode(' · '));
+        const a = document.createElement('a');
+        a.href = s.url;
+        a.textContent = String(s.title).slice(0, 60);
+        p.appendChild(a);
+      });
+      div.appendChild(p);
+    }
     wrap.insertBefore(div, document.getElementById('copilot-typing'));
     wrap.scrollTop = wrap.scrollHeight;
   }
@@ -190,12 +217,15 @@
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ messages: copilotHistory }),
       });
-      const data = await res.json();
+      // The edge rate limiter answers with a non-JSON 429, so tolerate any body.
+      let data = null;
+      try { data = await res.json(); } catch (e) { data = null; }
       typing.style.display = 'none';
-      if (!res.ok || data.error) {
-        copilotAppend('error', data.error || 'Something went wrong. Please try again.');
+      if (!data && res.status === 429) data = { error: 'You are sending messages too quickly. Please wait a few minutes, or use the contact form.' };
+      if (!res.ok || !data || data.error) {
+        copilotAppend('error', (data && data.error) || 'Something went wrong. Please try again.');
       } else {
-        copilotAppend('assistant', data.reply);
+        copilotAppend('assistant', data.reply, data.sources);
         copilotHistory.push({ role: 'assistant', content: data.reply });
       }
     } catch (err) {

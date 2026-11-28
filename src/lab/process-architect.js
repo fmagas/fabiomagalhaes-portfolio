@@ -105,9 +105,25 @@
     if (state.busy) return;
     var text = ta.value.trim();
     if (text.length < 20) { setStatus('Please describe the process in at least a sentence.', 'err'); return; }
-    state.busy = true; genBtn.disabled = true; genBtn.textContent = 'Generating…'; setStatus('Interpreting the process…');
-    fetch('/api/process-architect', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text }) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+    state.busy = true; genBtn.disabled = true; ta.readOnly = true; genBtn.textContent = 'Generating…';
+    var started = Date.now();
+    function tick() {
+      var s = Math.round((Date.now() - started) / 1000);
+      setStatus('Generating with AI (' + s + 's). Live generation usually takes 20 to 40 seconds. Please keep this page open.');
+    }
+    tick();
+    var timer = setInterval(tick, 1000);
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var abortTimer = setTimeout(function () { if (ctl) ctl.abort(); }, 70000);
+    fetch('/api/process-architect', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        // The edge rate limiter answers with a non-JSON 429, so tolerate any body.
+        return r.text().then(function (t) {
+          var j = null; try { j = JSON.parse(t); } catch (e) { /* not JSON */ }
+          if (!j && r.status === 429) j = { error: 'rate_limited' };
+          return { ok: r.ok, status: r.status, body: j };
+        });
+      })
       .then(function (res) {
         if (res.ok && res.body.architecture) {
           load(res.body.architecture, 'AI generated');
@@ -116,8 +132,12 @@
           var e = (res.body && res.body.error) || '';
           var msg = {
             not_a_process: 'That does not read as a business process. Try describing who does what, in which order.',
-            rate_limited: 'You have reached the hourly limit for live AI generation. Try a scenario instead.',
-            daily_limit: 'Live AI generation is paused for today. Try a scenario instead.',
+            rate_limited: 'You have reached the limit for live AI generation (6 per 10 minutes). Please wait a few minutes, or try a scenario instead.',
+            daily_limit: 'Live AI generation has reached its daily limit. Try a scenario instead.',
+            busy: 'Several people are generating right now. Please try again in a few seconds.',
+            service_unavailable: 'Live AI generation is temporarily unavailable. Try a scenario instead.',
+            forbidden: 'Live AI generation is only available from this website.',
+            payload_too_large: 'That description is too long.',
             too_long: 'Please keep the description under ' + MAX + ' characters.',
             too_short: 'Please describe the process in at least a sentence.',
             not_configured: 'Live AI generation is not available here. Try a scenario instead.'
@@ -125,8 +145,8 @@
           setStatus(msg, 'err');
         }
       })
-      .catch(function () { setStatus('Could not reach the AI service. Try a scenario instead.', 'err'); })
-      .then(function () { state.busy = false; genBtn.disabled = false; genBtn.textContent = 'Generate with AI'; });
+      .catch(function (err) { setStatus(err && err.name === 'AbortError' ? 'That took too long and was stopped. Please try again, or try a scenario.' : 'Could not reach the AI service. Try a scenario instead.', 'err'); })
+      .then(function () { clearInterval(timer); clearTimeout(abortTimer); ta.readOnly = false; state.busy = false; genBtn.disabled = false; genBtn.textContent = 'Generate with AI'; });
   }
 
   // ---------- load + render ----------
@@ -167,7 +187,7 @@
     var a = state.arch, laneH = 112, labelW = 150, colW = 184, nodeW = 156, nodeH = 66, pad = 14;
     var lanes = a.actors, n = a.stages.length;
     var W = labelW + 30 + n * colW, H = lanes.length * laneH + pad * 2;
-    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', 'aria-label': 'Swimlane diagram of ' + (a.title || 'the process') + ' with ' + n + ' stages across ' + lanes.length + ' actors' });
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, style: 'max-width:' + W + 'px', role: 'img', 'aria-label': 'Swimlane diagram of ' + (a.title || 'the process') + ' with ' + n + ' stages across ' + lanes.length + ' actors' });
     svg.appendChild(s('defs', {}, [s('marker', { id: 'arr', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' }, [s('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: '#0f1f3d' })])]));
     lanes.forEach(function (ac, i) {
       var y = pad + i * laneH;
