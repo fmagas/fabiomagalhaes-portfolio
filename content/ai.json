@@ -38,7 +38,8 @@
         "Salesforce"
       ],
       "example": "Automation that flags ARR issues ahead of close, reducing manual effort in reporting cycles.",
-      "status": "Implemented"
+      "status": "Implemented",
+      "contribution": "Designed the logic and requirements, delivered with the team."
     },
     {
       "title": "Signal-driven AI automation",
@@ -51,7 +52,8 @@
         "Gong"
       ],
       "example": "Signal-based prospecting and customer success retention and expansion workflows built with Clay and Claude.",
-      "status": "Implemented"
+      "status": "Implemented",
+      "contribution": "Designed the workflows and requirements, delivered with the team."
     },
     {
       "title": "Agentic sales-to-onboarding handoff",

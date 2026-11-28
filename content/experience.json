@@ -2,26 +2,37 @@
   {
     "company": "Staffbase",
     "descriptor": "Enterprise SaaS",
-    "role": "Head / Senior Manager, Revenue Systems & Processes",
+    "role": "Revenue Systems & Processes",
     "current": true,
     "period": null,
     "remit": "Aligns systems, processes and automation under Commercial Operations. Leads a multidisciplinary Revenue Systems function spanning Salesforce, GTM engineering and martech, as a hands-on player-coach who designs architecture and reviews integrations as well as leading the team.",
     "highlights": [
       "Redesigned the enterprise sales process around buyer commitments instead of seller activity. Forecast variance fell from 17% to 6%, and stage exit criteria went from 106 fields to 17 buyer milestones.",
       "Led the move of quoting, approvals and e-signature from Salesforce CPQ to DealHub and DocuSign within a quote-to-invoice operating model.",
-      "Implemented Clay as a GTM intelligence layer, with signal-based prospecting and customer success retention and expansion workflows built with Clay and Claude.",
+      "Led the implementation of Clay as a GTM intelligence layer, and designed the signal-based prospecting and customer success retention and expansion workflows built with Clay and Claude.",
       "Led the Gong rollout across two major regions.",
       "Mapped the lead-to-bill process end to end and led a lean GTM architecture review using BPMN 2.0, stakeholder workshops and Salesforce object and field analysis.",
       "Working on ARR structure remediation: clearer definitions, contract and subscription lifecycle, and automation that flags ARR issues before close.",
       "Company-level Claude organisation administrator, alongside hands-on agent building and AI operations across systems."
     ],
     "leadership": "Manages procurement, vendors and external consultants across the commercial technology stack, and works with investor-appointed advisors on cost efficiency and process optimisation.",
-    "stack": ["Salesforce", "DealHub", "DocuSign", "Clay", "Gong", "LeanData", "Workato", "HubSpot", "Claude", "MCP"]
+    "stack": [
+      "Salesforce",
+      "DealHub",
+      "DocuSign",
+      "Clay",
+      "Gong",
+      "LeanData",
+      "Workato",
+      "HubSpot",
+      "Claude",
+      "MCP"
+    ]
   },
   {
     "company": "RealVNC",
     "descriptor": "PE-backed enterprise software",
-    "role": "Head of Revenue Operations",
+    "role": "Revenue Operations and Systems",
     "current": false,
     "period": null,
     "remit": "Brought structure to GTM systems, forecasting, revenue data and billing alignment during a move from legacy licensing processes towards recurring revenue.",
@@ -33,12 +44,20 @@
       "Cut manual forecasting effort by 30+ hours per quarter through AI-driven sales administration, and improved forecast submission accuracy by about 15%."
     ],
     "leadership": "Led a cross-functional RevOps team of five. Chaired the Change Management Steering Committee for GTM initiatives.",
-    "stack": ["Salesforce", "Zuora", "MuleSoft", "Revenue Cloud", "HubSpot", "Gainsight", "CRM Analytics"]
+    "stack": [
+      "Salesforce",
+      "Zuora",
+      "MuleSoft",
+      "Revenue Cloud",
+      "HubSpot",
+      "Gainsight",
+      "CRM Analytics"
+    ]
   },
   {
     "company": "Lunio",
     "descriptor": "VC-backed B2B SaaS",
-    "role": "Revenue Operations Lead",
+    "role": "Revenue Operations (Salesforce and HubSpot)",
     "current": false,
     "period": null,
     "remit": "Created structure quickly across CRM, outbound, territories and forecasting in an early scaling SaaS business.",
@@ -49,12 +68,17 @@
       "Removed 150+ hours of manual processing per quarter by optimising Salesforce order workflows."
     ],
     "leadership": "Introduced the reporting cadence across Sales, Marketing and Customer Success.",
-    "stack": ["Salesforce", "HubSpot", "Planhat", "ZoomInfo"]
+    "stack": [
+      "Salesforce",
+      "HubSpot",
+      "Planhat",
+      "ZoomInfo"
+    ]
   },
   {
     "company": "Farfetch",
     "descriptor": "Global luxury marketplace",
-    "role": "Revenue Operations & GTM Systems Manager / Salesforce Product Owner",
+    "role": "Revenue Operations, GTM Systems and Salesforce product ownership",
     "current": false,
     "period": null,
     "remit": "Moved Salesforce from a reactive support tool to a strategic GTM capability, owning the roadmap and backlog in a complex global environment.",
@@ -65,12 +89,17 @@
       "Built real-time CRM Analytics dashboards for C-level decisions. Forecast accuracy improved by about 30%."
     ],
     "leadership": "Ran roadmap, backlog refinement and cross-functional sprint planning.",
-    "stack": ["Salesforce", "CRM Analytics", "Zendesk", "Responsys"]
+    "stack": [
+      "Salesforce",
+      "CRM Analytics",
+      "Zendesk",
+      "Responsys"
+    ]
   },
   {
     "company": "Hilton Worldwide",
     "descriptor": "Global hospitality",
-    "role": "Commercial Systems & GTM Data Operations Manager",
+    "role": "Commercial Systems and GTM Data Operations",
     "current": false,
     "period": null,
     "remit": "Owned the Salesforce product roadmap across commercial, sales and operational goals, in an estate of 7,000+ users and 100+ business units.",
@@ -81,6 +110,9 @@
       "Built TAM segmentation and predictive lead scoring, and executive dashboards that raised visibility of revenue."
     ],
     "leadership": "Managed a team of five analysts and worked with senior and C-level stakeholders.",
-    "stack": ["Salesforce Sales Cloud", "Tableau CRM"]
+    "stack": [
+      "Salesforce Sales Cloud",
+      "Tableau CRM"
+    ]
   }
 ]
