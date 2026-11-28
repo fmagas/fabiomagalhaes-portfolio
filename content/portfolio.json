@@ -1,0 +1,277 @@
+[
+  {
+    "slug": "commercial-execution",
+    "industry": "Enterprise SaaS company",
+    "title": "A sales process built on buyer commitments",
+    "summary": "Redesigned an enterprise sales process around what buyers commit to rather than what sellers do, and modernised the commercial execution layer of quoting, approvals and contracts as part of one lead-to-order architecture.",
+    "role": "Led",
+    "status": "Delivered, still evolving",
+    "stack": [
+      "Salesforce",
+      "DealHub CPQ",
+      "DocuSign"
+    ],
+    "flow": [
+      "Lead",
+      "Buyer milestones",
+      "Buying group",
+      "Quote and approval",
+      "Contract",
+      "Order handoff"
+    ],
+    "outcomes": [
+      "Forecast variance reduced from 17% to 6%",
+      "Stage exit criteria cut from 106 administrative fields to 17 buyer milestones"
+    ],
+    "sections": [
+      {
+        "h": "Business problem",
+        "p": [
+          "Opportunity stages advanced on seller activity, with 106 administrative exit criteria, and forecasts followed activity rather than evidence."
+        ],
+        "bullets": [
+          "Manual quote creation and spreadsheet-based commercial logic",
+          "Pricing inconsistencies and approval bottlenecks",
+          "Heavy dependence on the deal desk",
+          "Inconsistent discounting and a risk of revenue leakage"
+        ]
+      },
+      {
+        "h": "Design decisions",
+        "bullets": [
+          "Replace seller activities with measurable buyer signals, exit criteria and milestone-based progression.",
+          "Reduce the exit criteria to 17 critical buyer milestones, so progression is simpler for sellers and more reliable for forecasting.",
+          "Map buying groups and build multi-threading into opportunity management, so stakeholder coverage is visible.",
+          "Embed sales engineering and executive sponsorship into the opportunity lifecycle.",
+          "Add early commercial risk signals for pricing, product fit, legal, procurement and competitive threats, so people can intervene sooner.",
+          "Treat CPQ as part of the operating model, not a standalone quoting tool: pricing, approvals and governance aligned to the same buyer milestones."
+        ]
+      },
+      {
+        "h": "Governance and risk",
+        "p": [
+          "The commercial layer gives pricing governance, automated approval workflows and managed commercial rules, aligned across Sales, Finance, Legal and revenue operations."
+        ]
+      },
+      {
+        "h": "Capability created",
+        "bullets": [
+          "Standardised quoting and guided selling",
+          "Pricing governance and automated approval workflows",
+          "Scalable deal workflows",
+          "Commercial health signals that show why an opportunity has stalled"
+        ]
+      },
+      {
+        "h": "Direction",
+        "p": [
+          "Defined the vision and operating model for a future AI-assisted sales process, where conversational and customer-interaction signals drive pipeline progression and people intervene only when needed. This is direction, not a delivered system."
+        ]
+      },
+      {
+        "h": "My role",
+        "p": [
+          "I led the design of the operating model and the commercial architecture, and led the move of quoting, approvals and e-signature to the new platforms."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "single-source-of-truth",
+    "industry": "Global luxury e-commerce marketplace",
+    "title": "One source of truth across CRM, support, marketing and BI",
+    "summary": "Turned Salesforce from a reactive support tool into a governed commercial platform, and agreed which system owns each record across CRM, support, marketing and reporting.",
+    "role": "Led",
+    "status": "Delivered",
+    "stack": [
+      "Salesforce",
+      "Zendesk",
+      "Responsys",
+      "CRM Analytics"
+    ],
+    "flow": [
+      "Conflicting records",
+      "Ownership defined per system",
+      "Reconciliation",
+      "Governed source of truth",
+      "Executive dashboards"
+    ],
+    "outcomes": [
+      "2,500+ historical data discrepancies resolved",
+      "Forecast accuracy improved by about 30%",
+      "About 35% fewer manual processes through automation and simplification"
+    ],
+    "sections": [
+      {
+        "h": "Business problem",
+        "p": [
+          "Customer and commercial data was held in several places: Salesforce, Zendesk, Responsys, BI and internal tools. The versions conflicted, which weakened executive reporting and forecast reliability. Salesforce itself was treated as a support tool rather than a commercial capability."
+        ]
+      },
+      {
+        "h": "Design decisions",
+        "bullets": [
+          "Decide which platform owns customer, account, lifecycle and reporting data wherever systems held competing versions.",
+          "Reconcile the records against those ownership decisions and resolve the historical discrepancies.",
+          "Run Salesforce as a product, with a roadmap, backlog refinement and cross-functional sprint planning.",
+          "Establish a Salesforce Centre of Excellence that aligned delivery, administration, development and architecture teams.",
+          "Simplify and automate manual processes rather than adding new ones.",
+          "Build real-time CRM Analytics dashboards for C-level decisions on top of the governed data."
+        ]
+      },
+      {
+        "h": "Governance and risk",
+        "p": [
+          "Ownership of records was defined per system, and a Salesforce Centre of Excellence governed delivery across administration, development and architecture."
+        ]
+      },
+      {
+        "h": "Capability created",
+        "bullets": [
+          "A trusted single source of truth across the commercial stack",
+          "Governance through a Salesforce Centre of Excellence",
+          "Real-time CRM Analytics dashboards for C-level decisions"
+        ]
+      },
+      {
+        "h": "My role",
+        "p": [
+          "I was the Salesforce product owner and led the Centre of Excellence, covering both the roadmap and the data ownership decisions."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "enterprise-governance",
+    "industry": "Global hospitality enterprise",
+    "title": "Governing Salesforce at enterprise scale",
+    "summary": "Owned the Salesforce product roadmap and global governance for a very large estate, balancing consistent standards with the needs of many business units.",
+    "role": "Owned",
+    "status": "Delivered",
+    "stack": [
+      "Salesforce Sales Cloud",
+      "Tableau CRM"
+    ],
+    "flow": [
+      "Roadmap",
+      "Platform standards",
+      "Access control",
+      "Compliance",
+      "Executive reporting"
+    ],
+    "outcomes": [
+      "7,000+ users across 100+ business units",
+      "About 40% less manual administration through automation and governance rules"
+    ],
+    "sections": [
+      {
+        "h": "Business problem",
+        "p": [
+          "A global estate of more than 7,000 users across over 100 organisations or business units needed one consistent platform, access model and compliance posture."
+        ]
+      },
+      {
+        "h": "Design decisions",
+        "bullets": [
+          "Own one product roadmap across commercial, sales and operational goals, working with senior and C-level stakeholders.",
+          "Set global governance and administration standards for Sales Cloud.",
+          "Apply role-based access control and align the platform with ISO 27001 compliance.",
+          "Replace manual administration with automation and governance rules.",
+          "Raise adoption through training and process standardisation.",
+          "Add TAM segmentation and predictive lead scoring to direct sales effort, and executive dashboards for leadership visibility."
+        ]
+      },
+      {
+        "h": "Governance and risk",
+        "p": [
+          "Security, access and data integrity were design requirements, with role-based access control and alignment to ISO 27001."
+        ]
+      },
+      {
+        "h": "Capability created",
+        "bullets": [
+          "A scalable, secure and compliant platform standard",
+          "Lower administrative effort through automation",
+          "Better data integrity and executive reporting"
+        ]
+      },
+      {
+        "h": "My role",
+        "p": [
+          "I owned the Salesforce roadmap and managed a team of five analysts."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "recurring-revenue-integrity",
+    "industry": "Enterprise SaaS company",
+    "title": "Recurring revenue integrity and ARR architecture",
+    "summary": "Remediating how annual recurring revenue is calculated and governed, so contract and subscription data, churn and currency effects can be trusted by Finance, the board and investors.",
+    "role": "Led",
+    "status": "In progress",
+    "stack": [
+      "Salesforce",
+      "Downstream reporting and BI"
+    ],
+    "flow": [
+      "Contract",
+      "Subscription",
+      "ARR movement",
+      "Renewal",
+      "Reporting"
+    ],
+    "outcomes": [
+      "Live automation now flags ARR issues ahead of close, reducing manual effort in reporting cycles"
+    ],
+    "sections": [
+      {
+        "h": "Business problem",
+        "p": [
+          "Salesforce was the operational system of record for ARR, but the logic had grown into complex formula fields, flows and layered automation. The model was difficult to audit, explain and scale, and there was no governed end-to-end recurring revenue architecture across contracts, subscriptions, churn, renewals and currency."
+        ]
+      },
+      {
+        "h": "What was wrong",
+        "bullets": [
+          "ARR calculations driven by opaque formulas and flows, with limited auditability",
+          "No clearly defined current contract, and multiple contracts without a lifecycle hierarchy",
+          "Subscription dates managed inconsistently",
+          "Churn not formally defined",
+          "Renewals hard to track reliably",
+          "Currency movement not separated from true commercial ARR movement"
+        ]
+      },
+      {
+        "h": "Design decisions",
+        "bullets": [
+          "Define which contract is active, which drives ARR and renewal timing, and how amendments, expansions and contractions are classified.",
+          "Govern the subscription dates: contract and subscription start and end, renewal, amendment effective, cancellation and ARR effective dates.",
+          "Create a churn taxonomy that separates logo churn, subscription churn, product churn, contraction, downgrade and non-renewal.",
+          "Separate currency-driven movement from commercial ARR movement.",
+          "Replace opaque formula and flow logic with a more auditable model."
+        ]
+      },
+      {
+        "h": "Governance and risk",
+        "p": [
+          "Definitions, calculation logic and data ownership are being clarified and documented across commercial systems and reporting layers."
+        ]
+      },
+      {
+        "h": "What it is building",
+        "bullets": [
+          "Auditable ARR logic and clearer renewal visibility",
+          "Churn and revenue-movement definitions the business agrees on",
+          "A foundation for CPQ, billing, BI and AI workflows"
+        ]
+      },
+      {
+        "h": "My role",
+        "p": [
+          "I am leading the remediation: the definitions, the data model and the dependency mapping across systems and reporting."
+        ]
+      }
+    ]
+  }
+]

@@ -183,3 +183,17 @@ textarea { min-height: 150px; resize: vertical; }
 .fw-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; font-size: .94rem; }
 .fw-list li { padding-left: 16px; position: relative; color: var(--text); }
 .fw-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+
+/* case studies */
+a.plain { color: inherit; text-decoration: none; }
+a.plain:hover { color: var(--teal-dark); text-decoration: underline; }
+.cs-grid { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: start; }
+.cs-aside { display: grid; gap: 16px; position: sticky; top: 90px; }
+.cs-section { margin-top: 34px; }
+.cs-section h2 { font-size: 1.35rem; margin-bottom: .45em; }
+.cs-section ul { padding-left: 20px; }
+.cs-section li { margin-bottom: .45em; }
+.flow { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 0; margin: 14px 0 6px; }
+.flow li { background: var(--navy); color: #fff; padding: 9px 15px; border-radius: 8px; font-weight: 600; font-size: .92rem; position: relative; }
+.flow li:not(:last-child)::after { content: "\2192"; position: absolute; right: -19px; top: 50%; transform: translateY(-50%); color: var(--teal); font-weight: 700; }
+@media (max-width: 900px) { .cs-grid { grid-template-columns: 1fr; } .cs-aside { position: static; } }

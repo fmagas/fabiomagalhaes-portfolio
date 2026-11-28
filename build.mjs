@@ -18,6 +18,7 @@ const certs = readJson('certifications.json');
 const tools = readJson('tools.json');
 const ai = readJson('ai.json');
 const fw = readJson('framework.json');
+const portfolio = readJson('portfolio.json');
 const copilot = fs.readFileSync(path.join(ROOT, 'src', 'partials', 'copilot.html'), 'utf8');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -124,7 +125,7 @@ function home() {
   <div class="section-head"><p class="eyebrow">Selected work</p><h2>Use cases from enterprise environments</h2>
   <p class="muted">Organisations are described by industry. Figures are my own reported results.</p></div>
   <div class="grid grid-3">
-    ${work.map((w) => `<article class="card work-card"><div class="industry">${esc(w.industry)}</div><h3>${esc(w.title)}</h3><p>${esc(w.useCase)}</p><p class="fact">${esc(w.fact)}</p><p class="fact">${esc(w.fact2)}</p><p style="margin-top:14px"><span class="badge">${esc(w.role)}</span></p></article>`).join('\n    ')}
+    ${work.map((w) => `<article class="card work-card"><div class="industry">${esc(w.industry)}</div><h3><a class="plain" href="/portfolio/${w.slug}/">${esc(w.title)}</a></h3><p>${esc(w.useCase)}</p><p class="fact">${esc(w.fact)}</p><p class="fact">${esc(w.fact2)}</p><p style="margin-top:14px"><span class="badge">${esc(w.role)}</span></p></article>`).join('\n    ')}
   </div>
 </div></section>
 
@@ -211,6 +212,54 @@ ${experience.map((j) => `<article class="job">
     title: `Experience | ${site.name}`,
     description: 'Career journey across enterprise, marketplace, venture-backed and PE-backed organisations: revenue systems, platform architecture and transformation.',
     path: '/experience/',
+    body
+  });
+}
+
+// ---------- Portfolio ----------
+function portfolioIndex() {
+  const body = `
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Portfolio</p><h1>Case studies</h1>
+  <p class="lede">Work from enterprise environments, described by industry. Each shows the problem, the design decisions, my role and the results I can stand behind.</p>
+</div></section>
+<section class="block" style="padding-top:10px"><div class="wrap">
+  <div class="grid grid-2">${portfolio.map((c) => `<article class="card top"><div class="industry" style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px">${esc(c.industry)}</div><h3><a class="plain" href="/portfolio/${c.slug}/">${esc(c.title)}</a></h3><p>${esc(c.summary)}</p><p class="fact">${esc(c.outcomes[0])}</p><p style="margin-top:14px"><span class="badge">${esc(c.role)}</span> <span class="badge neutral">${esc(c.status)}</span></p></article>`).join('')}</div>
+</div></section>`;
+  return page({
+    title: `Portfolio | ${site.name}`,
+    description: 'Case studies from enterprise environments: sales process redesign, single source of truth, platform governance and recurring revenue integrity.',
+    path: '/portfolio/',
+    body
+  });
+}
+
+function caseStudyPage(c) {
+  const renderSection = (x) => `<section class="cs-section"><h2>${esc(x.h)}</h2>${(x.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}${x.bullets ? `<ul>${x.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}</section>`;
+  const body = `
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow"><a href="/portfolio/" style="color:inherit">Portfolio</a> / ${esc(c.industry)}</p>
+  <h1>${esc(c.title)}</h1>
+  <p class="lede">${esc(c.summary)}</p>
+  <p><span class="badge">${esc(c.role)}</span> <span class="badge neutral">${esc(c.status)}</span></p>
+</div></section>
+<section class="block" style="padding-top:10px"><div class="wrap cs-grid">
+  <div class="cs-main">
+    <h3 style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">How the architecture flows</h3>
+    <ol class="flow">${c.flow.map((f) => `<li>${esc(f)}</li>`).join('')}</ol>
+    ${c.sections.map(renderSection).join('')}
+  </div>
+  <aside class="cs-aside">
+    <div class="card"><h3>Results</h3><ul class="fw-list">${c.outcomes.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></div>
+    <div class="card"><h3>Context</h3><p style="margin-bottom:6px"><strong>Industry</strong><br>${esc(c.industry)}</p><p style="margin-bottom:6px"><strong>My role</strong><br>${esc(c.role)}</p><p style="margin-bottom:0"><strong>Status</strong><br>${esc(c.status)}</p></div>
+    <div class="card"><h3>Technology</h3><ul class="tags">${c.stack.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+  </aside>
+</div></section>
+<section class="block alt"><div class="wrap"><p class="lede" style="margin-bottom:0">Figures are my own reported results. <a href="/contact/">Get in touch</a> to talk through the detail, or <a href="/portfolio/">see the other case studies</a>.</p></div></section>`;
+  return page({
+    title: `${c.title} | ${site.name}`,
+    description: c.summary,
+    path: `/portfolio/${c.slug}/`,
     body
   });
 }
@@ -379,6 +428,8 @@ function privacyPage() {
 // ---------- Build ----------
 write('index.html', home());
 write('experience/index.html', experiencePage());
+write('portfolio/index.html', portfolioIndex());
+for (const c of portfolio) write(`portfolio/${c.slug}/index.html`, caseStudyPage(c));
 write('ai/index.html', aiPage());
 write('framework/index.html', frameworkPage());
 write('credentials/index.html', credentialsPage());
@@ -388,7 +439,7 @@ fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'styles.css'), path.join(OUT, 'assets', 'styles.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(OUT, 'assets', 'site.js'));
 
-const urls = ['/', '/experience/', '/ai/', '/framework/', '/credentials/', '/contact/', '/privacy/'];
+const urls = ['/', '/experience/', '/portfolio/', ...portfolio.map((c) => `/portfolio/${c.slug}/`), '/ai/', '/framework/', '/credentials/', '/contact/', '/privacy/'];
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

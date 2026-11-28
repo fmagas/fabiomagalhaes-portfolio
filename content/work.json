@@ -21,7 +21,7 @@
     "slug": "enterprise-governance",
     "industry": "Global hospitality enterprise",
     "title": "Governing Salesforce at enterprise scale",
-    "useCase": "Platform standards, access model and release process for a very large global estate.",
+    "useCase": "Platform standards, access control and compliance for a very large global estate.",
     "fact": "7,000+ users across 100+ business units",
     "fact2": "About 40% less manual administration through automation and governance rules",
     "role": "Owned"
