@@ -9,13 +9,13 @@ Fábio Magalhães designs the architecture connecting how companies acquire, sel
 - Hilton: Enterprise Salesforce governance, 7,000+ users, 100+ global business units
 - Farfetch: Salesforce Product Ownership / Centre of Excellence, data governance, 2,500+ discrepancies resolved
 - RealVNC: Platform modernisation (Salesforce, MuleSoft, Zuora), 40% reduction in platform incidents
-- Staffbase: Enterprise revenue platform strategy (Salesforce/CPQ/data/AI), $3M technology portfolio
-- Lunio: MEDDPIC qualification framework and Bowtie lifecycle model implementation
+- Staffbase: Enterprise revenue platform strategy (Salesforce, DealHub CPQ, ARR architecture, AI); sales process redesigned around buyer milestones
+- Lunio: MEDDPICC qualification framework and Bowtie lifecycle model implementation
 
 ## Availability
 Open to permanent enterprise platform / revenue systems leadership roles, and selected fractional or advisory engagements.
 
 ## Contact
 - Website: https://fabiomagalhaes.co.uk
-- Email: fabio@headlessrevenue.com
+- Email: f.magas@gmail.com
 - LinkedIn: https://www.linkedin.com/in/fabio-pinto-magalhaes-4a812940/

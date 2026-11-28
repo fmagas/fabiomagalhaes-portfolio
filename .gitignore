@@ -2,3 +2,5 @@
 .netlify/
 index.backup.html
 deploy.ps1
+
+_local/

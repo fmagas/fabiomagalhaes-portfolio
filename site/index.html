@@ -41,7 +41,7 @@
   "jobTitle": "Revenue & Enterprise Systems Architect",
   "url": "https://fabiomagalhaes.co.uk",
   "image": "https://fabiomagalhaes.co.uk/headshot.jpg",
-  "email": "fabio@headlessrevenue.com",
+  "email": "f.magas@gmail.com",
   "sameAs": [
     "https://www.linkedin.com/in/fabiomagalhaes"
   ],
@@ -73,8 +73,6 @@
 }
 </script>
 
-<!-- RB2B Visitor Identification -->
-<script>!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("EN4M0HL534OM");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap">
@@ -127,53 +125,6 @@
     background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
     pointer-events:none; z-index:9999; opacity:0.32; mix-blend-mode:soft-light;
   }
-
-  /* ─── INTRO ─── */
-  #intro {
-    position:fixed; inset:0; z-index:10000;
-    background:var(--ink);
-    display:flex; align-items:center; justify-content:center;
-    animation:introOut 0.6s ease forwards; animation-delay:2.5s;
-  }
-  .intro-seen #intro, .intro-skip #intro { display:none !important; }
-  .intro-inner { display:flex; flex-direction:column; align-items:center; gap:24px; }
-  .intro-mark { opacity:0; animation:introFade 0.5s ease forwards; }
-  .intro-words { position:relative; height:30px; display:flex; align-items:center; justify-content:center; }
-  .intro-word {
-    position:absolute; opacity:0; white-space:nowrap;
-    font-family:'DM Mono', monospace; font-size:14px; letter-spacing:0.02em;
-    color:var(--text2);
-    animation:introWord 0.55s ease forwards;
-  }
-  .intro-word--final {
-    font-family:'DM Sans', sans-serif; font-size:23px; font-weight:700;
-    letter-spacing:-0.01em; color:var(--gold2);
-    animation:introFade 0.45s ease forwards;
-  }
-  .intro-word:nth-of-type(1){ animation-delay:0.35s; }
-  .intro-word:nth-of-type(2){ animation-delay:0.85s; }
-  .intro-word:nth-of-type(3){ animation-delay:1.35s; }
-  .intro-word--final{ animation-delay:1.85s; }
-  /* Forces the intro to play regardless of session-seen state or prefers-reduced-motion —
-     for testing/demo via ?intro=1. Higher specificity than both, so it always wins. */
-  html.intro-force #intro { display:flex !important; animation:introOut 0.6s ease forwards !important; animation-delay:2.5s !important; }
-  html.intro-force .intro-mark { animation:introFade 0.5s ease forwards !important; }
-  html.intro-force .intro-word { animation:introWord 0.55s ease forwards !important; }
-  html.intro-force .intro-word--final { animation:introFade 0.45s ease forwards !important; }
-  html.intro-force .intro-word:nth-of-type(1){ animation-delay:0.35s !important; }
-  html.intro-force .intro-word:nth-of-type(2){ animation-delay:0.85s !important; }
-  html.intro-force .intro-word:nth-of-type(3){ animation-delay:1.35s !important; }
-  html.intro-force .intro-word--final{ animation-delay:1.85s !important; }
-  @keyframes introFade { to{ opacity:1; } }
-  @keyframes introWord {
-    0%{ opacity:0; transform:translateY(6px); }
-    18%{ opacity:1; transform:translateY(0); }
-    82%{ opacity:1; }
-    100%{ opacity:0; }
-  }
-  @keyframes introOut { to{ opacity:0; visibility:hidden; pointer-events:none; } }
-  @media(max-width:600px){ .intro-word{ font-size:12.5px; } .intro-word--final{ font-size:19px; } }
-  @media (prefers-reduced-motion: reduce) { #intro{ display:none !important; } }
 
   /* ─── GLOBAL UTILITIES ─── */
   .mono { font-family:'DM Mono', monospace; }
@@ -1327,43 +1278,6 @@
 </head>
 <body>
 
-<!-- INTRO -->
-<div id="intro" aria-hidden="true" role="presentation">
-  <div class="intro-inner">
-    <svg class="intro-mark" width="34" height="34" viewBox="0 0 120 120" aria-hidden="true">
-      <rect x="24" y="24" width="30" height="30" rx="8" fill="#0F6E56"/>
-      <rect x="66" y="24" width="30" height="30" rx="8" fill="#1D9E75"/>
-      <rect x="24" y="66" width="30" height="30" rx="8" fill="#5DCAA5"/>
-      <path d="M 81 62 l 5.5 13.5 13.5 5.5 -13.5 5.5 -5.5 13.5 -5.5 -13.5 -13.5 -5.5 13.5 -5.5 z" fill="#7F77DD"/>
-    </svg>
-    <div class="intro-words">
-      <span class="intro-word">Salesforce.</span>
-      <span class="intro-word">Revenue Architecture.</span>
-      <span class="intro-word">Data. AI.</span>
-      <span class="intro-word intro-word--final">One Architecture.</span>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  try {
-    if (/(?:^|[?&])intro=1(?:&|$)/.test(location.search)) {
-      document.documentElement.classList.add('intro-force');
-      return;
-    }
-    if (sessionStorage.getItem('introSeen')) {
-      document.documentElement.classList.add('intro-seen');
-    } else {
-      sessionStorage.setItem('introSeen', '1');
-      var skip = function(){ document.documentElement.classList.add('intro-skip'); };
-      document.addEventListener('click', skip, {once:true});
-      document.addEventListener('keydown', skip, {once:true});
-      document.addEventListener('touchstart', skip, {once:true, passive:true});
-    }
-  } catch(e) {}
-})();
-</script>
-
 <!-- NAV -->
 <nav>
   <a class="nav-brand" href="#">
@@ -1378,7 +1292,6 @@
   <ul class="nav-links">
     <li><a href="#services">What I Architect</a></li>
     <li><a href="#transformations">Transformations</a></li>
-    <li><a href="#projects">Outcomes</a></li>
     <li><a href="#process">How I Work</a></li>
     <li><a href="#contact" class="nav-cta">Contact</a></li>
   </ul>
@@ -1415,8 +1328,6 @@
 <div class="chapter-nav" aria-label="Page chapters">
   <a href="#services">What I Architect</a>
   <a href="#transformations">Transformations</a>
-  <a href="#projects">Outcomes</a>
-  <a href="#testimonials">What People Say</a>
   <a href="#credentials">Credentials</a>
   <a href="#process">How I Work</a>
   <a href="#use-cases">Under the Hood</a>
@@ -1430,7 +1341,7 @@
   <div class="metrics-bar">
     <div class="metric-item"><div class="metric-val count-num" data-count-to="7000" data-count-tpl="{n}&lt;span&gt;+&lt;/span&gt;">0</div><div class="metric-label">Salesforce Users Governed</div></div>
     <div class="metric-item"><div class="metric-val count-num" data-count-to="100" data-count-tpl="{n}&lt;span&gt;+&lt;/span&gt;">0</div><div class="metric-label">Global Business Units</div></div>
-    <div class="metric-item"><div class="metric-val count-num" data-count-to="3" data-count-tpl="&#36;&lt;span&gt;{n}M&lt;/span&gt;">$0M</div><div class="metric-label">Technology Portfolio</div></div>
+    <div class="metric-item"><div class="metric-val count-num" data-count-to="2500" data-count-tpl="{n}&lt;span&gt;+&lt;/span&gt;">0</div><div class="metric-label">Data Discrepancies Resolved</div></div>
     <div class="metric-item"><div class="metric-val count-num" data-count-to="40" data-count-tpl="{n}&lt;span&gt;%&lt;/span&gt;">0</div><div class="metric-label">Reduction in Platform Incidents</div></div>
   </div>
 </section>
@@ -1525,110 +1436,17 @@
     </div>
     <div class="project-row">
       <div class="project-cell"><div class="project-cell-label">Organisation</div><div class="project-company">Staffbase</div><div class="project-sector">Enterprise SaaS</div></div>
-      <div class="project-cell"><div class="project-cell-label">Scope</div>Enterprise revenue platform strategy (Salesforce, CPQ, data and AI), owning a technology portfolio at real budget scale.</div>
-      <div class="project-cell"><div class="project-cell-label">Architecture</div>Salesforce · CPQ · Data · AI</div>
-      <div class="project-cell"><div class="project-cell-label">Outcome</div><div class="project-metric">$3M</div><div class="project-metric-label">Technology portfolio</div></div>
+      <div class="project-cell"><div class="project-cell-label">Scope</div>Enterprise revenue platform strategy across Salesforce, CPQ (DealHub), data and AI: sales process redesigned around buyer milestones, plus recurring-revenue (ARR) architecture.</div>
+      <div class="project-cell"><div class="project-cell-label">Architecture</div>Salesforce · DealHub CPQ · ARR Architecture · AI</div>
+      <div class="project-cell"><div class="project-cell-label">Outcome</div><div class="project-metric">6%</div><div class="project-metric-label">Forecast variance, down from 17%</div></div>
     </div>
     <div class="project-row">
       <div class="project-cell"><div class="project-cell-label">Organisation</div><div class="project-company">Lunio</div><div class="project-sector">B2B SaaS</div></div>
-      <div class="project-cell"><div class="project-cell-label">Scope</div>Revenue methodology implementation: the MEDDPIC qualification framework and the Bowtie lifecycle model, embedded into the operating system.</div>
-      <div class="project-cell"><div class="project-cell-label">Architecture</div>MEDDPIC · Bowtie Model</div>
-      <div class="project-cell"><div class="project-cell-label">Outcome</div><div class="project-metric">Org-wide</div><div class="project-metric-label">MEDDPIC &amp; Bowtie adoption</div></div>
+      <div class="project-cell"><div class="project-cell-label">Scope</div>Revenue methodology implementation: the MEDDPICC qualification framework and the Bowtie lifecycle model embedded into Salesforce stages and the operating cadence, alongside Salesforce and HubSpot CRM consolidation.</div>
+      <div class="project-cell"><div class="project-cell-label">Architecture</div>MEDDPICC · Bowtie · Salesforce · HubSpot</div>
+      <div class="project-cell"><div class="project-cell-label">Outcome</div><div class="project-metric">150+</div><div class="project-metric-label">Manual processing hours removed per quarter</div></div>
     </div>
   </div>
-</section>
-
-<hr class="divider">
-
-<!-- CASE STUDIES -->
-<section id="projects">
-  <div class="section-label">Business Outcomes</div>
-  <h2>Architecture that <em>moves the numbers</em></h2>
-  <p class="section-sub">Architecture is not the objective by itself. Real systems, real constraints. Each engagement started with a broken revenue system and ended with measurable business results.</p>
-  <div class="projects-header">
-    <div class="proj-th">Context</div>
-    <div class="proj-th">Problem → Action</div>
-    <div class="proj-th">Systems Built</div>
-    <div class="proj-th">Result</div>
-  </div>
-  <div class="projects-list">
-    <div class="project-row">
-      <div class="project-cell"><div class="project-cell-label">Organisation</div><div class="project-company">FinTech Scale-up</div><div class="project-sector">Series B · SaaS · London</div></div>
-      <div class="project-cell"><div class="project-cell-label">Problem → Action</div>Forecast missing by 40%+. No single source of truth. Rebuilt the system-of-record data model, stage-gate logic, and AI forecast agent layered on rep input.</div>
-      <div class="project-cell"><div class="project-cell-label">Systems Built</div>CPQ · AI Forecast Agent · Gong integration · Board dashboard</div>
-      <div class="project-cell"><div class="project-cell-label">Outcome</div><div class="project-metric">+40%</div><div class="project-metric-label">Forecast accuracy in 90 days</div></div>
-    </div>
-    <div class="project-row">
-      <div class="project-cell"><div class="project-cell-label">Organisation</div><div class="project-company">Enterprise SaaS</div><div class="project-sector">Series C · B2B · £80M ARR</div></div>
-      <div class="project-cell"><div class="project-cell-label">Problem → Action</div>Pipeline coverage 1.8x. Reps sandbagging, poor qualification. Designed MEDDPIC CRM scoring, automated hygiene alerts, Clay ICP enrichment.</div>
-      <div class="project-cell"><div class="project-cell-label">Systems Built</div>MEDDPIC agent · Gong scorecards · Clay ICP · Hygiene automation</div>
-      <div class="project-cell"><div class="project-cell-label">Outcome</div><div class="project-metric">3.4x</div><div class="project-metric-label">Pipeline coverage in 60 days</div></div>
-    </div>
-    <div class="project-row">
-      <div class="project-cell"><div class="project-cell-label">Organisation</div><div class="project-company">Growth Co.</div><div class="project-sector">Scale-up · PLG + SLG · 120 reps</div></div>
-      <div class="project-cell"><div class="project-cell-label">Problem → Action</div>CS and Sales in silos, churn invisible (CR6–7 broken). Built unified data layer, connected Gainsight to the CRM and warehouse. Deployed churn risk agent.</div>
-      <div class="project-cell"><div class="project-cell-label">Systems Built</div>Gainsight health agent · Churn risk model · CS-to-Sales handoff · BigQuery</div>
-      <div class="project-cell"><div class="project-cell-label">Outcome</div><div class="project-metric">-28%</div><div class="project-metric-label">Gross revenue churn</div></div>
-    </div>
-    <div class="project-row">
-      <div class="project-cell"><div class="project-cell-label">Organisation</div><div class="project-company">SaaS Scale-up</div><div class="project-sector">Series B · Finance & Billing ops</div></div>
-      <div class="project-cell"><div class="project-cell-label">Problem → Action</div>High manual effort recovering failed payments with no visibility across Finance, CS, and Sales. Integrated billing with the CRM via MuleSoft to surface failed payments and trigger automated dunning workflows.</div>
-      <div class="project-cell"><div class="project-cell-label">Systems Built</div>Billing ↔ CRM · MuleSoft middleware · CS recovery dashboard</div>
-      <div class="project-cell"><div class="project-cell-label">Outcome</div><div class="project-metric">↓ 65%</div><div class="project-metric-label">Manual dunning workload</div></div>
-    </div>
-    <div class="project-row">
-      <div class="project-cell"><div class="project-cell-label">Organisation</div><div class="project-company">Commercial Team</div><div class="project-sector">Scale-up · PO automation</div></div>
-      <div class="project-cell"><div class="project-cell-label">Problem → Action</div>PO processing was manual, error-prone, and slow. Deployed IDP to extract and validate purchase order data from email; synced to the CRM and Finance via MuleSoft.</div>
-      <div class="project-cell"><div class="project-cell-label">Systems Built</div>MuleSoft · IDP extraction · CRM auto-sync · Finance integration</div>
-      <div class="project-cell"><div class="project-cell-label">Outcome</div><div class="project-metric">70%</div><div class="project-metric-label">Faster PO processing</div></div>
-    </div>
-    <div class="project-row">
-      <div class="project-cell"><div class="project-cell-label">Organisation</div><div class="project-company">Enterprise SaaS</div><div class="project-sector">Multi-system GTM stack</div></div>
-      <div class="project-cell"><div class="project-cell-label">Problem → Action</div>Conflicting data across CRM, billing, marketing, and finance. Defined a source-of-truth model for core entities with clear ownership, sync rules, and governance.</div>
-      <div class="project-cell"><div class="project-cell-label">Systems Built</div>Data ownership model · CRM governance · Single source of truth</div>
-      <div class="project-cell"><div class="project-cell-label">Outcome</div><div class="project-metric">1 SoT</div><div class="project-metric-label">Trusted across exec & board</div></div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="section-label">What People Say</div>
-  <h2>From the <em>teams</em> I've worked with</h2>
-  <p class="section-sub">Feedback from sales leaders, CROs, and CS teams on the systems we built together.</p>
-  <div class="testimonials-grid">
-
-    <div class="testimonial-card">
-      <div class="testimonial-avatar">VP</div>
-      <div class="testimonial-quote">Fábio completely transformed how we think about pipeline. Within 60 days our forecast accuracy went from guesswork to something we could actually present to the board. The Bowtie model gave Sales, CS, and the exec team a shared language for the first time.</div>
-      <div class="testimonial-attr">
-        <div class="testimonial-name">VP Sales</div>
-        <div class="testimonial-role">Series B FinTech · London</div>
-      </div>
-    </div>
-
-    <div class="testimonial-card">
-      <div class="testimonial-avatar">CRO</div>
-      <div class="testimonial-quote">What set Fábio apart was combining technical depth with genuine commercial understanding. He didn't just build a system; he made sure the team actually used it. Our CRM went from a data graveyard to the operational nerve centre of the business.</div>
-      <div class="testimonial-attr">
-        <div class="testimonial-name">Chief Revenue Officer</div>
-        <div class="testimonial-role">Enterprise SaaS · £80M ARR</div>
-      </div>
-    </div>
-
-    <div class="testimonial-card">
-      <div class="testimonial-avatar">CS</div>
-      <div class="testimonial-quote">The churn risk model Fábio built with Gainsight changed how our CS team operates. We went from reactive to predictive; we caught three high-risk accounts that would have churned without the automated early-warning system.</div>
-      <div class="testimonial-attr">
-        <div class="testimonial-name">Head of Customer Success</div>
-        <div class="testimonial-role">Growth SaaS · PLG + SLG</div>
-      </div>
-    </div>
-
-  </div>
-  <p style="font-size:12px;color:var(--muted);margin-top:20px;font-style:italic;">* Representative of feedback received. Full attribution and LinkedIn references available on request.</p>
 </section>
 
 <hr class="divider">
@@ -1654,7 +1472,6 @@
   <div class="cert-group">AI and revenue stack</div>
   <div class="cert-grid">
     <div class="cert-card"><img loading="lazy" decoding="async" src="logos/claude.svg" alt="Anthropic Claude"><div><div class="cert-name">Claude Certified Associate</div></div></div>
-    <div class="cert-card"><img loading="lazy" decoding="async" src="logos/gong.svg" alt="Gong"><div><div class="cert-name">Launch Certified</div></div></div>
     <div class="cert-card"><img loading="lazy" decoding="async" src="logos/gong.svg" alt="Gong"><div><div class="cert-name">Program Manager Launch Certified</div></div></div>
     <div class="cert-card"><img loading="lazy" decoding="async" src="logos/sixsigma.svg" alt="Six Sigma"><div><div class="cert-name">Six Sigma</div></div></div>
     <div class="cert-card"><img loading="lazy" decoding="async" src="logos/zuora.png" alt="Zuora"><div><div class="cert-name">Billing Certified Solution Architect</div></div></div>
@@ -1808,11 +1625,11 @@
     </form>
 
     <div class="contact-links">
-      <a class="contact-link" href="mailto:fabio@headlessrevenue.com">
+      <a class="contact-link" href="mailto:f.magas@gmail.com">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/>
         </svg>
-        fabio@headlessrevenue.com
+        f.magas@gmail.com
       </a>
       <a class="contact-link" href="https://www.linkedin.com/in/fabio-pinto-magalhaes-4a812940/" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1831,22 +1648,21 @@
     <button onclick="closePrivacy()" style="position:absolute;top:20px;right:20px;background:none;border:none;cursor:pointer;color:var(--muted);font-size:22px;line-height:1;" aria-label="Close">✕</button>
     <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Legal</div>
     <h2 style="font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--text);margin-bottom:6px;">Privacy Policy</h2>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:32px;">Last updated: May 2026</p>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:32px;">Last updated: November 2026</p>
 
     <div style="display:flex;flex-direction:column;gap:24px;font-size:14px;color:var(--muted2);line-height:1.75;">
       <div>
         <h3 style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">1. Who we are</h3>
-        <p>This website is operated by Fábio Magalhães, a Revenue &amp; Enterprise Systems Architect based in the United Kingdom. Contact: <a href="mailto:fabio@headlessrevenue.com" style="color:var(--teal2);">fabio@headlessrevenue.com</a></p>
+        <p>This website is operated by Fábio Magalhães, a Revenue &amp; Enterprise Systems Architect based in the United Kingdom. Contact: <a href="mailto:f.magas@gmail.com" style="color:var(--teal2);">f.magas@gmail.com</a></p>
       </div>
 
       <div>
         <h3 style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">2. What information we collect</h3>
-        <p>Browsing this site does not require you to submit personal data. If you choose to use the contact form, we collect what you enter (name, email address, and your message) solely to reply to you. Certain third-party tools also automatically collect limited information about visitors:</p>
+        <p>Browsing this site does not require you to submit personal data. If you choose to use the contact form, we collect what you enter (name, email address, and your message) solely to reply to you. Our hosting provider and the AI copilot process limited information about visitors:</p>
         <ul style="margin-top:10px;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
           <li><strong style="color:var(--text);">Contact form submissions:</strong> name, email, and message, processed via Netlify Forms and used only to respond to your enquiry.</li>
-          <li><strong style="color:var(--text);">IP address &amp; device information:</strong> collected automatically by the hosting infrastructure and analytics tools.</li>
-          <li><strong style="color:var(--text);">Company identification data:</strong> we use <strong>RB2B</strong> (rb2b.com), a B2B visitor identification service. RB2B may identify the company or organisation associated with your IP address. No individual personal data (name, email, phone) is collected or stored by RB2B without your explicit consent.</li>
-          <li><strong style="color:var(--text);">Usage data:</strong> pages visited, time on site, referring URL, and browser/device type, used to understand site performance.</li>
+          <li><strong style="color:var(--text);">IP address &amp; device information:</strong> collected automatically in server logs by the hosting provider (Netlify). This site does not use advertising or visitor-identification trackers.</li>
+          <li><strong style="color:var(--text);">AI copilot messages:</strong> if you use the chat widget, the messages you type are sent through this site's backend to Anthropic (the Claude API) to generate a reply. Please do not enter sensitive personal data. The conversation is held in your browser for the current visit only.</li>
         </ul>
       </div>
 
@@ -1854,8 +1670,8 @@
         <h3 style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">3. How we use this information</h3>
         <p>Any data collected is used solely to:</p>
         <ul style="margin-top:10px;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
-          <li>Understand what kinds of organisations visit this site so we can improve its content and relevance.</li>
-          <li>Follow up with companies that have expressed interest in our services (via RB2B company-level identification only).</li>
+          <li>Reply to messages sent through the contact form or the AI copilot.</li>
+          <li>Keep the site secure and working.</li>
           <li>Improve website performance and user experience.</li>
         </ul>
         <p style="margin-top:10px;">We do <strong style="color:var(--text);">not</strong> sell, rent, or share personal data with third parties for their own marketing purposes.</p>
@@ -1865,19 +1681,19 @@
         <h3 style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">4. Third-party services</h3>
         <p>This site uses the following third-party services that may process data about your visit:</p>
         <ul style="margin-top:10px;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
-          <li><strong style="color:var(--text);">RB2B:</strong> B2B visitor identification. Privacy policy: <a href="https://www.rb2b.com/privacy-policy" target="_blank" rel="noopener" style="color:var(--teal2);">rb2b.com/privacy-policy</a></li>
+          <li><strong style="color:var(--text);">Anthropic:</strong> processes AI copilot messages to generate replies. Privacy policy: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener" style="color:var(--teal2);">anthropic.com/legal/privacy</a></li>
           <li><strong style="color:var(--text);">Netlify:</strong> Website hosting and contact form processing (Netlify Forms). Privacy policy: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener" style="color:var(--teal2);">netlify.com/privacy</a></li>
         </ul>
       </div>
 
       <div>
         <h3 style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">5. Cookies</h3>
-        <p>This site may use cookies and similar technologies for basic site functionality and analytics. By continuing to use this site, you consent to their use. You can disable cookies in your browser settings at any time.</p>
+        <p>This site does not set advertising or analytics cookies. Your browser may store small items needed for basic functionality (for example, the AI copilot conversation is kept in memory for the current page visit only). You can disable cookies in your browser settings at any time.</p>
       </div>
 
       <div>
         <h3 style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">6. Your rights (UK &amp; EEA)</h3>
-        <p>Under the UK GDPR and GDPR, you have the right to access, correct, delete, or object to the processing of your personal data. To exercise any of these rights, please contact us at <a href="mailto:fabio@headlessrevenue.com" style="color:var(--teal2);">fabio@headlessrevenue.com</a>.</p>
+        <p>Under the UK GDPR and GDPR, you have the right to access, correct, delete, or object to the processing of your personal data. To exercise any of these rights, please contact us at <a href="mailto:f.magas@gmail.com" style="color:var(--teal2);">f.magas@gmail.com</a>.</p>
       </div>
 
       <div>
@@ -1887,7 +1703,7 @@
 
       <div>
         <h3 style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">8. Contact</h3>
-        <p>For any privacy-related questions, please email <a href="mailto:fabio@headlessrevenue.com" style="color:var(--teal2);">fabio@headlessrevenue.com</a>.</p>
+        <p>For any privacy-related questions, please email <a href="mailto:f.magas@gmail.com" style="color:var(--teal2);">f.magas@gmail.com</a>.</p>
       </div>
     </div>
 
@@ -2108,7 +1924,7 @@
     }).catch(function() {
       btn.disabled = false;
       btn.textContent = 'Send →';
-      status.textContent = "Something went wrong, please email me directly at fabio@headlessrevenue.com instead.";
+      status.textContent = "Something went wrong, please email me directly at f.magas@gmail.com instead.";
       status.className = 'show err';
     });
     return false;

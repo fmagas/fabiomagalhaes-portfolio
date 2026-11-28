@@ -1,5 +1,18 @@
 [build]
-  publish = "."
+  publish = "site"
 
 [functions]
   directory = "netlify/functions"
+
+# Retired pages: send visitors to the homepage instead of a 404.
+[[redirects]]
+  from = "/fractional-revops.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index.backup.html"
+  to = "/"
+  status = 301
+  force = true
