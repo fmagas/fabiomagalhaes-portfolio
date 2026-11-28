@@ -15,6 +15,7 @@ const pillars = readJson('pillars.json');
 const work = readJson('work.json');
 const experience = readJson('experience.json');
 const certs = readJson('certifications.json');
+const tools = readJson('tools.json');
 const copilot = fs.readFileSync(path.join(ROOT, 'src', 'partials', 'copilot.html'), 'utf8');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -25,6 +26,14 @@ const write = (rel, content) => {
 };
 
 const mark = `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="24" y="24" width="30" height="30" rx="8" fill="#0f1f3d"/><rect x="66" y="24" width="30" height="30" rx="8" fill="#0f766e"/><rect x="24" y="66" width="30" height="30" rx="8" fill="#0f766e" opacity=".55"/><path d="M 81 62 l 5.5 13.5 13.5 5.5 -13.5 5.5 -5.5 13.5 -5.5 -13.5 -13.5 -5.5 13.5 -5.5 z" fill="#0f1f3d"/></svg>`;
+
+
+const monogram = (name) => esc(name.replace(/[^A-Za-z]/g, '').charAt(0).toUpperCase());
+const toolHtml = (t) =>
+  `<li class="tool">${t.logo ? `<img src="/logos/${t.logo}" alt="" width="28" height="28" loading="lazy">` : `<span class="mono" aria-hidden="true">${monogram(t.name)}</span>`}<span>${esc(t.name)}</span></li>`;
+const platformSection = (headingTag = 'h2') => `<div class="section-head"><p class="eyebrow">Core platform stack</p><${headingTag}>${esc(tools.title)}</${headingTag}>
+  <p class="muted">The systems that connect quote, contract, CRM and data across the revenue lifecycle.</p></div>
+  ${tools.groups.map((g) => `<div class="cert-group">${esc(g.group)}</div><ul class="tools">${g.items.map(toolHtml).join('')}</ul>`).join('')}`;
 
 function page({ title, description, path: urlPath, body, jsonld }) {
   const url = site.url + urlPath;
@@ -134,13 +143,17 @@ function home() {
   <p class="note" style="margin-top:0">I administer Claude at company level and build agents hands-on. Levels four and five are where I am developing: identity, MCP and APIs, evaluation, governance and measurable ROI.</p>
 </div></section>
 
-<section class="block alt" id="credentials"><div class="wrap">
+<section class="block alt" id="platforms"><div class="wrap">
+  ${platformSection()}
+</div></section>
+
+<section class="block" id="credentials"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Credentials</p><h2>Selected certifications</h2></div>
   <ul class="certs">${picked.map(certHtml).join('')}</ul>
   <div class="actions"><a class="btn btn-secondary" href="/credentials/">All credentials</a></div>
 </div></section>
 
-<section class="block" id="contact-cta"><div class="wrap">
+<section class="block alt" id="contact-cta"><div class="wrap">
   <div class="section-head" style="margin-bottom:0"><p class="eyebrow">Contact</p><h2>Get in touch</h2>
   <p class="lede">For leadership roles, speaking, or to connect professionally.</p>
   <div class="actions"><a class="btn btn-primary" href="/contact/">Send a message</a><a class="btn btn-secondary" href="${site.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
@@ -199,19 +212,19 @@ function credentialsPage() {
   const certHtml = (c) => `<li class="cert"><img src="/logos/${c.logo}" alt="" width="30" height="30" loading="lazy"><div><strong>${esc(c.name)}</strong><span>${esc(c.vendor)}</span></div></li>`;
   const body = `
 <section class="page-head"><div class="wrap">
-  <p class="eyebrow">Credentials</p><h1>Certifications and learning</h1>
-  <p class="lede">What I hold today, what I am working towards, and the longer pathway. Nothing in progress is shown as achieved.</p>
+  <p class="eyebrow">Credentials</p><h1>Certifications and platforms</h1>
+  <p class="lede">The certifications I hold, and the platforms I implement, integrate and govern.</p>
 </div></section>
 <section class="block" style="padding-top:10px"><div class="wrap">
-  <h2>Completed</h2>
-  ${certs.completed.map((g) => `<div class="cert-group">${esc(g.group)}</div><ul class="certs">${g.items.map(certHtml).join('')}</ul>`).join('\n')}
-  <h2 style="margin-top:56px">In progress</h2>
-  <ul class="pending">${certs.inProgress.map((c) => `<li><strong>${esc(c.name)}</strong><br><span class="muted">${esc(c.note)}</span></li>`).join('')}</ul>
-  <p class="note">${esc(certs.pathway)}</p>
+  <h2>Certifications</h2>
+  ${certs.completed.map((g) => `<div class="cert-group">${esc(g.group)}</div><ul class="certs">${g.items.map(certHtml).join('')}</ul>`).join('')}
+</div></section>
+<section class="block alt"><div class="wrap">
+  ${platformSection('h2')}
 </div></section>`;
   return page({
     title: `Credentials | ${site.name}`,
-    description: 'Salesforce, Claude, Gong, Zuora and Six Sigma certifications, plus the learning pathway in progress.',
+    description: 'Salesforce, Claude, Gong, Zuora and Six Sigma certifications, and the revenue, contract and data platforms I work with.',
     path: '/credentials/',
     body
   });

@@ -22,12 +22,5 @@
         { "name": "Six Sigma Certified", "logo": "sixsigma.svg", "vendor": "Six Sigma" }
       ]
     }
-  ],
-  "inProgress": [
-    { "name": "Salesforce Agentforce Specialist", "note": "Next Salesforce milestone" },
-    { "name": "Claude Certified Architect, Foundations", "note": "Tools, MCP, agentic design and reliability" },
-    { "name": "Salesforce Platform Developer I", "note": "Toward Application Architect" },
-    { "name": "Salesforce Sharing and Visibility Architect", "note": "Toward Application Architect" }
-  ],
-  "pathway": "Salesforce Application Architect is the longer-term pathway. It is not yet achieved."
+  ]
 }

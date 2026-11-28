@@ -1,0 +1,34 @@
+{
+  "title": "Platforms I implement, integrate and govern",
+  "groups": [
+    {
+      "group": "Quote to cash and contracts",
+      "items": [
+        { "name": "Salesforce Revenue Cloud", "logo": "salesforce.svg" },
+        { "name": "DealHub", "logo": "dealhub.png" },
+        { "name": "Trumpet", "logo": null },
+        { "name": "Ironclad", "logo": "ironclad.png" },
+        { "name": "DocuSign", "logo": "docusign.png" },
+        { "name": "Workday", "logo": "workday.png" }
+      ]
+    },
+    {
+      "group": "CRM and lead routing",
+      "items": [
+        { "name": "HubSpot", "logo": "hubspot.svg" },
+        { "name": "LeanData", "logo": "leandata.png" },
+        { "name": "Traction Complete", "logo": "traction-complete.png" }
+      ]
+    },
+    {
+      "group": "Data, enrichment and quality",
+      "items": [
+        { "name": "Clay", "logo": "clay.svg" },
+        { "name": "ZoomInfo", "logo": "zoominfo.svg" },
+        { "name": "Lusha", "logo": "lusha.png" },
+        { "name": "Dun & Bradstreet", "logo": "dnb.png" },
+        { "name": "Cloudingo", "logo": null }
+      ]
+    }
+  ]
+}
