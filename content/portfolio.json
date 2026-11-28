@@ -317,5 +317,326 @@
         "l": "ARR issues flagged ahead of close"
       }
     ]
+  },
+  {
+    "slug": "gtm-intelligence-layer",
+    "industry": "Enterprise SaaS company",
+    "title": "A GTM intelligence layer for account data and prioritisation",
+    "summary": "Built a signal-driven enrichment and orchestration layer so go-to-market teams work from trusted account data and act on real buying signals instead of manual research.",
+    "role": "Led",
+    "status": "Delivered, still evolving",
+    "stack": [
+      "Clay",
+      "Salesforce",
+      "LeanData",
+      "ZoomInfo",
+      "Gong",
+      "Claude"
+    ],
+    "flow": [
+      "Account created",
+      "Identity check",
+      "Waterfall enrichment",
+      "Signal scoring",
+      "Routing",
+      "Seller action"
+    ],
+    "stats": [
+      {
+        "v": "Tiered",
+        "l": "Enrichment by account value"
+      },
+      {
+        "v": "Signal-based",
+        "l": "Prospecting and retention workflows"
+      }
+    ],
+    "outcomes": [
+      "Signal-based prospecting and customer success workflows built with Clay and Claude",
+      "Enrichment depth matched to account value instead of one-size-fits-all"
+    ],
+    "sections": [
+      {
+        "h": "Business problem",
+        "p": [
+          "Account and contact data was fragmented and low-trust, which held back prioritisation, routing and any attempt at automation."
+        ],
+        "bullets": [
+          "Incomplete firmographic and ideal-customer-profile signals",
+          "Manual SDR and account research",
+          "Inconsistent enrichment coverage and poor visibility of buying signals",
+          "Weak account prioritisation across fragmented GTM tooling",
+          "Data not ready for automation or AI workflows"
+        ]
+      },
+      {
+        "h": "Design decisions",
+        "bullets": [
+          "Resolve identity against existing records before creating or enriching anything, using domain, legal entity, hierarchy and geography rather than name similarity alone.",
+          "Define who may create, enrich, approve, overwrite and merge records, with auditable change history.",
+          "Set attribute-level rules: approved source precedence, freshness, confidence and field locking, so lower-trust bulk data cannot overwrite verified fields.",
+          "Segment enrichment: lower-cost sources for non-critical accounts, and Clay-led, signal-rich enrichment for strategic and top accounts.",
+          "Cache results, set refresh triggers and avoid duplicate vendor calls, so spend follows account value.",
+          "Prevent duplicates at entry and route uncertain matches to steward review with safe merge rules."
+        ]
+      },
+      {
+        "h": "Governance and risk",
+        "p": [
+          "The design covers a canonical account model, identity keys, a system-of-record and attribute-owner matrix, a vendor register, an enrichment tier policy, field-level data contracts, a merge playbook and an exception queue."
+        ]
+      },
+      {
+        "h": "Capability created",
+        "bullets": [
+          "Waterfall enrichment and automated research workflows",
+          "Signal-based account prioritisation and cleaner routing",
+          "Data normalisation and better coverage of the ideal customer profile",
+          "A trusted data foundation for AI-ready GTM workflows"
+        ]
+      },
+      {
+        "h": "Workflows on top",
+        "p": [
+          "On this foundation I designed signal-based prospecting and customer success retention and expansion workflows built with Clay and Claude, delivered with the team."
+        ]
+      },
+      {
+        "h": "My role",
+        "p": [
+          "I led the Clay implementation and designed the data quality model and the workflows."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lean-process-architecture",
+    "industry": "Enterprise SaaS company",
+    "title": "Lean GTM architecture and lead-to-bill process design",
+    "summary": "Mapped the lead-to-bill lifecycle end to end and led a lean review of GTM processes and systems, removing waste and creating a clean foundation for the Salesforce greenfield, quoting and ARR governance.",
+    "role": "Led",
+    "status": "Delivered",
+    "stack": [
+      "BPMN 2.0",
+      "Lucidchart",
+      "Salesforce"
+    ],
+    "flow": [
+      "Discovery workshops",
+      "As-is mapping",
+      "Waste and debt identified",
+      "Lean to-be design",
+      "Greenfield design inputs"
+    ],
+    "stats": [
+      {
+        "v": "As-is and to-be",
+        "l": "Lead-to-bill process maps"
+      },
+      {
+        "v": "BPMN 2.0",
+        "l": "Process notation"
+      }
+    ],
+    "outcomes": [
+      "As-is and to-be lean process maps across the revenue lifecycle",
+      "Process and system inputs for the Salesforce greenfield, CPQ implementation and ARR governance"
+    ],
+    "sections": [
+      {
+        "h": "Business problem",
+        "p": [
+          "GTM processes and systems had accumulated debt over time, with limited documentation, high complexity and signs of over-engineering."
+        ],
+        "bullets": [
+          "Fragmented processes across teams and regions",
+          "Broken or unclear funnel logic and lifecycle definitions",
+          "Excessive fields and custom objects in the system of record",
+          "Inconsistent handoffs between Marketing, SDR, Sales, Customer Success, Finance and Revenue Systems",
+          "Duplicated workflows and manual steps",
+          "Users bypassing the system because the process was too complex or unclear"
+        ]
+      },
+      {
+        "h": "Design decisions",
+        "bullets": [
+          "Run structured discovery: stakeholder interviews, cross-functional workshops, and current-state and future-state design sessions.",
+          "Document the lead-to-bill process from lead capture through opportunity, quote, contract, ARR recognition and billing handoff.",
+          "Create as-is and to-be BPMN 2.0 maps with clear ownership, dependencies, handoffs, system touchpoints and bottlenecks.",
+          "Repair the funnel by clarifying lifecycle stages, SDR to AE handoffs, opportunity creation criteria, disqualification and closed-lost reasons, and recycling logic.",
+          "Simplify the system of record by reviewing custom objects, redundant and unused fields, required fields, picklists, page layouts, validation rules and flows.",
+          "Capture the findings in a data dictionary, an ownership matrix and dependency maps."
+        ]
+      },
+      {
+        "h": "Governance and risk",
+        "p": [
+          "Ownership and handoff points were made explicit, with dependencies and system touchpoints documented."
+        ]
+      },
+      {
+        "h": "Capability created",
+        "bullets": [
+          "A leaner GTM architecture with clear lifecycle definitions and handoffs",
+          "A documented current state in an environment that had very little",
+          "A process view that informs the Salesforce greenfield design, quoting implementation and ARR governance",
+          "A cleaner base for reporting, automation and AI workflows"
+        ]
+      },
+      {
+        "h": "My role",
+        "p": [
+          "I led the initiative, facilitated the workshops and created the as-is and to-be process maps."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "platform-modernisation",
+    "industry": "PE-backed enterprise software company",
+    "title": "Modernising a recurring revenue platform",
+    "summary": "Moved a business from legacy licensing-style processes to a governed recurring-revenue platform across Salesforce, MuleSoft and Zuora, with release governance that made change safe.",
+    "role": "Led",
+    "status": "Delivered",
+    "stack": [
+      "Salesforce",
+      "Revenue Cloud",
+      "MuleSoft",
+      "Zuora",
+      "RPA"
+    ],
+    "flow": [
+      "Source-of-truth principles",
+      "Data dictionary",
+      "Integration specifications",
+      "Controlled releases",
+      "Order-to-billing automation"
+    ],
+    "stats": [
+      {
+        "v": "~60%",
+        "l": "Faster order processing"
+      },
+      {
+        "v": "~40%",
+        "l": "Fewer platform incidents"
+      }
+    ],
+    "outcomes": [
+      "Order processing time reduced by about 60%, with better data accuracy",
+      "Platform incidents reduced by about 40% through controlled releases"
+    ],
+    "sections": [
+      {
+        "h": "Business problem",
+        "p": [
+          "The business was moving from legacy, licence-style processes towards recurring revenue discipline. CRM, billing, subscription and BI data were fragmented, and order processing needed to become faster and more accurate."
+        ]
+      },
+      {
+        "h": "Design decisions",
+        "bullets": [
+          "Define source-of-truth principles, data dictionaries and ownership for commercial and billing data across Salesforce, Zuora, MuleSoft and BI.",
+          "Document integration specifications between Salesforce, Zuora, finance and operational platforms before building: mappings, dependencies and expected data flows.",
+          "Lead the shift to Salesforce Revenue Cloud, MuleSoft and RPA integration.",
+          "Introduce controlled Salesforce deployments, with sandbox-to-production promotion and documentation standards.",
+          "Manage object, field, automation and integration changes with awareness of downstream dependencies."
+        ]
+      },
+      {
+        "h": "Governance and risk",
+        "p": [
+          "Change was governed rather than ad hoc: release standards, documented dependencies, and a change management steering committee for GTM initiatives, which I chaired."
+        ]
+      },
+      {
+        "h": "Capability created",
+        "bullets": [
+          "Recurring-revenue and subscription data aligned across CRM, billing and BI",
+          "Faster, more accurate order processing",
+          "A release process that protected downstream integrations"
+        ]
+      },
+      {
+        "h": "My role",
+        "p": [
+          "I led the transformation as head of revenue operations, managing a cross-functional team of five."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "decision-infrastructure",
+    "industry": "PE-backed enterprise software company",
+    "title": "A forecasting cadence and executive dashboards",
+    "summary": "Replaced manual, disputed reporting with a structured forecasting cadence, a forecasting framework and executive dashboards that leadership could rely on.",
+    "role": "Led",
+    "status": "Delivered",
+    "stack": [
+      "Salesforce",
+      "CRM Analytics",
+      "Zuora",
+      "HubSpot"
+    ],
+    "flow": [
+      "GTM council",
+      "Forecast submission",
+      "Pipeline health review",
+      "Executive dashboards",
+      "Monthly operating review"
+    ],
+    "stats": [
+      {
+        "v": "30+ hrs",
+        "l": "Manual forecasting saved per quarter"
+      },
+      {
+        "v": "~15%",
+        "l": "Forecast submission accuracy improvement"
+      }
+    ],
+    "outcomes": [
+      "30+ hours per quarter of manual forecasting effort removed through AI-driven sales administration",
+      "Forecast submission accuracy improved by about 15%"
+    ],
+    "sections": [
+      {
+        "h": "Business problem",
+        "p": [
+          "Board and leadership reporting was manual, inconsistent and open to dispute."
+        ]
+      },
+      {
+        "h": "Design decisions",
+        "bullets": [
+          "Start and run a GTM council with forecasting cycles, pipeline health reviews and quarterly business reviews.",
+          "Introduce a structured forecasting framework with a consistent submission process.",
+          "Build GTM performance dashboards in CRM Analytics for pipeline, forecast, retention movement, rep performance and coverage.",
+          "Build SaaS metrics dashboards covering CAC, LTV, churn and pipeline health.",
+          "Set a monthly operating review cadence with sales leadership.",
+          "Align sales stages to buyer-centric milestones, and use AI-driven sales administration to cut manual forecasting effort."
+        ]
+      },
+      {
+        "h": "Governance and risk",
+        "p": [
+          "A GTM council and a monthly operating review gave forecasting and reporting a regular, shared rhythm with sales leadership."
+        ]
+      },
+      {
+        "h": "Capability created",
+        "bullets": [
+          "A repeatable forecasting and operating rhythm",
+          "Dashboards for leadership decision-making",
+          "Less manual effort in every forecast cycle"
+        ]
+      },
+      {
+        "h": "My role",
+        "p": [
+          "I started and owned the GTM council and led the forecasting framework and dashboards."
+        ]
+      }
+    ]
   }
 ]

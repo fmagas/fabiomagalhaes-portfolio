@@ -241,7 +241,7 @@ function portfolioIndex() {
 </div></section>`;
   return page({
     title: `Portfolio | ${site.name}`,
-    description: 'Case studies from enterprise environments: sales process redesign, single source of truth, platform governance and recurring revenue integrity.',
+    description: 'Eight case studies from enterprise environments: sales process redesign, GTM data and enrichment, lead-to-bill process design, platform modernisation, forecasting and dashboards, governance, single source of truth and recurring revenue integrity.',
     path: '/portfolio/',
     body
   });
