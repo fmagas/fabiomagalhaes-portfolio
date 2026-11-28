@@ -1,58 +1,135 @@
 {
   "title": "AI: what I build and lead",
-  "intro": "I lead the operating model that makes AI safe to use in a business, and I build the agents, workflows and copilots that run inside it. Every item carries an honest status, so a concept is never presented as a production system.",
+  "intro": "I lead the operating model that makes AI safe to use in a business, and I build the agents, workflows and copilots that run inside it.",
   "lead": [
     {
-      "title": "AI-native team infrastructure",
-      "text": "The operating model behind AI work: shared business context, role-based permissions, bounded agents, human approval for sensitive actions and an audit trail. Designed to be reused from one company to the next.",
-      "example": "A portable revenue architecture operating system with specialist agent roles, change-control levels and decision records.",
+      "title": "Agent orchestration and AI operating model",
+      "text": "The operating model behind AI work: shared business context, role-based permissions, bounded agent roles, human approval for sensitive actions and an audit trail. Designed to be reused from one company to the next.",
+      "problem": "AI work that grows tool by tool, without shared context, permissions or accountability.",
+      "tech": [
+        "Claude Code",
+        "MCP",
+        "Salesforce",
+        "HubSpot",
+        "Clay"
+      ],
+      "contribution": "Designing the operating model: agent roles and contracts, change-control levels, connector permissions and decision records.",
+      "example": "A portable revenue architecture operating system with specialist agent roles and a staged approach from read-only discovery to controlled change.",
       "status": "In development"
     },
     {
-      "title": "AI administration and adoption",
-      "text": "Running the platform side of AI inside a company: access, configuration and adoption, alongside hands-on agent building.",
-      "example": "Company-level Claude organisation administration.",
+      "title": "Claude Enterprise administration and governance",
+      "text": "Running the platform side of AI inside a company, alongside hands-on agent building.",
+      "problem": "Giving a whole company access to AI consistently and under control.",
+      "tech": [
+        "Claude Platform"
+      ],
+      "contribution": "Company-level organisation administrator: access and configuration.",
+      "example": "Claude organisation administration at an enterprise SaaS company.",
       "status": "Implemented"
     }
   ],
   "build": [
     {
-      "title": "Insight to action",
+      "title": "Insight-to-action automation",
       "text": "Turning data and reporting into governed action instead of another dashboard: detect the issue early, route it to the owner, record the outcome.",
+      "problem": "ARR issues surfacing only at close, forcing manual reconciliation in reporting cycles.",
+      "tech": [
+        "Salesforce"
+      ],
       "example": "Automation that flags ARR issues ahead of close, reducing manual effort in reporting cycles.",
       "status": "Implemented"
     },
     {
-      "title": "Signal-bound workflows",
+      "title": "Signal-driven AI automation",
       "text": "Agents and automations triggered by real buying and customer signals, using verified account context before any action is taken.",
+      "problem": "Account research and follow-up driven by manual searching rather than live signals.",
+      "tech": [
+        "Clay",
+        "Claude",
+        "Salesforce",
+        "Gong"
+      ],
       "example": "Signal-based prospecting and customer success retention and expansion workflows built with Clay and Claude.",
       "status": "Implemented"
     },
     {
-      "title": "Handoff automation",
+      "title": "Agentic sales-to-onboarding handoff",
       "text": "Carrying customer intent, commitments and contracted scope from sale to onboarding, so nothing is rediscovered after signature. A person reviews before anything reaches the customer.",
+      "problem": "Customer intent and promises get lost between the sale and onboarding, so implementation has to rediscover them.",
+      "tech": [
+        "Gong",
+        "Salesforce",
+        "DealHub",
+        "Claude"
+      ],
+      "contribution": "Designed the workflow and its controls: evidence sources, scope-mismatch checks and human review.",
       "example": "A close-to-onboard context agent: a brief of why the customer bought, what was contracted and what was promised.",
       "status": "Concept"
     },
     {
-      "title": "Agents and copilots for service and customer teams",
+      "title": "Business copilots and agents",
       "text": "Bounded agents and copilots that prepare, summarise and recommend, while people keep approval of anything sensitive.",
-      "example": "The copilot on this site: scoped to questions about my background, running on Claude through a serverless function, with input limits and prompt-injection guards.",
+      "problem": "Answering questions about my background instantly, without a general-purpose chatbot drifting off-topic.",
+      "tech": [
+        "Claude API",
+        "Serverless function"
+      ],
+      "contribution": "Built and run it: a scoped prompt, input limits and prompt-injection guards.",
+      "example": "The copilot on this site: scoped to questions about my background.",
       "status": "Production"
     }
   ],
   "tools": [
-    { "name": "Claude Platform", "logo": "claude.svg", "note": "Organisation administration, agent building and MCP integrations.", "status": "Hands-on" },
-    { "name": "Agentforce", "logo": "salesforce.svg", "note": "Salesforce-native agents. Agentforce Sales Consultant certified.", "status": "Certified" },
-    { "name": "Workday", "logo": "workday.png", "note": "Customer and finance data alignment with Salesforce.", "status": "Data alignment" },
-    { "name": "Gemini Platform", "logo": null, "note": "Evaluating for agent workflows.", "status": "Exploring" }
+    {
+      "name": "Claude Platform",
+      "logo": "claude.svg",
+      "note": "Organisation administration, agent building and MCP integrations.",
+      "status": "Hands-on"
+    },
+    {
+      "name": "Agentforce",
+      "logo": "salesforce.svg",
+      "note": "Salesforce-native agents. Agentforce Sales Consultant certified.",
+      "status": "Certified"
+    },
+    {
+      "name": "Workday",
+      "logo": "workday.png",
+      "note": "Customer and finance data alignment with Salesforce.",
+      "status": "Data alignment"
+    },
+    {
+      "name": "Gemini Platform",
+      "logo": null,
+      "note": "Evaluating for agent workflows.",
+      "status": "Exploring"
+    }
   ],
   "principles": [
-    { "title": "Bounded autonomy", "text": "Agents draft, prepare and recommend. People approve anything with a financial, contractual or customer impact." },
-    { "title": "Source systems stay authoritative", "text": "An AI suggestion is never the contract, the price or the record. The system of record decides." },
-    { "title": "Auditable by design", "text": "Keep the inputs, model and prompt version, checks, approvals and outcomes for every action." },
-    { "title": "Measure before claiming", "text": "Baseline, result and cost per successful task. Capacity released is not the same as cash saved." }
+    {
+      "title": "Bounded autonomy",
+      "text": "Agents draft, prepare and recommend. People approve anything with a financial, contractual or customer impact."
+    },
+    {
+      "title": "Source systems stay authoritative",
+      "text": "An AI suggestion is never the contract, the price or the record. The system of record decides."
+    },
+    {
+      "title": "Auditable by design",
+      "text": "Keep the inputs, model and prompt version, checks, approvals and outcomes for every action."
+    },
+    {
+      "title": "Measure before claiming",
+      "text": "Baseline, result and cost per successful task. Capacity released is not the same as cash saved."
+    }
   ],
   "maturityNote": "A five-level model I use to separate individual AI use from AI that is secure, measurable and owned by the business.",
-  "maturity": ["Personal productivity", "Task automation", "Process orchestration", "Enterprise AI architecture", "AI-native operating model"]
+  "maturity": [
+    "Personal productivity",
+    "Task automation",
+    "Process orchestration",
+    "Enterprise AI architecture",
+    "AI-native operating model"
+  ]
 }

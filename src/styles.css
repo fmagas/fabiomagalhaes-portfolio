@@ -197,3 +197,43 @@ a.plain:hover { color: var(--teal-dark); text-decoration: underline; }
 .flow li { background: var(--navy); color: #fff; padding: 9px 15px; border-radius: 8px; font-weight: 600; font-size: .92rem; position: relative; }
 .flow li:not(:last-child)::after { content: "\2192"; position: absolute; right: -19px; top: 50%; transform: translateY(-50%); color: var(--teal); font-weight: 700; }
 @media (max-width: 900px) { .cs-grid { grid-template-columns: 1fr; } .cs-aside { position: static; } }
+
+
+/* ---- refinement: tighter rhythm, strip, clickable cards, diagrams, stats ---- */
+.hero { padding: 56px 0 48px; }
+section.block { padding: 56px 0; }
+.page-head { padding: 48px 0 20px; }
+.section-head { margin-bottom: 26px; }
+.mini-h { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-family: var(--sans); }
+.strip { background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
+.strip .wrap { display: flex; align-items: center; gap: 18px 36px; flex-wrap: wrap; }
+.strip-label { margin: 0; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.strip-list { list-style: none; display: flex; gap: 10px 34px; flex-wrap: wrap; padding: 0; margin: 0; }
+.strip-list li { display: flex; flex-direction: column; line-height: 1.25; }
+.strip-list strong { font-family: var(--serif); color: var(--navy); font-size: 1.05rem; }
+.strip-list span { font-size: .78rem; color: var(--muted); }
+a.card-link { display: block; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+a.card-link:hover { border-color: var(--teal); transform: translateY(-2px); color: inherit; }
+a.card-link .more { display: inline-block; margin-top: 12px; font-weight: 700; font-size: .9rem; color: var(--teal-dark); }
+.stats { list-style: none; display: flex; flex-wrap: wrap; gap: 14px; padding: 0; margin: 22px 0 0; }
+.stats li { background: var(--navy); color: #fff; border-radius: 10px; padding: 16px 22px; min-width: 170px; }
+.stats strong { display: block; font-family: var(--serif); font-size: 1.9rem; line-height: 1.1; }
+.stats span { font-size: .85rem; color: #c9d3e6; }
+.ai-facts { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.ai-facts dt { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-top: 8px; }
+.ai-facts dd { margin: 0; font-size: .95rem; }
+.fw-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+.layers-stack { display: grid; gap: 8px; }
+.layer { display: flex; flex-direction: column; padding: 13px 18px; border-radius: 8px; color: #fff; }
+.layer strong { font-size: 1rem; }
+.layer span { font-size: .84rem; opacity: .88; }
+.layer.l0 { background: #0f1f3d; } .layer.l1 { background: #173055; } .layer.l2 { background: #1f4a6b; } .layer.l3 { background: #0f6272; } .layer.l4 { background: #0f766e; }
+.layers-cross { margin-top: 8px; padding: 12px 18px; border: 2px solid var(--teal); border-radius: 8px; background: var(--teal-soft); display: flex; flex-direction: column; color: var(--navy); }
+.layers-cross span { font-size: .84rem; color: var(--muted); }
+.pyramid { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; justify-items: center; }
+.pyramid li { padding: 10px 16px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; text-align: center; }
+.pyramid strong { color: var(--navy); }
+.pyramid span { font-size: .82rem; color: var(--muted); }
+.pyramid .p0 { width: 52%; } .pyramid .p1 { width: 62%; } .pyramid .p2 { width: 74%; } .pyramid .p3 { width: 87%; } .pyramid .p4 { width: 100%; background: var(--navy); border-color: var(--navy); }
+.pyramid .p4 strong { color: #fff; } .pyramid .p4 span { color: #c9d3e6; }
+@media (max-width: 900px) { .fw-visual { grid-template-columns: 1fr; gap: 28px; } .pyramid li { width: 100% !important; } section.block { padding: 44px 0; } }

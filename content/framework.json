@@ -3,69 +3,233 @@
   "intro": "Over several years I have turned how I work into a library of around 50 frameworks, explainers and playbooks: how a revenue systems function is run, how data is governed, how deals are priced and approved, how forecasts are made. It is the thinking behind my work and the starting point I bring to a new team.",
   "meta": "Authored frameworks, version 1.0, 2026",
   "principles": [
-    { "title": "Support is the floor, not the ceiling", "text": "A revenue systems team creates value in five layers: protect revenue flow, control risk, remove friction, improve decisions and scale. Firefighting is the visible symptom of that value, not the value itself." },
-    { "title": "Every initiative needs an economic hypothesis", "text": "Before choosing a technology, name the lever it moves: rep productivity, revenue leakage, cost, velocity or risk, and define the measure that will prove it." },
-    { "title": "The documentation describes the process, not the system", "text": "Map the real objects, automations and dependencies before changing anything. Undocumented dependencies are what turn small changes into big risks." },
-    { "title": "A CRM ID is not a business identity", "text": "Canonical identity, hierarchy and survivorship are designed deliberately. They are not inherited from whatever the CRM happens to store." },
-    { "title": "One portfolio, four delivery models", "text": "Product-led for strategic capabilities, service-led for support, engineering-led for platform reliability, programme-led for major change, all governed through one portfolio." },
-    { "title": "A forecast is not the target", "text": "Bookings, ARR, recognised revenue and cash are different measures. A forecast should be explainable, measured for accuracy and tied to corrective action." }
+    {
+      "title": "Support is the floor, not the ceiling",
+      "text": "A revenue systems team creates value in five layers: protect revenue flow, control risk, remove friction, improve decisions and scale. Firefighting is the visible symptom of that value, not the value itself."
+    },
+    {
+      "title": "Every initiative needs an economic hypothesis",
+      "text": "Before choosing a technology, name the lever it moves: rep productivity, revenue leakage, cost, velocity or risk, and define the measure that will prove it."
+    },
+    {
+      "title": "The documentation describes the process, not the system",
+      "text": "Map the real objects, automations and dependencies before changing anything. Undocumented dependencies are what turn small changes into big risks."
+    },
+    {
+      "title": "A CRM ID is not a business identity",
+      "text": "Canonical identity, hierarchy and survivorship are designed deliberately. They are not inherited from whatever the CRM happens to store."
+    },
+    {
+      "title": "One portfolio, four delivery models",
+      "text": "Product-led for strategic capabilities, service-led for support, engineering-led for platform reliability, programme-led for major change, all governed through one portfolio."
+    },
+    {
+      "title": "A forecast is not the target",
+      "text": "Bookings, ARR, recognised revenue and cash are different measures. A forecast should be explainable, measured for accuracy and tied to corrective action."
+    }
   ],
   "domains": [
     {
       "name": "Revenue systems strategy and value",
       "blurb": "How a revenue systems function is run, prioritised and measured, from operating model to value scorecard.",
-      "items": ["Revenue Systems Operating Framework", "Revenue Systems Value Architecture", "Revenue Architecture Value Creation Framework", "Revenue Architecture Value Scorecard", "Strategy, Roadmap and Portfolio", "Capacity and Quality Model", "Blueprint Governance Model", "Revenue Process Discovery", "Handover Assessment", "Framework Diagram", "Knowledge Graph"]
+      "items": [
+        "Revenue Systems Operating Framework",
+        "Revenue Systems Value Architecture",
+        "Revenue Architecture Value Creation Framework",
+        "Revenue Architecture Value Scorecard",
+        "Strategy, Roadmap and Portfolio",
+        "Capacity and Quality Model",
+        "Blueprint Governance Model",
+        "Revenue Process Discovery",
+        "Handover Assessment",
+        "Framework Diagram",
+        "Knowledge Graph"
+      ]
     },
     {
       "name": "Go-to-market and demand",
       "blurb": "Market sizing, ideal customer profiles, segmentation, qualification, territories and routing.",
-      "items": ["TAM, SAM, SOM and ICP", "ICP Identification and Management", "Market and Customer Segmentation", "Demand Generation, Qualification and GTM Motions", "Lead Score versus MQL", "Lead Capture and Form Orchestration", "Territory Management", "Ownership, Matching and Routing"]
+      "items": [
+        "TAM, SAM, SOM and ICP",
+        "ICP Identification and Management",
+        "Market and Customer Segmentation",
+        "Demand Generation, Qualification and GTM Motions",
+        "Lead Score versus MQL",
+        "Lead Capture and Form Orchestration",
+        "Territory Management",
+        "Ownership, Matching and Routing"
+      ]
     },
     {
       "name": "Account management",
       "blurb": "Hierarchies, relationships, ownership and golden records for accounts.",
-      "items": ["Account Hierarchy and Parent-Child Management", "Account-to-Account Relationships", "Account Ownership and Coverage Models", "Record Survivorship and Golden Record Management"]
+      "items": [
+        "Account Hierarchy and Parent-Child Management",
+        "Account-to-Account Relationships",
+        "Account Ownership and Coverage Models",
+        "Record Survivorship and Golden Record Management"
+      ]
     },
     {
       "name": "Commercial and quote-to-cash",
       "blurb": "Deal desk, pricing, partner-to-cash, commissions, forecasting and product data.",
-      "items": ["Deal Desk and Commercial Governance", "Pricing Operations and Monetisation", "Partner-to-Cash Operating Model", "Sales Commissions and Incentive Management", "Revenue Forecasting and Predictability", "PLM and MDM Revenue Operating Model"]
+      "items": [
+        "Deal Desk and Commercial Governance",
+        "Pricing Operations and Monetisation",
+        "Partner-to-Cash Operating Model",
+        "Sales Commissions and Incentive Management",
+        "Revenue Forecasting and Predictability",
+        "PLM and MDM Revenue Operating Model"
+      ]
     },
     {
       "name": "Customer lifecycle",
       "blurb": "Adoption, retention, expansion and advocacy, and joiners, movers and leavers.",
-      "items": ["Grow and Retain Framework", "Joiner, Mover, Leaver Commercial Lifecycle"]
+      "items": [
+        "Grow and Retain Framework",
+        "Joiner, Mover, Leaver Commercial Lifecycle"
+      ]
     },
     {
       "name": "Master data management",
       "blurb": "Domains, golden records, governance and stewardship.",
-      "items": ["MDM Domains Framework", "Golden Record Architecture", "MDM Hub and Golden Record Explainer", "MDM Governance and Stewardship", "MDM versus Integration", "Revenue Data Quality and Master Data Model"]
+      "items": [
+        "MDM Domains Framework",
+        "Golden Record Architecture",
+        "MDM Hub and Golden Record Explainer",
+        "MDM Governance and Stewardship",
+        "MDM versus Integration",
+        "Revenue Data Quality and Master Data Model"
+      ]
     },
     {
       "name": "Data quality and architecture",
       "blurb": "Quality dimensions and process, migration, lineage, contracts, canonical models and governance.",
-      "items": ["Data Quality Framework", "Data Quality Dimensions", "Data Quality Process", "Data Migration and Data Quality Playbook", "Data Architecture, Lineage and Observability", "Data Governance Design and Implementation", "Canonical Data Model", "Data Model Definitions", "Data Contracts", "Capturing and Managing Metadata"]
+      "items": [
+        "Data Quality Framework",
+        "Data Quality Dimensions",
+        "Data Quality Process",
+        "Data Migration and Data Quality Playbook",
+        "Data Architecture, Lineage and Observability",
+        "Data Governance Design and Implementation",
+        "Canonical Data Model",
+        "Data Model Definitions",
+        "Data Contracts",
+        "Capturing and Managing Metadata"
+      ]
     },
     {
       "name": "Salesforce and integration",
       "blurb": "Integration patterns, platform limits and release governance.",
-      "items": ["Salesforce Integration Patterns", "Apex Governor Limits Architecture", "Schema Versioning and Release Governance"]
+      "items": [
+        "Salesforce Integration Patterns",
+        "Apex Governor Limits Architecture",
+        "Schema Versioning and Release Governance"
+      ]
     }
   ],
   "done": [
-    { "area": "Data foundations", "text": "Built source-of-truth models and resolved 2,500+ data discrepancies across CRM, support, marketing and BI at a global marketplace. Defined which system owns each record when consolidating Salesforce and HubSpot at a B2B SaaS scale-up. Introduced controlled releases that cut platform incidents by about 40%." },
-    { "area": "Process discovery", "text": "Mapped the lead-to-bill process end to end across GTM, systems and finance, and led a lean GTM architecture review with BPMN 2.0 and stakeholder workshops." },
-    { "area": "Commercial governance", "text": "Moved quoting, approvals and e-signature from Salesforce CPQ to DealHub and DocuSign, and redesigned the sales process around buyer commitments. Forecast variance fell from 17% to 6%." },
-    { "area": "Go-to-market operations", "text": "Redesigned territories and the MQL to SQO process, and embedded MEDDPICC and the Bowtie lifecycle into Salesforce stages." },
-    { "area": "Running the function", "text": "Started GTM councils and forecasting cadences, led cross-functional revenue operations teams, chaired change steering committees, and managed vendors and consultants across a commercial technology stack." }
+    {
+      "area": "Data foundations",
+      "text": "Built source-of-truth models and resolved 2,500+ data discrepancies across CRM, support, marketing and BI at a global marketplace. Defined which system owns each record when consolidating Salesforce and HubSpot at a B2B SaaS scale-up. Introduced controlled releases that cut platform incidents by about 40%."
+    },
+    {
+      "area": "Process discovery",
+      "text": "Mapped the lead-to-bill process end to end across GTM, systems and finance, and led a lean GTM architecture review with BPMN 2.0 and stakeholder workshops."
+    },
+    {
+      "area": "Commercial governance",
+      "text": "Moved quoting, approvals and e-signature from Salesforce CPQ to DealHub and DocuSign, and redesigned the sales process around buyer commitments. Forecast variance fell from 17% to 6%."
+    },
+    {
+      "area": "Go-to-market operations",
+      "text": "Redesigned territories and the MQL to SQO process, and embedded MEDDPICC and the Bowtie lifecycle into Salesforce stages."
+    },
+    {
+      "area": "Running the function",
+      "text": "Started GTM councils and forecasting cadences, led cross-functional revenue operations teams, chaired change steering committees, and managed vendors and consultants across a commercial technology stack."
+    }
   ],
   "offers": [
-    { "title": "Diagnose and plan in 90 days", "text": "Listen first, map the real systems rather than the documents, then agree a sequenced roadmap the business believes in." },
-    { "title": "Document the real system", "text": "Objects, fields, automations, integrations and ownership, so that change stops being risky and the team can innovate safely." },
-    { "title": "Fix the data foundation", "text": "Identity, hierarchy, ownership, survivorship and quality measures that people and AI can both trust." },
-    { "title": "Govern the commercial engine", "text": "Deal desk, pricing operations, approvals and commissions designed so deals are faster, safer and billable." },
-    { "title": "Make revenue predictable", "text": "Forecasting models and cadence, territories and routing, with measures that expose gaps early." },
-    { "title": "Run revenue systems as a function", "text": "A portfolio model, capacity planning, service levels and a value scorecard in language a CFO recognises." }
+    {
+      "title": "Diagnose and plan in 90 days",
+      "text": "Listen first, map the real systems rather than the documents, then agree a sequenced roadmap the business believes in."
+    },
+    {
+      "title": "Document the real system",
+      "text": "Objects, fields, automations, integrations and ownership, so that change stops being risky and the team can innovate safely."
+    },
+    {
+      "title": "Fix the data foundation",
+      "text": "Identity, hierarchy, ownership, survivorship and quality measures that people and AI can both trust."
+    },
+    {
+      "title": "Govern the commercial engine",
+      "text": "Deal desk, pricing operations, approvals and commissions designed so deals are faster, safer and billable."
+    },
+    {
+      "title": "Make revenue predictable",
+      "text": "Forecasting models and cadence, territories and routing, with measures that expose gaps early."
+    },
+    {
+      "title": "Run revenue systems as a function",
+      "text": "A portfolio model, capacity planning, service levels and a value scorecard in language a CFO recognises."
+    }
   ],
-  "closing": "I am open to leadership roles where this approach is needed. For consulting or implementation work, see Headless Revenue."
+  "closing": "I am open to leadership roles where this approach is needed. For consulting or implementation work, see Headless Revenue.",
+  "layers": [
+    {
+      "name": "Business strategy",
+      "text": "Objectives, economics, KPIs"
+    },
+    {
+      "name": "Operating model",
+      "text": "People, processes, accountability"
+    },
+    {
+      "name": "Business architecture",
+      "text": "Capabilities, lifecycle, rules, data ownership"
+    },
+    {
+      "name": "Technology architecture",
+      "text": "Applications, integrations, data models"
+    },
+    {
+      "name": "Intelligence and automation",
+      "text": "AI, agents, workflows, orchestration"
+    }
+  ],
+  "crossCutting": "Governance · Security · Performance · Economics",
+  "crossNote": "Controls across every layer",
+  "chain": [
+    "Capability",
+    "Process",
+    "Business rule",
+    "System behaviour",
+    "Data",
+    "Control",
+    "KPI"
+  ],
+  "pyramid": [
+    {
+      "name": "Scale",
+      "text": "Execute revenue work reliably, repeatedly and at scale"
+    },
+    {
+      "name": "Decide",
+      "text": "Trusted data, forecasts and definitions"
+    },
+    {
+      "name": "Leverage",
+      "text": "Remove manual work and friction"
+    },
+    {
+      "name": "Control",
+      "text": "Governance, releases, permissions, auditability"
+    },
+    {
+      "name": "Protect",
+      "text": "Keep revenue flowing without interruption"
+    }
+  ]
 }

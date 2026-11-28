@@ -3,28 +3,65 @@
     "id": "transformation",
     "title": "Business Transformation",
     "summary": "Process discovery, BPMN, operating models and ownership, so that systems are built around how the business actually works.",
-    "delivered": ["Lead-to-bill process mapping across GTM, systems and finance", "Lean GTM architecture review using BPMN 2.0 and stakeholder workshops", "Sales process redesigned around buyer commitments"],
-    "developing": ["AI-enabled process discovery and documentation workflows"]
+    "delivered": [
+      "Lead-to-bill process mapping across GTM, systems and finance",
+      "Lean GTM architecture review using BPMN 2.0 and stakeholder workshops",
+      "Sales process redesigned around buyer commitments"
+    ],
+    "developing": [
+      "AI-enabled process discovery and documentation workflows"
+    ],
+    "href": "/portfolio/commercial-execution/",
+    "linkText": "See a case study"
   },
   {
     "id": "architecture",
     "title": "Systems Architecture",
     "summary": "Salesforce, CPQ, billing, integrations and data models, with clear systems of record and governance.",
-    "delivered": ["Salesforce platform ownership and governance at enterprise scale", "CPQ and quote-to-cash redesign", "Source-of-truth and data dictionary frameworks across CRM, billing and BI", "Integration specifications across Salesforce, MuleSoft, Zuora and DealHub"],
-    "developing": ["Canonical customer identity and data ownership model", "Data lineage and observability"]
+    "delivered": [
+      "Salesforce platform ownership and governance at enterprise scale",
+      "CPQ and quote-to-cash redesign",
+      "Source-of-truth and data dictionary frameworks across CRM, billing and BI",
+      "Integration specifications across Salesforce, MuleSoft, Zuora and DealHub"
+    ],
+    "developing": [
+      "Canonical customer identity and data ownership model",
+      "Data lineage and observability"
+    ],
+    "href": "/portfolio/single-source-of-truth/",
+    "linkText": "See a case study"
   },
   {
     "id": "ai",
     "title": "Enterprise AI",
     "summary": "Agents, orchestration and governance: moving AI from personal productivity to controlled, measurable business use.",
-    "delivered": ["Company-level Claude organisation administration", "Hands-on Claude agent building and AI-assisted GTM workflows", "Signal-based prospecting and customer success workflows with Clay and Claude"],
-    "developing": ["AI governance and risk controls", "Agent evaluation and observability", "AI economics and business cases"]
+    "delivered": [
+      "Company-level Claude organisation administration",
+      "Hands-on Claude agent building and AI-assisted GTM workflows",
+      "Signal-based prospecting and customer success workflows with Clay and Claude"
+    ],
+    "developing": [
+      "AI governance and risk controls",
+      "Agent evaluation and observability",
+      "AI economics and business cases"
+    ],
+    "href": "/ai/",
+    "linkText": "See what I build"
   },
   {
     "id": "leadership",
     "title": "Technology Leadership",
     "summary": "Strategy, vendors, budgets and delivery governance, with a hands-on view of the platforms I lead.",
-    "delivered": ["Leading a multidisciplinary revenue systems function as a player-coach", "Procurement, vendor and consultant management across a commercial technology stack", "Change governance and steering committees"],
-    "developing": ["Technology economics and total cost of ownership", "Service levels and operational resilience"]
+    "delivered": [
+      "Leading a multidisciplinary revenue systems function as a player-coach",
+      "Procurement, vendor and consultant management across a commercial technology stack",
+      "Change governance and steering committees"
+    ],
+    "developing": [
+      "Technology economics and total cost of ownership",
+      "Service levels and operational resilience"
+    ],
+    "href": "/experience/",
+    "linkText": "See my experience"
   }
 ]

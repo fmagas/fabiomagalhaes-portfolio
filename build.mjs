@@ -38,6 +38,14 @@ const platformSection = (headingTag = 'h2') => `<div class="section-head"><p cla
   <p class="muted">The systems that connect quote, contract, CRM and data across the revenue lifecycle.</p></div>
   ${tools.groups.map((g) => `<div class="cert-group">${esc(g.group)}</div><ul class="tools">${g.items.map(toolHtml).join('')}</ul>`).join('')}`;
 
+
+const layersHtml = () => `<div class="layers" role="img" aria-label="Architecture layers from business strategy to intelligence and automation, with governance across every layer">
+  <div class="layers-stack">${fw.layers.map((l, i) => `<div class="layer l${i}"><strong>${esc(l.name)}</strong><span>${esc(l.text)}</span></div>`).join('')}</div>
+  <div class="layers-cross"><strong>${esc(fw.crossCutting)}</strong><span>${esc(fw.crossNote)}</span></div>
+</div>`;
+const pyramidHtml = () => `<ol class="pyramid" aria-label="Value pyramid">${fw.pyramid.map((l, i) => `<li class="p${i}"><strong>${esc(l.name)}</strong><span>${esc(l.text)}</span></li>`).join('')}</ol>`;
+const chainHtml = () => `<ol class="flow">${fw.chain.map((c) => `<li>${esc(c)}</li>`).join('')}</ol>`;
+
 function page({ title, description, path: urlPath, body, jsonld }) {
   const url = site.url + urlPath;
   const nav = site.nav
@@ -101,29 +109,33 @@ function home() {
   const body = `
 <section class="hero"><div class="wrap">
   <div>
-    <p class="tagline">${esc(site.tagline)}</p>
+    <p class="tagline">${esc(site.heroTagline)}</p>
     <h1>${esc(site.headline)}</h1>
-    <p class="lede">${esc(site.description)}</p>
-    <p class="muted">Revenue systems is my proven foundation: Salesforce, CPQ, billing and data. Business transformation, enterprise AI and technology leadership are where that experience is heading.</p>
+    <p class="lede">${esc(site.heroText)}</p>
+    <p class="muted">${esc(site.heroSub)}</p>
     <div class="actions">
-      <a class="btn btn-primary" href="#work">Explore my work</a>
-      <a class="btn btn-secondary" href="/experience/">View career journey</a>
+      <a class="btn btn-primary" href="/portfolio/">Explore my portfolio</a>
+      <a class="btn btn-secondary" href="${site.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      ${site.cv ? `<a class="btn btn-secondary" href="${site.cv}" download>Download CV</a>` : ''}
     </div>
   </div>
   <img class="photo" src="${site.photo}" alt="Portrait of ${esc(site.name)}" width="230" height="230" fetchpriority="high">
 </div></section>
 
+<section class="strip"><div class="wrap"><p class="strip-label">Professional experience across</p>
+  <ul class="strip-list">${experience.map((j) => `<li><strong>${esc(j.company)}</strong><span>${esc(j.descriptor)}</span></li>`).join('')}</ul>
+</div></section>
+
 <section class="block alt" id="pillars"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">What I do</p><h2>Four disciplines, one operating model</h2>
-  <p class="muted">Each discipline is backed by delivered work. Where something is still developing, I say so.</p></div>
+  <div class="section-head"><p class="eyebrow">What I do</p><h2>Four disciplines, one operating model</h2></div>
   <div class="grid grid-4">
-    ${pillars.map((p) => `<div class="card top"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div>`).join('\n    ')}
+    ${pillars.map((p) => `<a class="card top card-link" href="${p.href}"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><span class="more">${esc(p.linkText)} &rarr;</span></a>`).join('')}
   </div>
 </div></section>
 
 <section class="block" id="work"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Selected work</p><h2>Use cases from enterprise environments</h2>
-  <p class="muted">Organisations are described by industry. Figures are my own reported results.</p></div>
+  <p class="muted">Organisations are described by industry.</p></div>
   <div class="grid grid-3">
     ${work.map((w) => `<article class="card work-card"><div class="industry">${esc(w.industry)}</div><h3><a class="plain" href="/portfolio/${w.slug}/">${esc(w.title)}</a></h3><p>${esc(w.useCase)}</p><p class="fact">${esc(w.fact)}</p><p class="fact">${esc(w.fact2)}</p><p style="margin-top:14px"><span class="badge">${esc(w.role)}</span></p></article>`).join('\n    ')}
   </div>
@@ -146,10 +158,11 @@ function home() {
   <div class="actions"><a class="btn btn-secondary" href="/ai/">AI in detail</a></div>
 </div></section>
 
-<section class="block" id="framework"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Framework</p><h2>${esc(fw.title)}</h2>
-  <p class="muted">${esc(fw.intro)}</p></div>
-  <div class="actions" style="margin-top:0"><a class="btn btn-secondary" href="/framework/">Explore the framework</a></div>
+<section class="block" id="framework"><div class="wrap fw-visual">
+  <div><p class="eyebrow">Framework</p><h2>${esc(fw.title)}</h2>
+  <p class="muted">${esc(fw.intro)}</p>
+  <div class="actions"><a class="btn btn-secondary" href="/framework/">Explore the framework</a></div></div>
+  <div>${layersHtml()}</div>
 </div></section>
 
 <section class="block alt" id="platforms"><div class="wrap">
@@ -192,7 +205,7 @@ function experiencePage() {
   const body = `
 <section class="page-head"><div class="wrap">
   <p class="eyebrow">Experience</p><h1>Career journey</h1>
-  <p class="lede">Roles in enterprise, marketplace, venture-backed and private-equity-backed environments, newest first. Figures are my own reported results.</p>
+  <p class="lede">Roles in enterprise, marketplace, venture-backed and private-equity-backed environments, newest first.</p>
 </div></section>
 <section class="block" style="padding-top:20px"><div class="wrap">
 ${experience.map((j) => `<article class="job">
@@ -221,7 +234,7 @@ function portfolioIndex() {
   const body = `
 <section class="page-head"><div class="wrap">
   <p class="eyebrow">Portfolio</p><h1>Case studies</h1>
-  <p class="lede">Work from enterprise environments, described by industry. Each shows the problem, the design decisions, my role and the results I can stand behind.</p>
+  <p class="lede">Work from enterprise environments, described by industry. Each shows the problem, the design decisions, my role and the results.</p>
 </div></section>
 <section class="block" style="padding-top:10px"><div class="wrap">
   <div class="grid grid-2">${portfolio.map((c) => `<article class="card top"><div class="industry" style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px">${esc(c.industry)}</div><h3><a class="plain" href="/portfolio/${c.slug}/">${esc(c.title)}</a></h3><p>${esc(c.summary)}</p><p class="fact">${esc(c.outcomes[0])}</p><p style="margin-top:14px"><span class="badge">${esc(c.role)}</span> <span class="badge neutral">${esc(c.status)}</span></p></article>`).join('')}</div>
@@ -242,6 +255,7 @@ function caseStudyPage(c) {
   <h1>${esc(c.title)}</h1>
   <p class="lede">${esc(c.summary)}</p>
   <p><span class="badge">${esc(c.role)}</span> <span class="badge neutral">${esc(c.status)}</span></p>
+  <ul class="stats">${c.stats.map((t) => `<li><strong>${esc(t.v)}</strong><span>${esc(t.l)}</span></li>`).join('')}</ul>
 </div></section>
 <section class="block" style="padding-top:10px"><div class="wrap cs-grid">
   <div class="cs-main">
@@ -255,7 +269,7 @@ function caseStudyPage(c) {
     <div class="card"><h3>Technology</h3><ul class="tags">${c.stack.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
   </aside>
 </div></section>
-<section class="block alt"><div class="wrap"><p class="lede" style="margin-bottom:0">Figures are my own reported results. <a href="/contact/">Get in touch</a> to talk through the detail, or <a href="/portfolio/">see the other case studies</a>.</p></div></section>`;
+<section class="block alt"><div class="wrap"><p class="lede" style="margin-bottom:0"><a href="/contact/">Get in touch</a> to talk through the detail, or <a href="/portfolio/">see the other case studies</a>.</p></div></section>`;
   return page({
     title: `${c.title} | ${site.name}`,
     description: c.summary,
@@ -267,7 +281,7 @@ function caseStudyPage(c) {
 // ---------- AI ----------
 function aiPage() {
   const statusBadge = (st) => `<span class="badge s-${st.toLowerCase().replace(/ /g, '-')}">${esc(st)}</span>`;
-  const item = (x) => `<article class="card"><p style="margin-bottom:8px">${statusBadge(x.status)}</p><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="fact" style="font-weight:500;font-size:.95rem"><strong>Example:</strong> ${esc(x.example)}</p></article>`;
+  const item = (x) => `<article class="card"><p style="margin-bottom:8px">${statusBadge(x.status)}</p><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><dl class="ai-facts">${x.problem ? `<dt>Business problem</dt><dd>${esc(x.problem)}</dd>` : ''}${x.tech ? `<dt>Technologies</dt><dd><ul class="tags">${x.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></dd>` : ''}${x.contribution ? `<dt>My contribution</dt><dd>${esc(x.contribution)}</dd>` : ''}<dt>In practice</dt><dd>${esc(x.example)}</dd></dl></article>`;
   const toolItem = (t) => `<li class="tool tool-wide">${t.logo ? `<img src="/logos/${t.logo}" alt="" width="28" height="28" loading="lazy">` : `<span class="mono" aria-hidden="true">${monogram(t.name)}</span>`}<div><strong>${esc(t.name)}</strong> ${statusBadge(t.status)}<div class="muted" style="font-weight:400;font-size:.9rem;margin-top:2px">${esc(t.note)}</div></div></li>`;
   const body = `
 <section class="page-head"><div class="wrap">
@@ -294,7 +308,7 @@ function aiPage() {
 </div></section>`;
   return page({
     title: `AI: what I build and lead | ${site.name}`,
-    description: 'AI-native team infrastructure, insight-to-action, signal-bound workflows, handoff automation, and agents and copilots, each with an honest status.',
+    description: 'AI-native team infrastructure, insight-to-action, signal-bound workflows, handoff automation, and agents and copilots, each with its current status.',
     path: '/ai/',
     body
   });
@@ -310,18 +324,26 @@ function frameworkPage() {
   <p class="muted"><span class="badge neutral">${esc(fw.meta)}</span></p>
 </div></section>
 <section class="block" style="padding-top:10px"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">The model</p><h2>How I frame business architecture</h2>
+  <p class="muted">Every layer is designed and governed together, so technology is shaped by the business rather than the other way round.</p></div>
+  <div class="fw-visual">
+    <div>${layersHtml()}</div>
+    <div><h3 class="mini-h">Modelling chain</h3>${chainHtml()}<h3 class="mini-h" style="margin-top:26px">Five layers of value</h3>${pyramidHtml()}</div>
+  </div>
+</div></section>
+<section class="block alt"><div class="wrap">
   <div class="section-head"><p class="eyebrow">How I think</p><h2>Six ideas that run through all of it</h2></div>
   <div class="grid grid-3">${fw.principles.map((p) => `<div class="card top"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
 </div></section>
-<section class="block alt"><div class="wrap">
+<section class="block"><div class="wrap">
   <div class="section-head"><p class="eyebrow">The library</p><h2>${total} frameworks across eight domains</h2></div>
   <div class="grid grid-2">${fw.domains.map((d) => `<div class="card"><h3>${esc(d.name)} <span class="badge neutral">${d.items.length}</span></h3><p class="muted">${esc(d.blurb)}</p><ul class="fw-list">${d.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
 </div></section>
-<section class="block"><div class="wrap">
+<section class="block alt"><div class="wrap">
   <div class="section-head"><p class="eyebrow">What I have done</p><h2>Where this has been applied</h2></div>
   <div class="grid grid-2">${fw.done.map((x) => `<div class="card top"><h3>${esc(x.area)}</h3><p>${esc(x.text)}</p></div>`).join('')}</div>
 </div></section>
-<section class="block alt"><div class="wrap">
+<section class="block"><div class="wrap">
   <div class="section-head"><p class="eyebrow">What I can do for you</p><h2>What I bring to a team</h2></div>
   <div class="grid grid-3">${fw.offers.map((x) => `<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join('')}</div>
   <p class="note" style="margin-top:26px;font-size:1rem">${esc(fw.closing.split('Headless Revenue')[0])}<a href="${site.headlessRevenue}" rel="noopener">Headless Revenue</a>.</p>

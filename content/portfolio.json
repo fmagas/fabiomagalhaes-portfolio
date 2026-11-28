@@ -74,6 +74,16 @@
           "I led the design of the operating model and the commercial architecture, and led the move of quoting, approvals and e-signature to the new platforms."
         ]
       }
+    ],
+    "stats": [
+      {
+        "v": "17% to 6%",
+        "l": "Forecast variance"
+      },
+      {
+        "v": "106 to 17",
+        "l": "Stage exit criteria"
+      }
     ]
   },
   {
@@ -139,6 +149,20 @@
           "I was the Salesforce product owner and led the Centre of Excellence, covering both the roadmap and the data ownership decisions."
         ]
       }
+    ],
+    "stats": [
+      {
+        "v": "2,500+",
+        "l": "Data discrepancies resolved"
+      },
+      {
+        "v": "~30%",
+        "l": "Forecast accuracy improvement"
+      },
+      {
+        "v": "~35%",
+        "l": "Fewer manual processes"
+      }
     ]
   },
   {
@@ -200,6 +224,20 @@
         "p": [
           "I owned the Salesforce roadmap and managed a team of five analysts."
         ]
+      }
+    ],
+    "stats": [
+      {
+        "v": "7,000+",
+        "l": "Users governed"
+      },
+      {
+        "v": "100+",
+        "l": "Business units"
+      },
+      {
+        "v": "~40%",
+        "l": "Less manual administration"
       }
     ]
   },
@@ -271,6 +309,12 @@
         "p": [
           "I am leading the remediation: the definitions, the data model and the dependency mapping across systems and reporting."
         ]
+      }
+    ],
+    "stats": [
+      {
+        "v": "Live",
+        "l": "ARR issues flagged ahead of close"
       }
     ]
   }
