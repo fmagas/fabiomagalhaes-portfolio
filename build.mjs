@@ -16,6 +16,8 @@ const work = readJson('work.json');
 const experience = readJson('experience.json');
 const certs = readJson('certifications.json');
 const tools = readJson('tools.json');
+const ai = readJson('ai.json');
+const fw = readJson('framework.json');
 const copilot = fs.readFileSync(path.join(ROOT, 'src', 'partials', 'copilot.html'), 'utf8');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -72,7 +74,7 @@ ${body}
   <ul aria-label="Pages">${site.nav.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}</ul>
   <ul aria-label="Elsewhere">
     <li><a href="${site.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-    <li><a href="mailto:${site.email}">${esc(site.email)}</a></li>
+    <li><a href="/contact/">Contact form</a></li>
     <li><a href="/privacy/">Privacy</a></li>
   </ul>
   <p style="max-width:30ch;margin:0">Looking for consulting or implementation work? See <a href="${site.headlessRevenue}" rel="noopener">Headless Revenue</a>.</p>
@@ -135,12 +137,18 @@ function home() {
 </div></section>
 
 <section class="block" id="ai"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Enterprise AI</p><h2>From personal productivity to governed enterprise AI</h2>
-  <p class="muted">A five-level model I use to separate individual AI use from AI that is secure, measurable and owned by the business. <span class="badge neutral">My framework: concept</span></p></div>
-  <ol class="levels">
-    <li>Personal productivity</li><li>Task automation</li><li>Process orchestration</li><li>Enterprise AI architecture</li><li>AI-native operating model</li>
-  </ol>
-  <p class="note" style="margin-top:0">I administer Claude at company level and build agents hands-on. Levels four and five are where I am developing: identity, MCP and APIs, evaluation, governance and measurable ROI.</p>
+  <div class="section-head"><p class="eyebrow">AI</p><h2>${esc(ai.title)}</h2>
+  <p class="muted">${esc(ai.intro)}</p></div>
+  <div class="grid grid-3">
+    ${[...ai.lead.map((x) => ({ ...x, kind: 'Lead' })), ...ai.build.map((x) => ({ ...x, kind: 'Build' }))].map((x) => `<div class="card"><p style="margin-bottom:8px"><span class="badge neutral">${x.kind}</span> <span class="badge s-${x.status.toLowerCase().replace(/ /g, '-')}">${esc(x.status)}</span></p><h3>${esc(x.title)}</h3></div>`).join('')}
+  </div>
+  <div class="actions"><a class="btn btn-secondary" href="/ai/">AI in detail</a></div>
+</div></section>
+
+<section class="block" id="framework"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Framework</p><h2>${esc(fw.title)}</h2>
+  <p class="muted">${esc(fw.intro)}</p></div>
+  <div class="actions" style="margin-top:0"><a class="btn btn-secondary" href="/framework/">Explore the framework</a></div>
 </div></section>
 
 <section class="block alt" id="platforms"><div class="wrap">
@@ -207,6 +215,77 @@ ${experience.map((j) => `<article class="job">
   });
 }
 
+// ---------- AI ----------
+function aiPage() {
+  const statusBadge = (st) => `<span class="badge s-${st.toLowerCase().replace(/ /g, '-')}">${esc(st)}</span>`;
+  const item = (x) => `<article class="card"><p style="margin-bottom:8px">${statusBadge(x.status)}</p><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="fact" style="font-weight:500;font-size:.95rem"><strong>Example:</strong> ${esc(x.example)}</p></article>`;
+  const toolItem = (t) => `<li class="tool tool-wide">${t.logo ? `<img src="/logos/${t.logo}" alt="" width="28" height="28" loading="lazy">` : `<span class="mono" aria-hidden="true">${monogram(t.name)}</span>`}<div><strong>${esc(t.name)}</strong> ${statusBadge(t.status)}<div class="muted" style="font-weight:400;font-size:.9rem;margin-top:2px">${esc(t.note)}</div></div></li>`;
+  const body = `
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">AI</p><h1>${esc(ai.title)}</h1>
+  <p class="lede">${esc(ai.intro)}</p>
+</div></section>
+<section class="block" style="padding-top:10px"><div class="wrap">
+  <h2>What I lead</h2>
+  <div class="grid grid-2" style="margin-top:20px">${ai.lead.map(item).join('')}</div>
+  <h2 style="margin-top:56px">What I build</h2>
+  <div class="grid grid-2" style="margin-top:20px">${ai.build.map(item).join('')}</div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Platforms</p><h2>Where this runs</h2></div>
+  <ul class="tools tools-2">${ai.tools.map(toolItem).join('')}</ul>
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Principles</p><h2>How I keep AI controlled</h2></div>
+  <div class="grid grid-4">${ai.principles.map((p) => `<div class="card top"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Framework</p><h2>Enterprise AI maturity</h2><p class="muted">${esc(ai.maturityNote)} <span class="badge neutral">My framework: concept</span></p></div>
+  <ol class="levels">${ai.maturity.map((m) => `<li>${esc(m)}</li>`).join('')}</ol>
+</div></section>`;
+  return page({
+    title: `AI: what I build and lead | ${site.name}`,
+    description: 'AI-native team infrastructure, insight-to-action, signal-bound workflows, handoff automation, and agents and copilots, each with an honest status.',
+    path: '/ai/',
+    body
+  });
+}
+
+// ---------- Framework ----------
+function frameworkPage() {
+  const total = fw.domains.reduce((n, d) => n + d.items.length, 0);
+  const body = `
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Framework</p><h1>${esc(fw.title)}</h1>
+  <p class="lede">${esc(fw.intro)}</p>
+  <p class="muted"><span class="badge neutral">${esc(fw.meta)}</span></p>
+</div></section>
+<section class="block" style="padding-top:10px"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">How I think</p><h2>Six ideas that run through all of it</h2></div>
+  <div class="grid grid-3">${fw.principles.map((p) => `<div class="card top"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">The library</p><h2>${total} frameworks across eight domains</h2></div>
+  <div class="grid grid-2">${fw.domains.map((d) => `<div class="card"><h3>${esc(d.name)} <span class="badge neutral">${d.items.length}</span></h3><p class="muted">${esc(d.blurb)}</p><ul class="fw-list">${d.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">What I have done</p><h2>Where this has been applied</h2></div>
+  <div class="grid grid-2">${fw.done.map((x) => `<div class="card top"><h3>${esc(x.area)}</h3><p>${esc(x.text)}</p></div>`).join('')}</div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">What I can do for you</p><h2>What I bring to a team</h2></div>
+  <div class="grid grid-3">${fw.offers.map((x) => `<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join('')}</div>
+  <p class="note" style="margin-top:26px;font-size:1rem">${esc(fw.closing.split('Headless Revenue')[0])}<a href="${site.headlessRevenue}" rel="noopener">Headless Revenue</a>.</p>
+  <div class="actions"><a class="btn btn-primary" href="/contact/">Get in touch</a><a class="btn btn-secondary" href="/experience/">See where I have done it</a></div>
+</div></section>`;
+  return page({
+    title: `Revenue architecture framework | ${site.name}`,
+    description: 'A library of around 50 revenue architecture frameworks: operating model, go-to-market, accounts, quote-to-cash, master data and data quality.',
+    path: '/framework/',
+    body
+  });
+}
+
 // ---------- Credentials ----------
 function credentialsPage() {
   const certHtml = (c) => `<li class="cert"><img src="/logos/${c.logo}" alt="" width="30" height="30" loading="lazy"><div><strong>${esc(c.name)}</strong><span>${esc(c.vendor)}</span></div></li>`;
@@ -235,7 +314,7 @@ function contactPage() {
   const body = `
 <section class="page-head"><div class="wrap">
   <p class="eyebrow">Contact</p><h1>Get in touch</h1>
-  <p class="lede">For leadership roles, speaking, or to connect professionally.</p>
+  <p class="lede">For leadership roles, speaking, or to connect professionally. Send a message and I will reply personally.</p>
 </div></section>
 <section class="block" style="padding-top:10px"><div class="wrap contact-grid">
   <div>
@@ -251,7 +330,6 @@ function contactPage() {
   </div>
   <aside>
     <ul class="contact-list">
-      <li><strong>Email</strong><br><a href="mailto:${site.email}">${esc(site.email)}</a></li>
       <li><strong>LinkedIn</strong><br><a href="${site.linkedin}" target="_blank" rel="noopener noreferrer">Connect with me</a></li>
       <li><strong>Based in</strong><br>${esc(site.location)}</li>
     </ul>
@@ -272,7 +350,7 @@ function privacyPage() {
 <section class="page-head"><div class="wrap"><p class="eyebrow">Legal</p><h1>Privacy policy</h1><p class="muted">Last updated: November 2026</p></div></section>
 <section class="block" style="padding-top:10px"><div class="wrap prose">
 <h2>Who I am</h2>
-<p>This website is operated by ${esc(site.name)}, based in the United Kingdom. Contact: <a href="mailto:${site.email}">${esc(site.email)}</a>.</p>
+<p>This website is operated by ${esc(site.name)}, based in the United Kingdom. To get in touch, use the <a href="/contact/">contact form</a>.</p>
 <h2>What information is collected</h2>
 <p>Browsing this site does not require you to give any personal data. This site does not use advertising, analytics or visitor-identification trackers.</p>
 <ul>
@@ -291,7 +369,7 @@ function privacyPage() {
 <h2>Cookies</h2>
 <p>This site does not set advertising or analytics cookies. Your browser may store small items needed for basic functionality.</p>
 <h2>Your rights (UK and EEA)</h2>
-<p>Under UK GDPR and GDPR you can ask to access, correct or delete your personal data, or object to its processing. Email <a href="mailto:${site.email}">${esc(site.email)}</a>.</p>
+<p>Under UK GDPR and GDPR you can ask to access, correct or delete your personal data, or object to its processing. Send your request through the <a href="/contact/">contact form</a>.</p>
 <h2>Changes</h2>
 <p>This policy may be updated from time to time. The date above shows the latest revision.</p>
 </div></section>`;
@@ -301,6 +379,8 @@ function privacyPage() {
 // ---------- Build ----------
 write('index.html', home());
 write('experience/index.html', experiencePage());
+write('ai/index.html', aiPage());
+write('framework/index.html', frameworkPage());
 write('credentials/index.html', credentialsPage());
 write('contact/index.html', contactPage());
 write('privacy/index.html', privacyPage());
@@ -308,7 +388,7 @@ fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'styles.css'), path.join(OUT, 'assets', 'styles.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(OUT, 'assets', 'site.js'));
 
-const urls = ['/', '/experience/', '/credentials/', '/contact/', '/privacy/'];
+const urls = ['/', '/experience/', '/ai/', '/framework/', '/credentials/', '/contact/', '/privacy/'];
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

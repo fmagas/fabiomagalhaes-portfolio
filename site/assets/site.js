@@ -31,7 +31,7 @@ function contactSubmit(e) {
   }).catch(function () {
     btn.disabled = false;
     btn.textContent = 'Send message';
-    status.textContent = 'Something went wrong. Please email me directly instead.';
+    status.textContent = 'Something went wrong. Please try again, or message me on LinkedIn.';
     status.className = 'show err';
   });
   return false;

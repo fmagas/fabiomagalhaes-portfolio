@@ -169,3 +169,17 @@ textarea { min-height: 150px; resize: vertical; }
 .tool .mono { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .9rem; }
 @media (max-width: 900px) { .tools { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) { .tools { grid-template-columns: 1fr; } }
+
+/* AI status badges and wide tool rows */
+.badge.s-production, .badge.s-implemented, .badge.s-hands-on, .badge.s-certified { background: var(--teal-soft); color: var(--teal-dark); }
+.badge.s-in-development, .badge.s-data-alignment { background: #e8edf7; color: var(--navy); }
+.badge.s-concept, .badge.s-exploring { background: var(--bg); color: var(--muted); border: 1px dashed #b9c0cd; }
+.tools-2 { grid-template-columns: repeat(2, 1fr); }
+.tool-wide { align-items: flex-start; }
+.tool-wide strong { margin-right: 6px; }
+@media (max-width: 700px) { .tools-2 { grid-template-columns: 1fr; } }
+
+/* framework library lists */
+.fw-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; font-size: .94rem; }
+.fw-list li { padding-left: 16px; position: relative; color: var(--text); }
+.fw-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
