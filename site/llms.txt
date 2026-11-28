@@ -1,21 +1,28 @@
-# Fábio Magalhães | Revenue & Enterprise Systems Architect · London
+# Fábio Magalhães | Business systems, architecture and enterprise AI
 
-> Personal portfolio for Fábio Magalhães, a Revenue & Enterprise Systems Architect based in London, UK.
+> Personal portfolio of Fábio Magalhães, a technology leader based in London, UK, specialising in commercial systems architecture, digital transformation, enterprise automation and AI-enabled operating models.
 
-## Who I am
-Fábio Magalhães designs the architecture connecting how companies acquire, sell, price/quote, contract, bill, onboard, serve and retain customers: Salesforce/CRM architecture, revenue architecture (lead-to-cash, CPQ, billing), data architecture and governance, enterprise platform strategy, and AI-enabled workflows layered on top.
+## What I do
+- Business transformation: process discovery, BPMN, operating models and ownership
+- Systems architecture: Salesforce, CPQ and quote-to-cash, billing, integrations, data models and governance
+- Enterprise AI: Claude, Agentforce, agents and copilots with human oversight, governance and measurable value
+- Technology leadership: strategy, vendors, delivery governance and revenue systems teams
 
-## Track record
-- Hilton: Enterprise Salesforce governance, 7,000+ users, 100+ global business units
-- Farfetch: Salesforce Product Ownership / Centre of Excellence, data governance, 2,500+ discrepancies resolved
-- RealVNC: Platform modernisation (Salesforce, MuleSoft, Zuora), 40% reduction in platform incidents
-- Staffbase: Enterprise revenue platform strategy (Salesforce, DealHub CPQ, ARR architecture, AI); sales process redesigned around buyer milestones
-- Lunio: MEDDPICC qualification framework and Bowtie lifecycle model implementation
+## Pages
+- Home: https://fabiomagalhaes.co.uk/
+- Experience: https://fabiomagalhaes.co.uk/experience/
+- Portfolio and case studies: https://fabiomagalhaes.co.uk/portfolio/
+- AI (what I build and lead, with honest status labels): https://fabiomagalhaes.co.uk/ai/
+- Revenue architecture framework (around 50 frameworks): https://fabiomagalhaes.co.uk/framework/
+- Credentials: https://fabiomagalhaes.co.uk/credentials/
+- Contact form: https://fabiomagalhaes.co.uk/contact/
+
+## Experience
+Staffbase (current), RealVNC, Lunio, Farfetch and Hilton Worldwide, across enterprise, marketplace, venture-backed and private-equity-backed organisations.
 
 ## Availability
-Open to permanent enterprise platform / revenue systems leadership roles, and selected fractional or advisory engagements.
+Open to leadership roles. Consulting and implementation enquiries: https://headlessrevenue.com
 
 ## Contact
-- Website: https://fabiomagalhaes.co.uk
-- Email: f.magas@gmail.com
+- Contact form: https://fabiomagalhaes.co.uk/contact/
 - LinkedIn: https://www.linkedin.com/in/fabio-pinto-magalhaes-4a812940/

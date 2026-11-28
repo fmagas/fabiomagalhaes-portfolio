@@ -16,3 +16,9 @@
   to = "/"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/how-i-work.html"
+  to = "/"
+  status = 301
+  force = true
